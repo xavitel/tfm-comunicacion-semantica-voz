@@ -1,0 +1,1959 @@
+{
+  "kind": "phase1-variant-generation",
+  "title": "Benchmark de preservación lingüística y semántica en canal limpio (Fase 1)",
+  "started_utc": "2026-11-10T23:11:35Z",
+  "config": {
+    "run_dir": "/root/voiceexp-e03/e03-20261110T2307Z",
+    "manifest": null,
+    "roles": [
+      "eval"
+    ],
+    "device": "cuda:0",
+    "checkpoint_path": null,
+    "limit": null,
+    "truncation_check_count": 8,
+    "strict_offline": true,
+    "conditions": [
+      "original",
+      "mimi_k1",
+      "mimi_k2",
+      "mimi_k4",
+      "mimi_k8",
+      "opus_6k",
+      "opus_12k",
+      "opus_24k"
+    ],
+    "mimi_reduction_method": "B: un único encode a K_ref=8 + truncación física codes[:, :K]; sin relleno de ceros",
+    "opus": {
+      "mode": "CBR",
+      "frame_ms": 20,
+      "application": "VOIP",
+      "complexity": 10,
+      "losses": "none",
+      "fec": "off (por defecto)",
+      "dtx": "off (por defecto)"
+    },
+    "sample_count": 347
+  },
+  "rate_table": [
+    {
+      "condition": "original",
+      "family": "reference",
+      "nominal_bps": null,
+      "rate_kind": null,
+      "comparable_as_transport_bitrate": false,
+      "note": "Sin códec."
+    },
+    {
+      "condition": "mimi_k1",
+      "family": "mimi",
+      "nominal_bps": 137.5,
+      "rate_kind": "tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión",
+      "comparable_as_transport_bitrate": false,
+      "note": "Índices de codebook a 12,5 Hz; sin framing, índices de paquete, protección, cabeceras ni transporte."
+    },
+    {
+      "condition": "mimi_k2",
+      "family": "mimi",
+      "nominal_bps": 275.0,
+      "rate_kind": "tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión",
+      "comparable_as_transport_bitrate": false,
+      "note": "Índices de codebook a 12,5 Hz; sin framing, índices de paquete, protección, cabeceras ni transporte."
+    },
+    {
+      "condition": "mimi_k4",
+      "family": "mimi",
+      "nominal_bps": 550.0,
+      "rate_kind": "tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión",
+      "comparable_as_transport_bitrate": false,
+      "note": "Índices de codebook a 12,5 Hz; sin framing, índices de paquete, protección, cabeceras ni transporte."
+    },
+    {
+      "condition": "mimi_k8",
+      "family": "mimi",
+      "nominal_bps": 1100.0,
+      "rate_kind": "tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión",
+      "comparable_as_transport_bitrate": false,
+      "note": "Índices de codebook a 12,5 Hz; sin framing, índices de paquete, protección, cabeceras ni transporte."
+    },
+    {
+      "condition": "opus_6k",
+      "family": "opus",
+      "nominal_bps": 6000.0,
+      "rate_kind": "bitrate CBR solicitado a libopus (payload; sin cabeceras RTP/UDP/IP)",
+      "comparable_as_transport_bitrate": true,
+      "note": "Payload de paquetes Opus de 20 ms; sin cabeceras RTP/UDP/IP."
+    },
+    {
+      "condition": "opus_12k",
+      "family": "opus",
+      "nominal_bps": 12000.0,
+      "rate_kind": "bitrate CBR solicitado a libopus (payload; sin cabeceras RTP/UDP/IP)",
+      "comparable_as_transport_bitrate": true,
+      "note": "Payload de paquetes Opus de 20 ms; sin cabeceras RTP/UDP/IP."
+    },
+    {
+      "condition": "opus_24k",
+      "family": "opus",
+      "nominal_bps": 24000.0,
+      "rate_kind": "bitrate CBR solicitado a libopus (payload; sin cabeceras RTP/UDP/IP)",
+      "comparable_as_transport_bitrate": true,
+      "note": "Payload de paquetes Opus de 20 ms; sin cabeceras RTP/UDP/IP."
+    }
+  ],
+  "safety": {
+    "download_attempted": false,
+    "private_audio_used": false,
+    "mimi_runner_used": false,
+    "losses": false,
+    "meanvc2": false,
+    "moshi_lora": false,
+    "streaming": false
+  },
+  "samples": [
+    {
+      "sample_id": "fleurs-01660",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01661",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01662",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01663",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01664",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01665",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01666",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01667",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01668",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01669",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01670",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01671",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01672",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01673",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01674",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01675",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01676",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01677",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01678",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01679",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01680",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01681",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01682",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01683",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01684",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01685",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01686",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01687",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01688",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01689",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01690",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01691",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01692",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01693",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01694",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01695",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01696",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01697",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01698",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01699",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01700",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01701",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01702",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01703",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01704",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01705",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01706",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01707",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01708",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01709",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01710",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01711",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01712",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01713",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01714",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01715",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01716",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01717",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01718",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01719",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01720",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01721",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01722",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01723",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01724",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01725",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01726",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01727",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01728",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01729",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01730",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01731",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01732",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01733",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01734",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01736",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01737",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01738",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01739",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01740",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01741",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01742",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01743",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01744",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01745",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01746",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01747",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01748",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01749",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01750",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01751",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01752",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01753",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01754",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01755",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01756",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01757",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01758",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01759",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01760",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01761",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01762",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01763",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01764",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01765",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01766",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01767",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01768",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01769",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01770",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01771",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01772",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01773",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01774",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01775",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01776",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01777",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01778",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01779",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01780",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01781",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01782",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01783",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01784",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01785",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01786",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01787",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01788",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01789",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01790",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01791",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01792",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01793",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01794",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01795",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01796",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01797",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01798",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01799",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01800",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01801",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01802",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01803",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01804",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01805",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01806",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01807",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01808",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01809",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01810",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01811",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01812",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01813",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01814",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01815",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01816",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01817",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01818",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01819",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01820",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01821",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01822",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01823",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01824",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01825",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01826",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01827",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01828",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01829",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01830",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01831",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01832",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01833",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01834",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01835",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01836",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01837",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01838",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01839",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01840",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01841",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01842",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01843",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01844",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01845",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01846",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01847",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01848",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01849",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01850",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01851",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01852",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01853",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01854",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01855",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01856",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01857",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01858",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01859",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01860",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01861",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01862",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01863",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01864",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01865",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01866",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01867",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01868",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01869",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01870",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01871",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01872",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01873",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01874",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01875",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01876",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01877",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01878",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01879",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01880",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01881",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01882",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01883",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01884",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01885",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01886",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01887",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01888",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01889",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01890",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01891",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01892",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01893",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01894",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01895",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01896",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01897",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01898",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01899",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01900",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01901",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01902",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01903",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01904",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01905",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01906",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01907",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01908",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01909",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01910",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01911",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01912",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01913",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01914",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01915",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01916",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01917",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01918",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01919",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01920",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01921",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01922",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01923",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01924",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01925",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01926",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01927",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01928",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01929",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01930",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01931",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01932",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01933",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01934",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01935",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01936",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01938",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01939",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01940",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01941",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01942",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01943",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01944",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01945",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01946",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01947",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01948",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01949",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01950",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01951",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01952",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01953",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01954",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01955",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01956",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01957",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01958",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01959",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01960",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01961",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01962",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01963",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01964",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01965",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01966",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01967",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01968",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01969",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01970",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01971",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01972",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01973",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01974",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01975",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01976",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01977",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01978",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01979",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01980",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01981",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01982",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01984",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01985",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01986",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01987",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01988",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01989",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01990",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01991",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01992",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01993",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01994",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01995",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01996",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01997",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01998",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-01999",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-02000",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-02001",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-02002",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-02003",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-02004",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-02005",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-02006",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-02007",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-02008",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "fleurs-02009",
+      "status": "ok",
+      "errors": []
+    }
+  ],
+  "status": "passed",
+  "errors": [],
+  "preflight": {
+    "ready": true,
+    "reason": "Pesos MIMI encontrados en caché local: /root/.cache/huggingface/hub/models--kyutai--moshiko-pytorch-bf16/snapshots/2bfc9ae6e89079a5cc7ed2a68436010d91a3d289/tokenizer-e351c8d8-checkpoint125.safetensors",
+    "source": "local_hf_cache"
+  },
+  "model_file": {
+    "path": "/root/.cache/huggingface/hub/models--kyutai--moshiko-pytorch-bf16/snapshots/2bfc9ae6e89079a5cc7ed2a68436010d91a3d289/tokenizer-e351c8d8-checkpoint125.safetensors",
+    "size_bytes": 384644900,
+    "sha256": "09b782f0629851a271227fb9d36db65c041790365f11bbe5d3d59369cf863f50"
+  },
+  "runtime": {
+    "python": "3.11.15",
+    "platform": "Linux-6.8.0-1061-aws-x86_64-with-glibc2.35",
+    "torch": "2.7.1+cu126",
+    "cuda_available": true,
+    "cuda_version": "12.6",
+    "cuda_device_name": "NVIDIA L4",
+    "moshi": "0.2.13"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "executable": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/bin/python",
+    "platform": "Linux-6.8.0-1061-aws-x86_64-with-glibc2.35",
+    "sys_path": [
+      "/root/voiceexp-e03/e03-20261110T2307Z/code/src",
+      "/root/voiceexp-e03/e03-20261110T2307Z/code/scripts",
+      "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/nvidia_cutlass_dsl/dsl_packages",
+      "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/nvidia_cutlass_dsl/dsl_packages",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python311.zip",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11",
+      "/root/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/lib/python3.11/lib-dynload",
+      "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages",
+      "/opt/semantic-voice-communication/experiments/network_robustness/largesc/src"
+    ],
+    "env": {
+      "PYTHONPATH": null,
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "LD_LIBRARY_PATH": null,
+      "CUDA_VISIBLE_DEVICES": null,
+      "VIRTUAL_ENV": null
+    },
+    "modules": {
+      "torch": {
+        "version": "2.7.1+cu126",
+        "location": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/torch"
+      },
+      "moshi": {
+        "version": "0.2.13",
+        "location": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/moshi"
+      },
+      "numpy": {
+        "version": "2.2.6",
+        "location": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/numpy"
+      },
+      "soundfile": {
+        "version": "0.14.0",
+        "location": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages"
+      },
+      "huggingface_hub": {
+        "version": "0.36.2",
+        "location": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/huggingface_hub"
+      }
+    },
+    "utc": "2026-11-10T23:11:42Z",
+    "shadowing_check": {
+      "forbidden_path_fragments": [
+        "/opt/largesc-web/site-packages"
+      ],
+      "modules_loaded_from_forbidden_paths": [],
+      "ok": true
+    }
+  },
+  "model": {
+    "frame_rate": 12.5,
+    "sample_rate": 24000,
+    "frame_size": 1920,
+    "cardinality": 2048,
+    "bits_per_token": 11.0,
+    "num_codebooks_active": 8,
+    "total_codebooks": 32,
+    "quantizer_class": "SplitResidualVectorQuantizer",
+    "n_q_semantic": 1,
+    "rvq_rest_n_q": 7,
+    "is_streaming": false
+  },
+  "libopus_version": "libopus 1.3.1",
+  "warmup_seconds": 8.063008722000006,
+  "final_state": {
+    "num_codebooks_active": 8,
+    "stateless": true
+  },
+  "counts": {
+    "samples": 347,
+    "ok": 347,
+    "failed": 0,
+    "asr_jobs": 2776,
+    "truncation_checks": 8
+  },
+  "truncation_checks": {
+    "checked": 8,
+    "all_equal": 8,
+    "failures": [],
+    "ok": true
+  },
+  "elapsed_seconds": 368.146885509,
+  "finished_utc": "2026-11-10T23:17:44Z"
+}

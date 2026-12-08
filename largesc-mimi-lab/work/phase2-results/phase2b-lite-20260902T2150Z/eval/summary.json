@@ -1,0 +1,2328 @@
+{
+  "kind": "phase2b-lite-evaluation",
+  "title": "Fase 2B-Lite · Transmisión adaptativa MIMI bajo pérdidas de paquetes (máscara temporal común con Opus)",
+  "created_utc": "2026-09-02T22:30:51Z",
+  "run_id": "phase2b-lite-20260902T2150Z",
+  "inputs": {
+    "policy_sha256": "a67abb6ba0480fc70ee6c56e08a1dd5bacbcb8c40a065a3c1bcc40c5a77ae25e",
+    "policy_frozen_utc": "2026-09-02T19:00:36Z",
+    "masks_sha256": "48e1c066f173efce183acfca0e35366da69c92bb7ed5ca4493b9ea548e881104",
+    "asr_lossy_sha256": "b7f68e14527dd9f01913775ac6864f4911815acad304b0e54430fd029a343717",
+    "phase1_campaign_asr_sha256": "4cb3aecfeabb0a05d18f23c332666b9e3fc3d9124ee28190646a22ec261a115a",
+    "model_sha256": "323d814753966d678ea09a75e130a51807996b860a352bf73800d7cdaf2ddc1b",
+    "generation_status": "passed"
+  },
+  "n_samples": 100,
+  "n_minds": 70,
+  "n_fleurs": 30,
+  "realizations": [
+    "clean__s1",
+    "iid05__s1",
+    "iid05__s2",
+    "iid05__s3",
+    "iid10__s1",
+    "iid10__s2",
+    "iid10__s3",
+    "ge05__s1",
+    "ge05__s2",
+    "ge05__s3",
+    "ge10__s1",
+    "ge10__s2",
+    "ge10__s3"
+  ],
+  "rows": 10010,
+  "missing": [],
+  "asr_determinism_spot": {
+    "jobs": 10,
+    "identical_3_reps": 10,
+    "lossy_vs_spot_identical": 10
+  },
+  "container": {
+    "name": "MIMI-LAYERED-v2",
+    "version": 2,
+    "slot": "2 frames MIMI = 160 ms; un paquete por slot y franja de capas",
+    "tiers": {
+      "1": "capas 1-2 (etapa K=2)",
+      "2": "capas 3-4 (etapa K=4)",
+      "3": "capas 5-8 (etapa K=8)"
+    },
+    "session_header": "26 bytes big-endian: magic MLV2, version, flags, sample_rate, frame_size, bits, total_codebooks, n_frames, segment_id, crc32; viaja en el primer paquete de la etapa K=2",
+    "packet_header": "4 bytes: (version<<4 | tier<<2 | flags), slot uint16, CRC-8 (poly 0x07) de cabecera+payload; flag 0x1 = paquete de un solo frame (último slot impar)",
+    "payload": "índices a 11 bits MSB-first, orden frame-mayor (frame t: capas first..last), relleno a byte por paquete",
+    "feedback": "mensajes MLF1 de 16 bytes (accept/request), uno por etapa; perfecto en 2B-Lite",
+    "application_bytes": "cabecera de sesión + cabeceras de paquete + payload + feedback",
+    "wire_bytes": "application_bytes + 40 bytes (IPv4+UDP+RTP sin extensiones) por paquete y por feedback; ROHC 4 bytes solo como sensibilidad idealizada",
+    "reception_rule": "prefijo por slot: la franja t solo es utilizable si llegaron todas las inferiores del mismo slot; K del frame = mayor etapa con prefijo completo; 0 = hueco",
+    "concealment": "frames con K=0: repetir el último latente mixto recibido; si no existe (pérdida al inicio), latente de silencio codificado (decisión de 2B-0)",
+    "opus_packetization": "misma máscara temporal (stream base) sobre 8 frames de 20 ms; 2 paquetes de 80 ms por slot que se pierden juntos; PLC nativo de libopus; sin FEC en banda",
+    "not_included": [
+      "FEC",
+      "retransmisión",
+      "pérdida/retraso del feedback",
+      "cifrado",
+      "jitter",
+      "capa de enlace"
+    ]
+  },
+  "aggregates": {
+    "clean": {
+      "adaptive": {
+        "n_minds_rows": 70,
+        "n_seeds": 1,
+        "accuracy_mean_over_seeds": 0.9714285714285714,
+        "accuracy_per_seed": [
+          0.9714285714285714
+        ],
+        "accuracy_pooled": 0.9714285714285714,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.9714285714285714,
+          "ci_low": 0.9016774388157609,
+          "ci_high": 0.9921293880545587,
+          "k": 68,
+          "n": 70,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.9702380952380952,
+        "intent_flips_vs_clean_fraction": 0.0,
+        "wer_fleurs_mean": null,
+        "wer_minds_mean": 0.6423367161533923,
+        "mean_final_k": 4.171428571428572,
+        "k_distribution": {
+          "2": 22,
+          "4": 34,
+          "8": 14
+        },
+        "messages_mean": 1.8857142857142857,
+        "app_bytes_sent_mean": 1113.8857142857144,
+        "app_bytes_received_mean": 1113.8857142857144,
+        "wire_bytes_sent_mean": 5271.6,
+        "app_bps_aggregate": 977.6446094550947,
+        "wire_bps_aggregate": 4626.822354489348,
+        "wire_bps_aggregate_rohc": 1342.56238395852,
+        "raw_token_bps_aggregate": 528.8981855946644,
+        "packets_lost_fraction": 0.0,
+        "hole_frames_fraction": null
+      },
+      "k2": {
+        "n_minds_rows": 70,
+        "n_seeds": 1,
+        "accuracy_mean_over_seeds": 0.6,
+        "accuracy_per_seed": [
+          0.6
+        ],
+        "accuracy_pooled": 0.6,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.6,
+          "ci_low": 0.48293796477356277,
+          "ci_high": 0.7066574227443838,
+          "k": 42,
+          "n": 70,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.585645143838421,
+        "intent_flips_vs_clean_fraction": 0.0,
+        "wer_fleurs_mean": 0.39967831013030247,
+        "wer_minds_mean": 1.024825171884294,
+        "mean_final_k": 2.0,
+        "k_distribution": null,
+        "messages_mean": 1.0,
+        "app_bytes_sent_mean": 634.06,
+        "app_bytes_received_mean": 634.06,
+        "wire_bytes_sent_mean": 3072.06,
+        "app_bps_aggregate": 523.9950792303575,
+        "wire_bps_aggregate": 2538.7886368804407,
+        "wire_bps_aggregate_rohc": 725.4744349953659,
+        "raw_token_bps_aggregate": 275.94324974042286,
+        "packets_lost_fraction": 0.0,
+        "hole_frames_fraction": 0.0
+      },
+      "k4": {
+        "n_minds_rows": 70,
+        "n_seeds": 1,
+        "accuracy_mean_over_seeds": 0.8142857142857143,
+        "accuracy_per_seed": [
+          0.8142857142857143
+        ],
+        "accuracy_pooled": 0.8142857142857143,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.8142857142857143,
+          "ci_low": 0.7077442179325669,
+          "ci_high": 0.8881269999809797,
+          "k": 57,
+          "n": 70,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.8168446632732349,
+        "intent_flips_vs_clean_fraction": 0.0,
+        "wer_fleurs_mean": 0.126540457627875,
+        "wer_minds_mean": 0.8667684346805304,
+        "mean_final_k": 4.0,
+        "k_distribution": null,
+        "messages_mean": 2.0,
+        "app_bytes_sent_mean": 1242.12,
+        "app_bytes_received_mean": 1242.12,
+        "wire_bytes_sent_mean": 6118.12,
+        "app_bps_aggregate": 1026.5034347121907,
+        "wire_bps_aggregate": 5056.090550012357,
+        "wire_bps_aggregate_rohc": 1429.4621462422074,
+        "raw_token_bps_aggregate": 551.8864994808457,
+        "packets_lost_fraction": 0.0,
+        "hole_frames_fraction": 0.0
+      },
+      "k8": {
+        "n_minds_rows": 70,
+        "n_seeds": 1,
+        "accuracy_mean_over_seeds": 0.9714285714285714,
+        "accuracy_per_seed": [
+          0.9714285714285714
+        ],
+        "accuracy_pooled": 0.9714285714285714,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.9714285714285714,
+          "ci_low": 0.9016774388157609,
+          "ci_high": 0.9921293880545587,
+          "k": 68,
+          "n": 70,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.9702380952380952,
+        "intent_flips_vs_clean_fraction": 0.0,
+        "wer_fleurs_mean": 0.05270686215931965,
+        "wer_minds_mean": 0.47051679203338576,
+        "mean_final_k": 8.0,
+        "k_distribution": null,
+        "messages_mean": 3.0,
+        "app_bytes_sent_mean": 2153.97,
+        "app_bytes_received_mean": 2153.97,
+        "wire_bytes_sent_mean": 9467.97,
+        "app_bps_aggregate": 1780.0676289464927,
+        "wire_bps_aggregate": 7824.448301896742,
+        "wire_bps_aggregate_rohc": 2384.505696241518,
+        "raw_token_bps_aggregate": 1103.7729989616914,
+        "packets_lost_fraction": 0.0,
+        "hole_frames_fraction": 0.0
+      },
+      "k8wp": {
+        "n_minds_rows": 70,
+        "n_seeds": 1,
+        "accuracy_mean_over_seeds": 0.9714285714285714,
+        "accuracy_per_seed": [
+          0.9714285714285714
+        ],
+        "accuracy_pooled": 0.9714285714285714,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.9714285714285714,
+          "ci_low": 0.9016774388157609,
+          "ci_high": 0.9921293880545587,
+          "k": 68,
+          "n": 70,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.9702380952380952,
+        "intent_flips_vs_clean_fraction": 0.0,
+        "wer_fleurs_mean": 0.05270686215931965,
+        "wer_minds_mean": 0.47051679203338576,
+        "mean_final_k": null,
+        "k_distribution": null,
+        "messages_mean": 3.0,
+        "app_bytes_sent_mean": 2153.97,
+        "app_bytes_received_mean": 2153.97,
+        "wire_bytes_sent_mean": 9467.97,
+        "app_bps_aggregate": 1780.0676289464927,
+        "wire_bps_aggregate": 7824.448301896742,
+        "wire_bps_aggregate_rohc": 2384.505696241518,
+        "raw_token_bps_aggregate": 1103.7729989616914,
+        "packets_lost_fraction": 0.0,
+        "hole_frames_fraction": 0.0
+      },
+      "opus_6k": {
+        "n_minds_rows": 70,
+        "n_seeds": 1,
+        "accuracy_mean_over_seeds": 0.9714285714285714,
+        "accuracy_per_seed": [
+          0.9714285714285714
+        ],
+        "accuracy_pooled": 0.9714285714285714,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.9714285714285714,
+          "ci_low": 0.9016774388157609,
+          "ci_high": 0.9921293880545587,
+          "k": 68,
+          "n": 70,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.9711399711399711,
+        "intent_flips_vs_clean_fraction": 0.0,
+        "wer_fleurs_mean": 0.05380353643872319,
+        "wer_minds_mean": 0.43325393697126147,
+        "mean_final_k": null,
+        "k_distribution": null,
+        "messages_mean": 1.0,
+        "app_bytes_sent_mean": 7265.85,
+        "app_bytes_received_mean": 7265.85,
+        "wire_bytes_sent_mean": 12122.65,
+        "app_bps_aggregate": 6004.588913392886,
+        "wire_bps_aggregate": 10018.308909617219,
+        "wire_bps_aggregate_rohc": 6405.960913015319,
+        "raw_token_bps_aggregate": null,
+        "packets_lost_fraction": 0.0,
+        "hole_frames_fraction": null
+      },
+      "opus_12k": {
+        "n_minds_rows": 70,
+        "n_seeds": 1,
+        "accuracy_mean_over_seeds": 0.9857142857142858,
+        "accuracy_per_seed": [
+          0.9857142857142858
+        ],
+        "accuracy_pooled": 0.9857142857142858,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.9857142857142858,
+          "ci_low": 0.9234181286879168,
+          "ci_high": 0.9974737535421097,
+          "k": 69,
+          "n": 70,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.9855699855699855,
+        "intent_flips_vs_clean_fraction": 0.0,
+        "wer_fleurs_mean": 0.0320767795211768,
+        "wer_minds_mean": 0.4027899436898162,
+        "mean_final_k": null,
+        "k_distribution": null,
+        "messages_mean": 1.0,
+        "app_bytes_sent_mean": 14531.7,
+        "app_bytes_received_mean": 14531.7,
+        "wire_bytes_sent_mean": 19388.5,
+        "app_bps_aggregate": 12009.177826785772,
+        "wire_bps_aggregate": 16022.897823010106,
+        "wire_bps_aggregate_rohc": 12410.549826408205,
+        "raw_token_bps_aggregate": null,
+        "packets_lost_fraction": 0.0,
+        "hole_frames_fraction": null
+      },
+      "opus_24k": {
+        "n_minds_rows": 70,
+        "n_seeds": 1,
+        "accuracy_mean_over_seeds": 0.9857142857142858,
+        "accuracy_per_seed": [
+          0.9857142857142858
+        ],
+        "accuracy_pooled": 0.9857142857142858,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.9857142857142858,
+          "ci_low": 0.9234181286879168,
+          "ci_high": 0.9974737535421097,
+          "k": 69,
+          "n": 70,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.9855699855699855,
+        "intent_flips_vs_clean_fraction": 0.0,
+        "wer_fleurs_mean": 0.03406508361474406,
+        "wer_minds_mean": 0.3937516504260669,
+        "mean_final_k": null,
+        "k_distribution": null,
+        "messages_mean": 1.0,
+        "app_bytes_sent_mean": 29063.4,
+        "app_bytes_received_mean": 29063.4,
+        "wire_bytes_sent_mean": 33920.2,
+        "app_bps_aggregate": 24018.355653571543,
+        "wire_bps_aggregate": 28032.075649795876,
+        "wire_bps_aggregate_rohc": 24419.72765319398,
+        "raw_token_bps_aggregate": null,
+        "packets_lost_fraction": 0.0,
+        "hole_frames_fraction": null
+      }
+    },
+    "iid05": {
+      "adaptive": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.8904761904761905,
+        "accuracy_per_seed": [
+          0.8857142857142857,
+          0.8571428571428571,
+          0.9285714285714286
+        ],
+        "accuracy_pooled": 0.8904761904761904,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.8904761904761904,
+          "ci_low": 0.8410210175570534,
+          "ci_high": 0.9259022951833158,
+          "k": 187,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.8881137643145033,
+        "intent_flips_vs_clean_fraction": 0.1,
+        "wer_fleurs_mean": null,
+        "wer_minds_mean": 0.7660666801805045,
+        "mean_final_k": 4.40952380952381,
+        "k_distribution": {
+          "2": 59,
+          "4": 100,
+          "8": 51
+        },
+        "messages_mean": 1.9619047619047618,
+        "app_bytes_sent_mean": 1203.304761904762,
+        "app_bytes_received_mean": 1145.304761904762,
+        "wire_bytes_sent_mean": 5632.638095238095,
+        "app_bps_aggregate": 1056.1266734282635,
+        "wire_bps_aggregate": 4943.701315311465,
+        "wire_bps_aggregate_rohc": 1444.8841376165838,
+        "raw_token_bps_aggregate": 581.6420362084357,
+        "packets_lost_fraction": 0.0504334121355398,
+        "hole_frames_fraction": null
+      },
+      "k2": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.5,
+        "accuracy_per_seed": [
+          0.5,
+          0.4714285714285714,
+          0.5285714285714286
+        ],
+        "accuracy_pooled": 0.5,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.5,
+          "ci_low": 0.4329849816099346,
+          "ci_high": 0.5670150183900654,
+          "k": 105,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.4993195694306139,
+        "intent_flips_vs_clean_fraction": 0.3142857142857143,
+        "wer_fleurs_mean": 0.5600061691075897,
+        "wer_minds_mean": 1.2403399370344503,
+        "mean_final_k": 2.0,
+        "k_distribution": null,
+        "messages_mean": 1.0,
+        "app_bytes_sent_mean": 634.06,
+        "app_bytes_received_mean": 605.0866666666667,
+        "wire_bytes_sent_mean": 3072.06,
+        "app_bps_aggregate": 523.9950792303571,
+        "wire_bps_aggregate": 2538.7886368804384,
+        "wire_bps_aggregate_rohc": 725.4744349953652,
+        "raw_token_bps_aggregate": 275.94324974042263,
+        "packets_lost_fraction": 0.047634673229423025,
+        "hole_frames_fraction": 0.04765826607368363
+      },
+      "k4": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.780952380952381,
+        "accuracy_per_seed": [
+          0.7714285714285715,
+          0.7428571428571429,
+          0.8285714285714286
+        ],
+        "accuracy_pooled": 0.780952380952381,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.780952380952381,
+          "ci_low": 0.7202411069598703,
+          "ci_high": 0.8315695692801516,
+          "k": 164,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.7752500128801697,
+        "intent_flips_vs_clean_fraction": 0.2,
+        "wer_fleurs_mean": 0.21912277878123285,
+        "wer_minds_mean": 0.8387680722771695,
+        "mean_final_k": 4.0,
+        "k_distribution": null,
+        "messages_mean": 2.0,
+        "app_bytes_sent_mean": 1242.12,
+        "app_bytes_received_mean": 1182.6733333333334,
+        "wire_bytes_sent_mean": 6118.12,
+        "app_bps_aggregate": 1026.5034347121898,
+        "wire_bps_aggregate": 5056.090550012353,
+        "wire_bps_aggregate_rohc": 1429.462146242206,
+        "raw_token_bps_aggregate": 551.8864994808453,
+        "packets_lost_fraction": 0.04886519004648619,
+        "hole_frames_fraction": 0.04765826607368363
+      },
+      "k8": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.9238095238095237,
+        "accuracy_per_seed": [
+          0.9,
+          0.9285714285714286,
+          0.9428571428571428
+        ],
+        "accuracy_pooled": 0.9238095238095239,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.9238095238095239,
+          "ci_low": 0.8798317637393371,
+          "ci_high": 0.9525606122837467,
+          "k": 194,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.9209372699362667,
+        "intent_flips_vs_clean_fraction": 0.06666666666666667,
+        "wer_fleurs_mean": 0.12213137726118538,
+        "wer_minds_mean": 0.5745785820903955,
+        "mean_final_k": 8.0,
+        "k_distribution": null,
+        "messages_mean": 3.0,
+        "app_bytes_sent_mean": 2153.97,
+        "app_bytes_received_mean": 2046.59,
+        "wire_bytes_sent_mean": 9467.97,
+        "app_bps_aggregate": 1780.0676289464911,
+        "wire_bps_aggregate": 7824.448301896735,
+        "wire_bps_aggregate_rohc": 2384.5056962415156,
+        "raw_token_bps_aggregate": 1103.7729989616905,
+        "packets_lost_fraction": 0.05011393674232066,
+        "hole_frames_fraction": 0.04765826607368363
+      },
+      "k8wp": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.9142857142857143,
+        "accuracy_per_seed": [
+          0.8714285714285714,
+          0.9285714285714286,
+          0.9428571428571428
+        ],
+        "accuracy_pooled": 0.9142857142857143,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.9142857142857143,
+          "ci_low": 0.8685919016142225,
+          "ci_high": 0.945095027756657,
+          "k": 192,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.9112484280227191,
+        "intent_flips_vs_clean_fraction": 0.0761904761904762,
+        "wer_fleurs_mean": 0.13507735022153874,
+        "wer_minds_mean": 0.6117062570757057,
+        "mean_final_k": null,
+        "k_distribution": null,
+        "messages_mean": 3.0,
+        "app_bytes_sent_mean": 2153.97,
+        "app_bytes_received_mean": 2046.59,
+        "wire_bytes_sent_mean": 9467.97,
+        "app_bps_aggregate": 1780.0676289464911,
+        "wire_bps_aggregate": 7824.448301896735,
+        "wire_bps_aggregate_rohc": 2384.5056962415156,
+        "raw_token_bps_aggregate": 1103.7729989616905,
+        "packets_lost_fraction": 0.05011393674232066,
+        "hole_frames_fraction": 0.04765826607368363
+      },
+      "opus_6k": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.9380952380952382,
+        "accuracy_per_seed": [
+          0.9285714285714286,
+          0.9285714285714286,
+          0.9571428571428572
+        ],
+        "accuracy_pooled": 0.9380952380952381,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.9380952380952381,
+          "ci_low": 0.8969814042650159,
+          "ci_high": 0.9634691417363739,
+          "k": 197,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.9375100645307507,
+        "intent_flips_vs_clean_fraction": 0.03333333333333333,
+        "wer_fleurs_mean": 0.07985436980555646,
+        "wer_minds_mean": 0.45685107237287503,
+        "mean_final_k": null,
+        "k_distribution": null,
+        "messages_mean": 1.0,
+        "app_bytes_sent_mean": 7265.85,
+        "app_bytes_received_mean": 6919.25,
+        "wire_bytes_sent_mean": 12122.65,
+        "app_bps_aggregate": 6004.58891339288,
+        "wire_bps_aggregate": 10018.30890961721,
+        "wire_bps_aggregate_rohc": 6405.960913015313,
+        "raw_token_bps_aggregate": null,
+        "packets_lost_fraction": 0.04765826607368363,
+        "hole_frames_fraction": null
+      },
+      "opus_12k": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.9857142857142858,
+        "accuracy_per_seed": [
+          0.9857142857142858,
+          0.9857142857142858,
+          0.9857142857142858
+        ],
+        "accuracy_pooled": 0.9857142857142858,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.9857142857142858,
+          "ci_low": 0.9588478946044763,
+          "ci_high": 0.9951298846579344,
+          "k": 207,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.9855699855699855,
+        "intent_flips_vs_clean_fraction": 0.0,
+        "wer_fleurs_mean": 0.0472028666602706,
+        "wer_minds_mean": 0.4227846258853613,
+        "mean_final_k": null,
+        "k_distribution": null,
+        "messages_mean": 1.0,
+        "app_bytes_sent_mean": 14531.7,
+        "app_bytes_received_mean": 13838.5,
+        "wire_bytes_sent_mean": 19388.5,
+        "app_bps_aggregate": 12009.17782678576,
+        "wire_bps_aggregate": 16022.897823010091,
+        "wire_bps_aggregate_rohc": 12410.549826408194,
+        "raw_token_bps_aggregate": null,
+        "packets_lost_fraction": 0.04765826607368363,
+        "hole_frames_fraction": null
+      },
+      "opus_24k": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.9857142857142858,
+        "accuracy_per_seed": [
+          0.9857142857142858,
+          0.9857142857142858,
+          0.9857142857142858
+        ],
+        "accuracy_pooled": 0.9857142857142858,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.9857142857142858,
+          "ci_low": 0.9588478946044763,
+          "ci_high": 0.9951298846579344,
+          "k": 207,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.9855699855699855,
+        "intent_flips_vs_clean_fraction": 0.0,
+        "wer_fleurs_mean": 0.04650246103387402,
+        "wer_minds_mean": 0.41060464734589985,
+        "mean_final_k": null,
+        "k_distribution": null,
+        "messages_mean": 1.0,
+        "app_bytes_sent_mean": 29063.4,
+        "app_bytes_received_mean": 27677.0,
+        "wire_bytes_sent_mean": 33920.2,
+        "app_bps_aggregate": 24018.35565357152,
+        "wire_bps_aggregate": 28032.07564979585,
+        "wire_bps_aggregate_rohc": 24419.727653193957,
+        "raw_token_bps_aggregate": null,
+        "packets_lost_fraction": 0.04765826607368363,
+        "hole_frames_fraction": null
+      }
+    },
+    "iid10": {
+      "adaptive": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.7714285714285714,
+        "accuracy_per_seed": [
+          0.7571428571428571,
+          0.7571428571428571,
+          0.8
+        ],
+        "accuracy_pooled": 0.7714285714285715,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.7714285714285715,
+          "ci_low": 0.7100609012490908,
+          "ci_high": 0.823044328338727,
+          "k": 162,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.7766771341413593,
+        "intent_flips_vs_clean_fraction": 0.21904761904761905,
+        "wer_fleurs_mean": null,
+        "wer_minds_mean": 1.0941178447111797,
+        "mean_final_k": 4.895238095238096,
+        "k_distribution": {
+          "2": 44,
+          "4": 97,
+          "8": 69
+        },
+        "messages_mean": 2.119047619047619,
+        "app_bytes_sent_mean": 1329.9333333333334,
+        "app_bytes_received_mean": 1198.8428571428572,
+        "wire_bytes_sent_mean": 6155.647619047619,
+        "app_bps_aggregate": 1167.2671061247438,
+        "wire_bps_aggregate": 5402.740725807848,
+        "wire_bps_aggregate_rohc": 1590.8144680930543,
+        "raw_token_bps_aggregate": 654.4076318144035,
+        "packets_lost_fraction": 0.10325431900361591,
+        "hole_frames_fraction": null
+      },
+      "k2": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.3904761904761905,
+        "accuracy_per_seed": [
+          0.35714285714285715,
+          0.35714285714285715,
+          0.45714285714285713
+        ],
+        "accuracy_pooled": 0.3904761904761905,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.3904761904761905,
+          "ci_low": 0.3270265848084364,
+          "ci_high": 0.4578607786912161,
+          "k": 82,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.4037714526393568,
+        "intent_flips_vs_clean_fraction": 0.4714285714285714,
+        "wer_fleurs_mean": 0.8110082749612011,
+        "wer_minds_mean": 1.4567848199888935,
+        "mean_final_k": 2.0,
+        "k_distribution": null,
+        "messages_mean": 1.0,
+        "app_bytes_sent_mean": 634.06,
+        "app_bytes_received_mean": 573.24,
+        "wire_bytes_sent_mean": 3072.06,
+        "app_bps_aggregate": 523.9950792303571,
+        "wire_bps_aggregate": 2538.7886368804384,
+        "wire_bps_aggregate_rohc": 725.4744349953652,
+        "raw_token_bps_aggregate": 275.94324974042263,
+        "packets_lost_fraction": 0.09991796554552912,
+        "hole_frames_fraction": 0.10009333992203372
+      },
+      "k4": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.6761904761904761,
+        "accuracy_per_seed": [
+          0.6571428571428571,
+          0.6714285714285714,
+          0.7
+        ],
+        "accuracy_pooled": 0.6761904761904762,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.6761904761904762,
+          "ci_low": 0.6102291158867216,
+          "ci_high": 0.735821647179055,
+          "k": 142,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.6846618383896086,
+        "intent_flips_vs_clean_fraction": 0.28095238095238095,
+        "wer_fleurs_mean": 0.4858309510240646,
+        "wer_minds_mean": 1.0141974690152376,
+        "mean_final_k": 4.0,
+        "k_distribution": null,
+        "messages_mean": 2.0,
+        "app_bytes_sent_mean": 1242.12,
+        "app_bytes_received_mean": 1119.0733333333333,
+        "wire_bytes_sent_mean": 6118.12,
+        "app_bps_aggregate": 1026.5034347121898,
+        "wire_bps_aggregate": 5056.090550012353,
+        "wire_bps_aggregate_rohc": 1429.462146242206,
+        "raw_token_bps_aggregate": 551.8864994808453,
+        "packets_lost_fraction": 0.10112113754443533,
+        "hole_frames_fraction": 0.10009333992203372
+      },
+      "k8": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.8142857142857144,
+        "accuracy_per_seed": [
+          0.7571428571428571,
+          0.8428571428571429,
+          0.8428571428571429
+        ],
+        "accuracy_pooled": 0.8142857142857143,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.8142857142857143,
+          "ci_low": 0.7562139222626946,
+          "ci_high": 0.8610658172600417,
+          "k": 171,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.8146115433469214,
+        "intent_flips_vs_clean_fraction": 0.1761904761904762,
+        "wer_fleurs_mean": 0.23409121753665324,
+        "wer_minds_mean": 0.8592821625569638,
+        "mean_final_k": 8.0,
+        "k_distribution": null,
+        "messages_mean": 3.0,
+        "app_bytes_sent_mean": 2153.97,
+        "app_bytes_received_mean": 1935.49,
+        "wire_bytes_sent_mean": 9467.97,
+        "app_bps_aggregate": 1780.0676289464911,
+        "wire_bps_aggregate": 7824.448301896735,
+        "wire_bps_aggregate_rohc": 2384.5056962415156,
+        "raw_token_bps_aggregate": 1103.7729989616905,
+        "packets_lost_fraction": 0.10232430954334154,
+        "hole_frames_fraction": 0.10009333992203372
+      },
+      "k8wp": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.7857142857142857,
+        "accuracy_per_seed": [
+          0.7428571428571429,
+          0.8428571428571429,
+          0.7714285714285715
+        ],
+        "accuracy_pooled": 0.7857142857142857,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.7857142857142857,
+          "ci_low": 0.7253467198794229,
+          "ci_high": 0.8358166796867009,
+          "k": 165,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.7880327067921634,
+        "intent_flips_vs_clean_fraction": 0.20476190476190476,
+        "wer_fleurs_mean": 0.24998480153058505,
+        "wer_minds_mean": 0.8418898282401837,
+        "mean_final_k": null,
+        "k_distribution": null,
+        "messages_mean": 3.0,
+        "app_bytes_sent_mean": 2153.97,
+        "app_bytes_received_mean": 1935.49,
+        "wire_bytes_sent_mean": 9467.97,
+        "app_bps_aggregate": 1780.0676289464911,
+        "wire_bps_aggregate": 7824.448301896735,
+        "wire_bps_aggregate_rohc": 2384.5056962415156,
+        "raw_token_bps_aggregate": 1103.7729989616905,
+        "packets_lost_fraction": 0.10232430954334154,
+        "hole_frames_fraction": 0.10009333992203372
+      },
+      "opus_6k": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.919047619047619,
+        "accuracy_per_seed": [
+          0.8714285714285714,
+          0.9571428571428572,
+          0.9285714285714286
+        ],
+        "accuracy_pooled": 0.919047619047619,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.919047619047619,
+          "ci_low": 0.8741945434227295,
+          "ci_high": 0.9488451092742521,
+          "k": 193,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.9176100274930324,
+        "intent_flips_vs_clean_fraction": 0.05714285714285714,
+        "wer_fleurs_mean": 0.11531613012115663,
+        "wer_minds_mean": 0.5152978283165487,
+        "mean_final_k": null,
+        "k_distribution": null,
+        "messages_mean": 1.0,
+        "app_bytes_sent_mean": 7265.85,
+        "app_bytes_received_mean": 6538.05,
+        "wire_bytes_sent_mean": 12122.65,
+        "app_bps_aggregate": 6004.58891339288,
+        "wire_bps_aggregate": 10018.30890961721,
+        "wire_bps_aggregate_rohc": 6405.960913015313,
+        "raw_token_bps_aggregate": null,
+        "packets_lost_fraction": 0.10009333992203372,
+        "hole_frames_fraction": null
+      },
+      "opus_12k": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.9761904761904763,
+        "accuracy_per_seed": [
+          0.9571428571428572,
+          0.9857142857142858,
+          0.9857142857142858
+        ],
+        "accuracy_pooled": 0.9761904761904762,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.9761904761904762,
+          "ci_low": 0.945484236149039,
+          "ci_high": 0.9897880964611674,
+          "k": 205,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.9758404260138214,
+        "intent_flips_vs_clean_fraction": 0.009523809523809525,
+        "wer_fleurs_mean": 0.07180798649855706,
+        "wer_minds_mean": 0.44703377311048187,
+        "mean_final_k": null,
+        "k_distribution": null,
+        "messages_mean": 1.0,
+        "app_bytes_sent_mean": 14531.7,
+        "app_bytes_received_mean": 13076.1,
+        "wire_bytes_sent_mean": 19388.5,
+        "app_bps_aggregate": 12009.17782678576,
+        "wire_bps_aggregate": 16022.897823010091,
+        "wire_bps_aggregate_rohc": 12410.549826408194,
+        "raw_token_bps_aggregate": null,
+        "packets_lost_fraction": 0.10009333992203372,
+        "hole_frames_fraction": null
+      },
+      "opus_24k": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.9857142857142858,
+        "accuracy_per_seed": [
+          0.9857142857142858,
+          0.9857142857142858,
+          0.9857142857142858
+        ],
+        "accuracy_pooled": 0.9857142857142858,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.9857142857142858,
+          "ci_low": 0.9588478946044763,
+          "ci_high": 0.9951298846579344,
+          "k": 207,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.9855699855699855,
+        "intent_flips_vs_clean_fraction": 0.0,
+        "wer_fleurs_mean": 0.06435198577541776,
+        "wer_minds_mean": 0.43320161212424513,
+        "mean_final_k": null,
+        "k_distribution": null,
+        "messages_mean": 1.0,
+        "app_bytes_sent_mean": 29063.4,
+        "app_bytes_received_mean": 26152.2,
+        "wire_bytes_sent_mean": 33920.2,
+        "app_bps_aggregate": 24018.35565357152,
+        "wire_bps_aggregate": 28032.07564979585,
+        "wire_bps_aggregate_rohc": 24419.727653193957,
+        "raw_token_bps_aggregate": null,
+        "packets_lost_fraction": 0.10009333992203372,
+        "hole_frames_fraction": null
+      }
+    },
+    "ge05": {
+      "adaptive": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.8952380952380953,
+        "accuracy_per_seed": [
+          0.9428571428571428,
+          0.8142857142857143,
+          0.9285714285714286
+        ],
+        "accuracy_pooled": 0.8952380952380953,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.8952380952380953,
+          "ci_low": 0.8464822525782154,
+          "ci_high": 0.9297937834882559,
+          "k": 188,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.8935643779642285,
+        "intent_flips_vs_clean_fraction": 0.08571428571428572,
+        "wer_fleurs_mean": null,
+        "wer_minds_mean": 0.7516386055542422,
+        "mean_final_k": 4.352380952380952,
+        "k_distribution": {
+          "2": 65,
+          "4": 94,
+          "8": 51
+        },
+        "messages_mean": 1.9333333333333333,
+        "app_bytes_sent_mean": 1158.3142857142857,
+        "app_bytes_received_mean": 1099.8285714285714,
+        "wire_bytes_sent_mean": 5433.171428571429,
+        "app_bps_aggregate": 1016.6390527861026,
+        "wire_bps_aggregate": 4768.631728789573,
+        "wire_bps_aggregate_rohc": 1391.8383203864496,
+        "raw_token_bps_aggregate": 557.1493045331368,
+        "packets_lost_fraction": 0.05336479557108499,
+        "hole_frames_fraction": null
+      },
+      "k2": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.5285714285714286,
+        "accuracy_per_seed": [
+          0.5428571428571428,
+          0.5428571428571428,
+          0.5
+        ],
+        "accuracy_pooled": 0.5285714285714286,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.5285714285714286,
+          "ci_low": 0.4611506846498906,
+          "ci_high": 0.5949656553067219,
+          "k": 111,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.5178656070978231,
+        "intent_flips_vs_clean_fraction": 0.2619047619047619,
+        "wer_fleurs_mean": 0.4666077580803312,
+        "wer_minds_mean": 1.3175727983454315,
+        "mean_final_k": 2.0,
+        "k_distribution": null,
+        "messages_mean": 1.0,
+        "app_bytes_sent_mean": 634.06,
+        "app_bytes_received_mean": 603.34,
+        "wire_bytes_sent_mean": 3072.06,
+        "app_bps_aggregate": 523.9950792303571,
+        "wire_bps_aggregate": 2538.7886368804384,
+        "wire_bps_aggregate_rohc": 725.4744349953652,
+        "raw_token_bps_aggregate": 275.94324974042263,
+        "packets_lost_fraction": 0.05053322395406071,
+        "hole_frames_fraction": 0.050513369571185414
+      },
+      "k4": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.7809523809523808,
+        "accuracy_per_seed": [
+          0.8,
+          0.7285714285714285,
+          0.8142857142857143
+        ],
+        "accuracy_pooled": 0.780952380952381,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.780952380952381,
+          "ci_low": 0.7202411069598703,
+          "ci_high": 0.8315695692801516,
+          "k": 164,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.7778999933798557,
+        "intent_flips_vs_clean_fraction": 0.1523809523809524,
+        "wer_fleurs_mean": 0.23110070589044704,
+        "wer_minds_mean": 0.8150073923474603,
+        "mean_final_k": 4.0,
+        "k_distribution": null,
+        "messages_mean": 2.0,
+        "app_bytes_sent_mean": 1242.12,
+        "app_bytes_received_mean": 1180.0033333333333,
+        "wire_bytes_sent_mean": 6118.12,
+        "app_bps_aggregate": 1026.5034347121898,
+        "wire_bps_aggregate": 5056.090550012353,
+        "wire_bps_aggregate_rohc": 1429.462146242206,
+        "raw_token_bps_aggregate": 551.8864994808453,
+        "packets_lost_fraction": 0.05108012031719989,
+        "hole_frames_fraction": 0.050513369571185414
+      },
+      "k8": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.9142857142857143,
+        "accuracy_per_seed": [
+          0.9285714285714286,
+          0.8714285714285714,
+          0.9428571428571428
+        ],
+        "accuracy_pooled": 0.9142857142857143,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.9142857142857143,
+          "ci_low": 0.8685919016142225,
+          "ci_high": 0.945095027756657,
+          "k": 192,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.9126427335960962,
+        "intent_flips_vs_clean_fraction": 0.06666666666666667,
+        "wer_fleurs_mean": 0.12012757410648779,
+        "wer_minds_mean": 0.6397227242154314,
+        "mean_final_k": 8.0,
+        "k_distribution": null,
+        "messages_mean": 3.0,
+        "app_bytes_sent_mean": 2153.97,
+        "app_bytes_received_mean": 2045.4533333333334,
+        "wire_bytes_sent_mean": 9467.97,
+        "app_bps_aggregate": 1780.0676289464911,
+        "wire_bps_aggregate": 7824.448301896735,
+        "wire_bps_aggregate_rohc": 2384.5056962415156,
+        "raw_token_bps_aggregate": 1103.7729989616905,
+        "packets_lost_fraction": 0.05102543068088597,
+        "hole_frames_fraction": 0.050513369571185414
+      },
+      "k8wp": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.8857142857142857,
+        "accuracy_per_seed": [
+          0.9,
+          0.8571428571428571,
+          0.9
+        ],
+        "accuracy_pooled": 0.8857142857142857,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.8857142857142857,
+          "ci_low": 0.8355832948789587,
+          "ci_high": 0.9219872945353084,
+          "k": 186,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.8826473869960564,
+        "intent_flips_vs_clean_fraction": 0.1,
+        "wer_fleurs_mean": 0.12673057452209435,
+        "wer_minds_mean": 0.6263316016875394,
+        "mean_final_k": null,
+        "k_distribution": null,
+        "messages_mean": 3.0,
+        "app_bytes_sent_mean": 2153.97,
+        "app_bytes_received_mean": 2045.4533333333334,
+        "wire_bytes_sent_mean": 9467.97,
+        "app_bps_aggregate": 1780.0676289464911,
+        "wire_bps_aggregate": 7824.448301896735,
+        "wire_bps_aggregate_rohc": 2384.5056962415156,
+        "raw_token_bps_aggregate": 1103.7729989616905,
+        "packets_lost_fraction": 0.05102543068088597,
+        "hole_frames_fraction": 0.050513369571185414
+      },
+      "opus_6k": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.9476190476190477,
+        "accuracy_per_seed": [
+          0.9428571428571428,
+          0.9428571428571428,
+          0.9571428571428572
+        ],
+        "accuracy_pooled": 0.9476190476190476,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.9476190476190476,
+          "ci_low": 0.9086531927799304,
+          "ci_high": 0.9705027998736635,
+          "k": 199,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.947208897644898,
+        "intent_flips_vs_clean_fraction": 0.02857142857142857,
+        "wer_fleurs_mean": 0.0974124096380739,
+        "wer_minds_mean": 0.46311445491885356,
+        "mean_final_k": null,
+        "k_distribution": null,
+        "messages_mean": 1.0,
+        "app_bytes_sent_mean": 7265.85,
+        "app_bytes_received_mean": 6898.75,
+        "wire_bytes_sent_mean": 12122.65,
+        "app_bps_aggregate": 6004.58891339288,
+        "wire_bps_aggregate": 10018.30890961721,
+        "wire_bps_aggregate_rohc": 6405.960913015313,
+        "raw_token_bps_aggregate": null,
+        "packets_lost_fraction": 0.050513369571185414,
+        "hole_frames_fraction": null
+      },
+      "opus_12k": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.9761904761904763,
+        "accuracy_per_seed": [
+          0.9857142857142858,
+          0.9714285714285714,
+          0.9714285714285714
+        ],
+        "accuracy_pooled": 0.9761904761904762,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.9761904761904762,
+          "ci_low": 0.945484236149039,
+          "ci_high": 0.9897880964611674,
+          "k": 205,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.9764298748791322,
+        "intent_flips_vs_clean_fraction": 0.009523809523809525,
+        "wer_fleurs_mean": 0.07296874006352373,
+        "wer_minds_mean": 0.4382213416092695,
+        "mean_final_k": null,
+        "k_distribution": null,
+        "messages_mean": 1.0,
+        "app_bytes_sent_mean": 14531.7,
+        "app_bytes_received_mean": 13797.5,
+        "wire_bytes_sent_mean": 19388.5,
+        "app_bps_aggregate": 12009.17782678576,
+        "wire_bps_aggregate": 16022.897823010091,
+        "wire_bps_aggregate_rohc": 12410.549826408194,
+        "raw_token_bps_aggregate": null,
+        "packets_lost_fraction": 0.050513369571185414,
+        "hole_frames_fraction": null
+      },
+      "opus_24k": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.9857142857142858,
+        "accuracy_per_seed": [
+          0.9857142857142858,
+          0.9857142857142858,
+          0.9857142857142858
+        ],
+        "accuracy_pooled": 0.9857142857142858,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.9857142857142858,
+          "ci_low": 0.9588478946044763,
+          "ci_high": 0.9951298846579344,
+          "k": 207,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.9855699855699855,
+        "intent_flips_vs_clean_fraction": 0.0,
+        "wer_fleurs_mean": 0.07047420889786432,
+        "wer_minds_mean": 0.4176827084086393,
+        "mean_final_k": null,
+        "k_distribution": null,
+        "messages_mean": 1.0,
+        "app_bytes_sent_mean": 29063.4,
+        "app_bytes_received_mean": 27595.0,
+        "wire_bytes_sent_mean": 33920.2,
+        "app_bps_aggregate": 24018.35565357152,
+        "wire_bps_aggregate": 28032.07564979585,
+        "wire_bps_aggregate_rohc": 24419.727653193957,
+        "raw_token_bps_aggregate": null,
+        "packets_lost_fraction": 0.050513369571185414,
+        "hole_frames_fraction": null
+      }
+    },
+    "ge10": {
+      "adaptive": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.8380952380952381,
+        "accuracy_per_seed": [
+          0.8428571428571429,
+          0.8285714285714286,
+          0.8428571428571429
+        ],
+        "accuracy_pooled": 0.8380952380952381,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.8380952380952381,
+          "ci_low": 0.7822777427624442,
+          "ci_high": 0.8817656133908024,
+          "k": 176,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.8378741105396423,
+        "intent_flips_vs_clean_fraction": 0.1619047619047619,
+        "wer_fleurs_mean": null,
+        "wer_minds_mean": 0.8723502418439184,
+        "mean_final_k": 4.723809523809524,
+        "k_distribution": {
+          "2": 50,
+          "4": 97,
+          "8": 63
+        },
+        "messages_mean": 2.0619047619047617,
+        "app_bytes_sent_mean": 1271.6857142857143,
+        "app_bytes_received_mean": 1149.490476190476,
+        "wire_bytes_sent_mean": 5912.828571428571,
+        "app_bps_aggregate": 1116.1438445143592,
+        "wire_bps_aggregate": 5189.621255889868,
+        "wire_bps_aggregate_rohc": 1523.49158565191,
+        "raw_token_bps_aggregate": 621.0533815461175,
+        "packets_lost_fraction": 0.10073956461789162,
+        "hole_frames_fraction": null
+      },
+      "k2": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.4666666666666666,
+        "accuracy_per_seed": [
+          0.5285714285714286,
+          0.4142857142857143,
+          0.45714285714285713
+        ],
+        "accuracy_pooled": 0.4666666666666667,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.4666666666666667,
+          "ci_low": 0.40039685691135823,
+          "ci_high": 0.5341340798059274,
+          "k": 98,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.46571882004381093,
+        "intent_flips_vs_clean_fraction": 0.38571428571428573,
+        "wer_fleurs_mean": 0.710170871414565,
+        "wer_minds_mean": 1.4277943304652447,
+        "mean_final_k": 2.0,
+        "k_distribution": null,
+        "messages_mean": 1.0,
+        "app_bytes_sent_mean": 634.06,
+        "app_bytes_received_mean": 576.0133333333333,
+        "wire_bytes_sent_mean": 3072.06,
+        "app_bps_aggregate": 523.9950792303571,
+        "wire_bps_aggregate": 2538.7886368804384,
+        "wire_bps_aggregate_rohc": 725.4744349953652,
+        "raw_token_bps_aggregate": 275.94324974042263,
+        "packets_lost_fraction": 0.09543341536778781,
+        "hole_frames_fraction": 0.09548124965683852
+      },
+      "k4": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.7142857142857143,
+        "accuracy_per_seed": [
+          0.6714285714285714,
+          0.7,
+          0.7714285714285715
+        ],
+        "accuracy_pooled": 0.7142857142857143,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.7142857142857143,
+          "ci_low": 0.6497654334710847,
+          "ci_high": 0.7711071162035081,
+          "k": 150,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.7138663216969456,
+        "intent_flips_vs_clean_fraction": 0.21904761904761905,
+        "wer_fleurs_mean": 0.31006492335011737,
+        "wer_minds_mean": 1.054154956927961,
+        "mean_final_k": 4.0,
+        "k_distribution": null,
+        "messages_mean": 2.0,
+        "app_bytes_sent_mean": 1242.12,
+        "app_bytes_received_mean": 1123.11,
+        "wire_bytes_sent_mean": 6118.12,
+        "app_bps_aggregate": 1026.5034347121898,
+        "wire_bps_aggregate": 5056.090550012353,
+        "wire_bps_aggregate_rohc": 1429.462146242206,
+        "raw_token_bps_aggregate": 551.8864994808453,
+        "packets_lost_fraction": 0.09786710418375717,
+        "hole_frames_fraction": 0.09548124965683852
+      },
+      "k8": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.8714285714285714,
+        "accuracy_per_seed": [
+          0.8857142857142857,
+          0.8428571428571429,
+          0.8857142857142857
+        ],
+        "accuracy_pooled": 0.8714285714285714,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.8714285714285714,
+          "ci_low": 0.8193995418245132,
+          "ci_high": 0.9101128776114478,
+          "k": 183,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.8698757525478509,
+        "intent_flips_vs_clean_fraction": 0.12857142857142856,
+        "wer_fleurs_mean": 0.19668620656396554,
+        "wer_minds_mean": 0.7182971351142603,
+        "mean_final_k": 8.0,
+        "k_distribution": null,
+        "messages_mean": 3.0,
+        "app_bytes_sent_mean": 2153.97,
+        "app_bytes_received_mean": 1940.6933333333334,
+        "wire_bytes_sent_mean": 9467.97,
+        "app_bps_aggregate": 1780.0676289464911,
+        "wire_bps_aggregate": 7824.448301896735,
+        "wire_bps_aggregate_rohc": 2384.5056962415156,
+        "raw_token_bps_aggregate": 1103.7729989616905,
+        "packets_lost_fraction": 0.09971743687904476,
+        "hole_frames_fraction": 0.09548124965683852
+      },
+      "k8wp": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.8380952380952381,
+        "accuracy_per_seed": [
+          0.8428571428571429,
+          0.8142857142857143,
+          0.8571428571428571
+        ],
+        "accuracy_pooled": 0.8380952380952381,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.8380952380952381,
+          "ci_low": 0.7822777427624442,
+          "ci_high": 0.8817656133908024,
+          "k": 176,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.8386664555713219,
+        "intent_flips_vs_clean_fraction": 0.15714285714285714,
+        "wer_fleurs_mean": 0.21260702956789426,
+        "wer_minds_mean": 0.7030018550983456,
+        "mean_final_k": null,
+        "k_distribution": null,
+        "messages_mean": 3.0,
+        "app_bytes_sent_mean": 2153.97,
+        "app_bytes_received_mean": 1940.6933333333334,
+        "wire_bytes_sent_mean": 9467.97,
+        "app_bps_aggregate": 1780.0676289464911,
+        "wire_bps_aggregate": 7824.448301896735,
+        "wire_bps_aggregate_rohc": 2384.5056962415156,
+        "raw_token_bps_aggregate": 1103.7729989616905,
+        "packets_lost_fraction": 0.09971743687904476,
+        "hole_frames_fraction": 0.09548124965683852
+      },
+      "opus_6k": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.9238095238095237,
+        "accuracy_per_seed": [
+          0.9285714285714286,
+          0.9142857142857143,
+          0.9285714285714286
+        ],
+        "accuracy_pooled": 0.9238095238095239,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.9238095238095239,
+          "ci_low": 0.8798317637393371,
+          "ci_high": 0.9525606122837467,
+          "k": 194,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.9233009908810402,
+        "intent_flips_vs_clean_fraction": 0.047619047619047616,
+        "wer_fleurs_mean": 0.16672457119078107,
+        "wer_minds_mean": 0.5180014493880002,
+        "mean_final_k": null,
+        "k_distribution": null,
+        "messages_mean": 1.0,
+        "app_bytes_sent_mean": 7265.85,
+        "app_bytes_received_mean": 6571.6,
+        "wire_bytes_sent_mean": 12122.65,
+        "app_bps_aggregate": 6004.58891339288,
+        "wire_bps_aggregate": 10018.30890961721,
+        "wire_bps_aggregate_rohc": 6405.960913015313,
+        "raw_token_bps_aggregate": null,
+        "packets_lost_fraction": 0.09548124965683852,
+        "hole_frames_fraction": null
+      },
+      "opus_12k": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.9666666666666667,
+        "accuracy_per_seed": [
+          0.9571428571428572,
+          0.9714285714285714,
+          0.9714285714285714
+        ],
+        "accuracy_pooled": 0.9666666666666667,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.9666666666666667,
+          "ci_low": 0.9328056080047664,
+          "ci_high": 0.9837612779532359,
+          "k": 203,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.9674094925326454,
+        "intent_flips_vs_clean_fraction": 0.01904761904761905,
+        "wer_fleurs_mean": 0.1069257433252696,
+        "wer_minds_mean": 0.4678558578130642,
+        "mean_final_k": null,
+        "k_distribution": null,
+        "messages_mean": 1.0,
+        "app_bytes_sent_mean": 14531.7,
+        "app_bytes_received_mean": 13143.2,
+        "wire_bytes_sent_mean": 19388.5,
+        "app_bps_aggregate": 12009.17782678576,
+        "wire_bps_aggregate": 16022.897823010091,
+        "wire_bps_aggregate_rohc": 12410.549826408194,
+        "raw_token_bps_aggregate": null,
+        "packets_lost_fraction": 0.09548124965683852,
+        "hole_frames_fraction": null
+      },
+      "opus_24k": {
+        "n_minds_rows": 210,
+        "n_seeds": 3,
+        "accuracy_mean_over_seeds": 0.9761904761904763,
+        "accuracy_per_seed": [
+          0.9714285714285714,
+          0.9714285714285714,
+          0.9857142857142858
+        ],
+        "accuracy_pooled": 0.9761904761904762,
+        "wilson_pooled_note": "filas agrupadas de 3 semillas no independientes; IC orientativo",
+        "wilson_pooled": {
+          "estimate": 0.9761904761904762,
+          "ci_low": 0.945484236149039,
+          "ci_high": 0.9897880964611674,
+          "k": 205,
+          "n": 210,
+          "method": "wilson"
+        },
+        "macro_f1_pooled": 0.9764298748791322,
+        "intent_flips_vs_clean_fraction": 0.009523809523809525,
+        "wer_fleurs_mean": 0.10063035840065794,
+        "wer_minds_mean": 0.4466088058689229,
+        "mean_final_k": null,
+        "k_distribution": null,
+        "messages_mean": 1.0,
+        "app_bytes_sent_mean": 29063.4,
+        "app_bytes_received_mean": 26286.4,
+        "wire_bytes_sent_mean": 33920.2,
+        "app_bps_aggregate": 24018.35565357152,
+        "wire_bps_aggregate": 28032.07564979585,
+        "wire_bps_aggregate_rohc": 24419.727653193957,
+        "raw_token_bps_aggregate": null,
+        "packets_lost_fraction": 0.09548124965683852,
+        "hole_frames_fraction": null
+      }
+    }
+  },
+  "paired": {
+    "clean": {
+      "adaptive_vs_k8": {
+        "n_pairs": 70,
+        "adaptive_only_correct": 0,
+        "other_only_correct": 0,
+        "mcnemar": {
+          "b": 0,
+          "c": 0,
+          "discordant": 0,
+          "p_value": 1.0,
+          "method": "mcnemar exacto"
+        },
+        "accuracy_diff": 0.0,
+        "app_bytes_ratio": 0.5484497214563052,
+        "wire_bytes_ratio": 0.5908275800233121
+      },
+      "adaptive_vs_k4": {
+        "n_pairs": 70,
+        "adaptive_only_correct": 11,
+        "other_only_correct": 0,
+        "mcnemar": {
+          "b": 11,
+          "c": 0,
+          "discordant": 11,
+          "p_value": 0.0009765625,
+          "method": "mcnemar exacto (binomial bilateral)"
+        },
+        "accuracy_diff": 0.15714285714285714,
+        "app_bytes_ratio": 0.9505534695469839,
+        "wire_bytes_ratio": 0.9142378625863419
+      },
+      "adaptive_vs_opus_6k": {
+        "n_pairs": 70,
+        "adaptive_only_correct": 1,
+        "other_only_correct": 1,
+        "mcnemar": {
+          "b": 1,
+          "c": 1,
+          "discordant": 2,
+          "p_value": 1.0,
+          "method": "mcnemar exacto (binomial bilateral)"
+        },
+        "accuracy_diff": 0.0,
+        "app_bytes_ratio": 0.16275191249986953,
+        "wire_bytes_ratio": 0.46160832118888423
+      },
+      "adaptive_vs_opus_12k": {
+        "n_pairs": 70,
+        "adaptive_only_correct": 0,
+        "other_only_correct": 1,
+        "mcnemar": {
+          "b": 0,
+          "c": 1,
+          "discordant": 1,
+          "p_value": 1.0,
+          "method": "mcnemar exacto (binomial bilateral)"
+        },
+        "accuracy_diff": -0.014285714285714346,
+        "app_bytes_ratio": 0.08137595624993477,
+        "wire_bytes_ratio": 0.28863111952381326
+      },
+      "k8_repeat_latent_vs_k8_wave_patch": {
+        "n_pairs": 70,
+        "acc_k8": 0.9714285714285714,
+        "acc_k8wp": 0.9714285714285714,
+        "wer_fleurs_k8": 0.05270686215931965,
+        "wer_fleurs_k8wp": 0.05270686215931965
+      }
+    },
+    "iid05": {
+      "adaptive_vs_k8": {
+        "n_pairs": 210,
+        "adaptive_only_correct": 1,
+        "other_only_correct": 8,
+        "mcnemar": {
+          "b": 1,
+          "c": 8,
+          "discordant": 9,
+          "p_value": 0.0390625,
+          "method": "mcnemar exacto (binomial bilateral)"
+        },
+        "accuracy_diff": -0.03333333333333344,
+        "app_bytes_ratio": 0.5924774445257255,
+        "wire_bytes_ratio": 0.6312918155695884
+      },
+      "adaptive_vs_k4": {
+        "n_pairs": 210,
+        "adaptive_only_correct": 27,
+        "other_only_correct": 4,
+        "mcnemar": {
+          "b": 27,
+          "c": 4,
+          "discordant": 31,
+          "p_value": 3.39532271027565e-05,
+          "method": "mcnemar exacto (binomial bilateral)"
+        },
+        "accuracy_diff": 0.10952380952380947,
+        "app_bytes_ratio": 1.0268607467368867,
+        "wire_bytes_ratio": 0.9768516224510357
+      },
+      "adaptive_vs_opus_6k": {
+        "n_pairs": 210,
+        "adaptive_only_correct": 5,
+        "other_only_correct": 15,
+        "mcnemar": {
+          "b": 5,
+          "c": 15,
+          "discordant": 20,
+          "p_value": 0.04138946533203125,
+          "method": "mcnemar exacto (binomial bilateral)"
+        },
+        "accuracy_diff": -0.04761904761904767,
+        "app_bytes_ratio": 0.17581709578328134,
+        "wire_bytes_ratio": 0.49322266769242956
+      },
+      "adaptive_vs_opus_12k": {
+        "n_pairs": 210,
+        "adaptive_only_correct": 0,
+        "other_only_correct": 20,
+        "mcnemar": {
+          "b": 0,
+          "c": 20,
+          "discordant": 20,
+          "p_value": 1.9073486328125e-06,
+          "method": "mcnemar exacto (binomial bilateral)"
+        },
+        "accuracy_diff": -0.09523809523809534,
+        "app_bytes_ratio": 0.08790854789164067,
+        "wire_bytes_ratio": 0.3083987099364615
+      },
+      "k8_repeat_latent_vs_k8_wave_patch": {
+        "n_pairs": 210,
+        "acc_k8": 0.9238095238095239,
+        "acc_k8wp": 0.9142857142857143,
+        "wer_fleurs_k8": 0.12213137726118538,
+        "wer_fleurs_k8wp": 0.13507735022153874
+      }
+    },
+    "iid10": {
+      "adaptive_vs_k8": {
+        "n_pairs": 210,
+        "adaptive_only_correct": 6,
+        "other_only_correct": 15,
+        "mcnemar": {
+          "b": 6,
+          "c": 15,
+          "discordant": 21,
+          "p_value": 0.0783538818359375,
+          "method": "mcnemar exacto (binomial bilateral)"
+        },
+        "accuracy_diff": -0.042857142857142816,
+        "app_bytes_ratio": 0.6548262149944667,
+        "wire_bytes_ratio": 0.6899093987097215
+      },
+      "adaptive_vs_k4": {
+        "n_pairs": 210,
+        "adaptive_only_correct": 25,
+        "other_only_correct": 5,
+        "mcnemar": {
+          "b": 25,
+          "c": 5,
+          "discordant": 30,
+          "p_value": 0.00032491423189640045,
+          "method": "mcnemar exacto (binomial bilateral)"
+        },
+        "accuracy_diff": 0.09523809523809523,
+        "app_bytes_ratio": 1.1349214089497894,
+        "wire_bytes_ratio": 1.0675556040050078
+      },
+      "adaptive_vs_opus_6k": {
+        "n_pairs": 210,
+        "adaptive_only_correct": 7,
+        "other_only_correct": 38,
+        "mcnemar": {
+          "b": 7,
+          "c": 38,
+          "discordant": 45,
+          "p_value": 3.1213096463034162e-06,
+          "method": "mcnemar exacto (binomial bilateral)"
+        },
+        "accuracy_diff": -0.14761904761904754,
+        "app_bytes_ratio": 0.19431903176541393,
+        "wire_bytes_ratio": 0.5390200628384028
+      },
+      "adaptive_vs_opus_12k": {
+        "n_pairs": 210,
+        "adaptive_only_correct": 1,
+        "other_only_correct": 44,
+        "mcnemar": {
+          "b": 1,
+          "c": 44,
+          "discordant": 45,
+          "p_value": 2.6147972675971687e-12,
+          "method": "mcnemar exacto (binomial bilateral)"
+        },
+        "accuracy_diff": -0.2047619047619047,
+        "app_bytes_ratio": 0.09715951588270696,
+        "wire_bytes_ratio": 0.337034574641439
+      },
+      "k8_repeat_latent_vs_k8_wave_patch": {
+        "n_pairs": 210,
+        "acc_k8": 0.8142857142857143,
+        "acc_k8wp": 0.7857142857142857,
+        "wer_fleurs_k8": 0.23409121753665324,
+        "wer_fleurs_k8wp": 0.24998480153058505
+      }
+    },
+    "ge05": {
+      "adaptive_vs_k8": {
+        "n_pairs": 210,
+        "adaptive_only_correct": 1,
+        "other_only_correct": 5,
+        "mcnemar": {
+          "b": 1,
+          "c": 5,
+          "discordant": 6,
+          "p_value": 0.21875,
+          "method": "mcnemar exacto (binomial bilateral)"
+        },
+        "accuracy_diff": -0.01904761904761898,
+        "app_bytes_ratio": 0.5703252490011818,
+        "wire_bytes_ratio": 0.6089360966299906
+      },
+      "adaptive_vs_k4": {
+        "n_pairs": 210,
+        "adaptive_only_correct": 26,
+        "other_only_correct": 2,
+        "mcnemar": {
+          "b": 26,
+          "c": 2,
+          "discordant": 28,
+          "p_value": 3.032386302947998e-06,
+          "method": "mcnemar exacto (binomial bilateral)"
+        },
+        "accuracy_diff": 0.11428571428571432,
+        "app_bytes_ratio": 0.9884673526113035,
+        "wire_bytes_ratio": 0.9422587134688376
+      },
+      "adaptive_vs_opus_6k": {
+        "n_pairs": 210,
+        "adaptive_only_correct": 5,
+        "other_only_correct": 16,
+        "mcnemar": {
+          "b": 5,
+          "c": 16,
+          "discordant": 21,
+          "p_value": 0.02660369873046875,
+          "method": "mcnemar exacto (binomial bilateral)"
+        },
+        "accuracy_diff": -0.052380952380952306,
+        "app_bytes_ratio": 0.16924345366688584,
+        "wire_bytes_ratio": 0.4757563437806869
+      },
+      "adaptive_vs_opus_12k": {
+        "n_pairs": 210,
+        "adaptive_only_correct": 0,
+        "other_only_correct": 17,
+        "mcnemar": {
+          "b": 0,
+          "c": 17,
+          "discordant": 17,
+          "p_value": 1.52587890625e-05,
+          "method": "mcnemar exacto (binomial bilateral)"
+        },
+        "accuracy_diff": -0.08095238095238089,
+        "app_bytes_ratio": 0.08462172683344292,
+        "wire_bytes_ratio": 0.29747749297999987
+      },
+      "k8_repeat_latent_vs_k8_wave_patch": {
+        "n_pairs": 210,
+        "acc_k8": 0.9142857142857143,
+        "acc_k8wp": 0.8857142857142857,
+        "wer_fleurs_k8": 0.12012757410648779,
+        "wer_fleurs_k8wp": 0.12673057452209435
+      }
+    },
+    "ge10": {
+      "adaptive_vs_k8": {
+        "n_pairs": 210,
+        "adaptive_only_correct": 4,
+        "other_only_correct": 11,
+        "mcnemar": {
+          "b": 4,
+          "c": 11,
+          "discordant": 15,
+          "p_value": 0.11846923828125,
+          "method": "mcnemar exacto (binomial bilateral)"
+        },
+        "accuracy_diff": -0.033333333333333326,
+        "app_bytes_ratio": 0.6261465308648922,
+        "wire_bytes_ratio": 0.6626948546835573
+      },
+      "adaptive_vs_k4": {
+        "n_pairs": 210,
+        "adaptive_only_correct": 30,
+        "other_only_correct": 4,
+        "mcnemar": {
+          "b": 30,
+          "c": 4,
+          "discordant": 34,
+          "p_value": 6.16488978266716e-06,
+          "method": "mcnemar exacto (binomial bilateral)"
+        },
+        "accuracy_diff": 0.12380952380952381,
+        "app_bytes_ratio": 1.0852148047008339,
+        "wire_bytes_ratio": 1.0254442209162893
+      },
+      "adaptive_vs_opus_6k": {
+        "n_pairs": 210,
+        "adaptive_only_correct": 8,
+        "other_only_correct": 26,
+        "mcnemar": {
+          "b": 8,
+          "c": 26,
+          "discordant": 34,
+          "p_value": 0.0029350556433200836,
+          "method": "mcnemar exacto (binomial bilateral)"
+        },
+        "accuracy_diff": -0.08571428571428574,
+        "app_bytes_ratio": 0.18580836386027533,
+        "wire_bytes_ratio": 0.5177575822017626
+      },
+      "adaptive_vs_opus_12k": {
+        "n_pairs": 210,
+        "adaptive_only_correct": 0,
+        "other_only_correct": 27,
+        "mcnemar": {
+          "b": 0,
+          "c": 27,
+          "discordant": 27,
+          "p_value": 1.4901161193847656e-08,
+          "method": "mcnemar exacto (binomial bilateral)"
+        },
+        "accuracy_diff": -0.12857142857142856,
+        "app_bytes_ratio": 0.09290418193013766,
+        "wire_bytes_ratio": 0.32373972420589914
+      },
+      "k8_repeat_latent_vs_k8_wave_patch": {
+        "n_pairs": 210,
+        "acc_k8": 0.8714285714285714,
+        "acc_k8wp": 0.8380952380952381,
+        "wer_fleurs_k8": 0.19668620656396554,
+        "wer_fleurs_k8wp": 0.21260702956789426
+      }
+    }
+  },
+  "bytes_matched": {
+    "iid05__s1": {
+      "adaptive_accuracy": 0.8857142857142857,
+      "assign_mean": 0.7341928571428571,
+      "assign_ci95": [
+        0.6714285714285714,
+        0.8
+      ],
+      "assign_min": 0.6285714285714286,
+      "assign_max": 0.8571428571428571,
+      "semantic_percentile": 100.0,
+      "rejection_rate": 0.0
+    },
+    "iid05__s2": {
+      "adaptive_accuracy": 0.8571428571428571,
+      "assign_mean": 0.7313928571428571,
+      "assign_ci95": [
+        0.6714285714285714,
+        0.7857142857142857
+      ],
+      "assign_min": 0.6428571428571429,
+      "assign_max": 0.8142857142857143,
+      "semantic_percentile": 100.0,
+      "rejection_rate": 0.0
+    },
+    "iid05__s3": {
+      "adaptive_accuracy": 0.9285714285714286,
+      "assign_mean": 0.7471642857142856,
+      "assign_ci95": [
+        0.6714285714285714,
+        0.8142857142857143
+      ],
+      "assign_min": 0.6285714285714286,
+      "assign_max": 0.8857142857142857,
+      "semantic_percentile": 100.0,
+      "rejection_rate": 0.0
+    },
+    "iid10__s1": {
+      "adaptive_accuracy": 0.7571428571428571,
+      "assign_mean": 0.6476642857142857,
+      "assign_ci95": [
+        0.5857142857142857,
+        0.7142857142857143
+      ],
+      "assign_min": 0.5428571428571428,
+      "assign_max": 0.7571428571428571,
+      "semantic_percentile": 99.8,
+      "rejection_rate": 0.0
+    },
+    "iid10__s2": {
+      "adaptive_accuracy": 0.7571428571428571,
+      "assign_mean": 0.6753142857142855,
+      "assign_ci95": [
+        0.6142857142857143,
+        0.7285714285714285
+      ],
+      "assign_min": 0.5857142857142857,
+      "assign_max": 0.7857142857142857,
+      "semantic_percentile": 99.25,
+      "rejection_rate": 0.0
+    },
+    "iid10__s3": {
+      "adaptive_accuracy": 0.8,
+      "assign_mean": 0.6799357142857142,
+      "assign_ci95": [
+        0.6142857142857143,
+        0.7428571428571429
+      ],
+      "assign_min": 0.5714285714285714,
+      "assign_max": 0.8,
+      "semantic_percentile": 99.95,
+      "rejection_rate": 0.0
+    },
+    "ge05__s1": {
+      "adaptive_accuracy": 0.9428571428571428,
+      "assign_mean": 0.75375,
+      "assign_ci95": [
+        0.6857142857142857,
+        0.8142857142857143
+      ],
+      "assign_min": 0.6571428571428571,
+      "assign_max": 0.8428571428571429,
+      "semantic_percentile": 100.0,
+      "rejection_rate": 0.0
+    },
+    "ge05__s2": {
+      "adaptive_accuracy": 0.8142857142857143,
+      "assign_mean": 0.7127785714285714,
+      "assign_ci95": [
+        0.6571428571428571,
+        0.7714285714285715
+      ],
+      "assign_min": 0.6285714285714286,
+      "assign_max": 0.8,
+      "semantic_percentile": 100.0,
+      "rejection_rate": 0.0
+    },
+    "ge05__s3": {
+      "adaptive_accuracy": 0.9285714285714286,
+      "assign_mean": 0.7559142857142858,
+      "assign_ci95": [
+        0.7,
+        0.8142857142857143
+      ],
+      "assign_min": 0.6571428571428571,
+      "assign_max": 0.8571428571428571,
+      "semantic_percentile": 100.0,
+      "rejection_rate": 0.0
+    },
+    "ge10__s1": {
+      "adaptive_accuracy": 0.8428571428571429,
+      "assign_mean": 0.7101214285714285,
+      "assign_ci95": [
+        0.6571428571428571,
+        0.7574999999999981
+      ],
+      "assign_min": 0.6,
+      "assign_max": 0.8,
+      "semantic_percentile": 100.0,
+      "rejection_rate": 0.0
+    },
+    "ge10__s2": {
+      "adaptive_accuracy": 0.8285714285714286,
+      "assign_mean": 0.6942142857142856,
+      "assign_ci95": [
+        0.6285714285714286,
+        0.7428571428571429
+      ],
+      "assign_min": 0.5857142857142857,
+      "assign_max": 0.8,
+      "semantic_percentile": 100.0,
+      "rejection_rate": 0.0
+    },
+    "ge10__s3": {
+      "adaptive_accuracy": 0.8428571428571429,
+      "assign_mean": 0.7177642857142855,
+      "assign_ci95": [
+        0.6571428571428571,
+        0.7714285714285715
+      ],
+      "assign_min": 0.6142857142857143,
+      "assign_max": 0.8142857142857143,
+      "semantic_percentile": 100.0,
+      "rejection_rate": 0.0
+    }
+  },
+  "cost": {
+    "clean": {
+      "mimi_decodes_mean": 1.8857142857142857,
+      "asr_calls_1_rep_mean": 1.8857142857142857,
+      "feedback_messages_mean": 1.8857142857142857,
+      "round_trips_extra_mean": 0.8857142857142857,
+      "latency_added_seconds_mean_by_rtt": {
+        "20": 0.5872,
+        "50": 0.6137714285714289,
+        "100": 0.658057142857143
+      },
+      "fixed_k8_processing_seconds": 0.30200000000000005
+    },
+    "iid05": {
+      "mimi_decodes_mean": 1.9619047619047618,
+      "asr_calls_1_rep_mean": 1.9619047619047618,
+      "feedback_messages_mean": 1.9619047619047618,
+      "round_trips_extra_mean": 0.9619047619047619,
+      "latency_added_seconds_mean_by_rtt": {
+        "20": 0.6117333333333335,
+        "50": 0.6405904761904762,
+        "100": 0.6886857142857143
+      },
+      "fixed_k8_processing_seconds": 0.30200000000000005
+    },
+    "iid10": {
+      "mimi_decodes_mean": 2.119047619047619,
+      "asr_calls_1_rep_mean": 2.119047619047619,
+      "feedback_messages_mean": 2.119047619047619,
+      "round_trips_extra_mean": 1.119047619047619,
+      "latency_added_seconds_mean_by_rtt": {
+        "20": 0.6623333333333333,
+        "50": 0.695904761904762,
+        "100": 0.7518571428571428
+      },
+      "fixed_k8_processing_seconds": 0.30200000000000005
+    },
+    "ge05": {
+      "mimi_decodes_mean": 1.9333333333333333,
+      "asr_calls_1_rep_mean": 1.9333333333333333,
+      "feedback_messages_mean": 1.9333333333333333,
+      "round_trips_extra_mean": 0.9333333333333333,
+      "latency_added_seconds_mean_by_rtt": {
+        "20": 0.6025333333333334,
+        "50": 0.6305333333333334,
+        "100": 0.6771999999999999
+      },
+      "fixed_k8_processing_seconds": 0.30200000000000005
+    },
+    "ge10": {
+      "mimi_decodes_mean": 2.0619047619047617,
+      "asr_calls_1_rep_mean": 2.0619047619047617,
+      "feedback_messages_mean": 2.0619047619047617,
+      "round_trips_extra_mean": 1.061904761904762,
+      "latency_added_seconds_mean_by_rtt": {
+        "20": 0.6439333333333335,
+        "50": 0.6757904761904762,
+        "100": 0.7288857142857142
+      },
+      "fixed_k8_processing_seconds": 0.30200000000000005
+    }
+  },
+  "hypotheses": {
+    "a_priori": {
+      "gate_G0": "Ruta con pérdidas en canal limpio (clean) bit a bit igual a las variantes de la Fase 1 (MIMI K=2/4/8 y Opus 6/12/24) para los 100 audios; si falla, la campaña no es válida.",
+      "H1_primary": "En cada condición con pérdidas (iid05, iid10, ge05, ge10), la accuracy de intención de la adaptativa (media de 3 semillas, n=70 por semilla) es ≥ accuracy de K=8 fijo − 5 pp bajo las mismas máscaras, con menos application_bytes que K=8.",
+      "H2": "En cada realización (condición × semilla), la accuracy de la adaptativa está en el percentil ≥ 95 de la distribución de asignaciones aleatorias factibles igualadas en bytes; se informa la fracción de realizaciones que lo cumplen.",
+      "H3_exploratory": "Sin dirección a priori: MIMI K=8 (repetir latente) frente a Opus 6k/12k/24k en accuracy de intención y WER bajo la misma máscara base, con wire_bytes por audio; se informa como comparación descriptiva.",
+      "secondary": [
+        "WER en FLEURS (referencia humana, n=30) y MInDS (n=70) por brazo y condición",
+        "cambios de intención respecto al canal limpio por brazo",
+        "K medio, rondas, bytes enviados/recibidos, latencia simulada con RTT 20/50/100 ms",
+        "k8wp frente a k8 como diagnóstico de la ocultación"
+      ],
+      "success_2b_lite": "G0 superada y H1 y H2 cumplidas en las cuatro condiciones con pérdidas; si alguna falla se documenta como resultado, no se recalibra la política.",
+      "not_done": [
+        "corpus privado bajo pérdidas (requiere un trabajo privado aparte; queda fuera de 2B-Lite)",
+        "pérdida/retraso del feedback",
+        "FEC/UEP (Fase 2C)"
+      ]
+    },
+    "G0": {
+      "passed": true,
+      "samples": 100
+    },
+    "H1": {
+      "iid05": {
+        "adaptive_acc": 0.8904761904761905,
+        "k8_acc": 0.9238095238095237,
+        "drop_pp": 3.3333333333333215,
+        "fewer_app_bytes": true,
+        "passed": true
+      },
+      "iid10": {
+        "adaptive_acc": 0.7714285714285714,
+        "k8_acc": 0.8142857142857144,
+        "drop_pp": 4.285714285714304,
+        "fewer_app_bytes": true,
+        "passed": true
+      },
+      "ge05": {
+        "adaptive_acc": 0.8952380952380953,
+        "k8_acc": 0.9142857142857143,
+        "drop_pp": 1.904761904761898,
+        "fewer_app_bytes": true,
+        "passed": true
+      },
+      "ge10": {
+        "adaptive_acc": 0.8380952380952381,
+        "k8_acc": 0.8714285714285714,
+        "drop_pp": 3.3333333333333326,
+        "fewer_app_bytes": true,
+        "passed": true
+      },
+      "all_passed": true
+    },
+    "H2": {
+      "iid05": {
+        "semantic_percentile_per_seed": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "passed_per_seed": [
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      "iid10": {
+        "semantic_percentile_per_seed": [
+          99.8,
+          99.25,
+          99.95
+        ],
+        "passed_per_seed": [
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      "ge05": {
+        "semantic_percentile_per_seed": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "passed_per_seed": [
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      "ge10": {
+        "semantic_percentile_per_seed": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "passed_per_seed": [
+          true,
+          true,
+          true
+        ],
+        "passed": true
+      },
+      "all_passed": true
+    },
+    "H3": {
+      "iid05": {
+        "k8": {
+          "acc": 0.9238095238095237,
+          "wer_fleurs": 0.12213137726118538,
+          "wire_bps": 7824.448301896735,
+          "app_bps": 1780.0676289464911
+        },
+        "adaptive": {
+          "acc": 0.8904761904761905,
+          "wer_fleurs": null,
+          "wire_bps": 4943.701315311465,
+          "app_bps": 1056.1266734282635
+        },
+        "opus_6k": {
+          "acc": 0.9380952380952382,
+          "wer_fleurs": 0.07985436980555646,
+          "wire_bps": 10018.30890961721,
+          "app_bps": 6004.58891339288
+        },
+        "opus_12k": {
+          "acc": 0.9857142857142858,
+          "wer_fleurs": 0.0472028666602706,
+          "wire_bps": 16022.897823010091,
+          "app_bps": 12009.17782678576
+        },
+        "opus_24k": {
+          "acc": 0.9857142857142858,
+          "wer_fleurs": 0.04650246103387402,
+          "wire_bps": 28032.07564979585,
+          "app_bps": 24018.35565357152
+        }
+      },
+      "iid10": {
+        "k8": {
+          "acc": 0.8142857142857144,
+          "wer_fleurs": 0.23409121753665324,
+          "wire_bps": 7824.448301896735,
+          "app_bps": 1780.0676289464911
+        },
+        "adaptive": {
+          "acc": 0.7714285714285714,
+          "wer_fleurs": null,
+          "wire_bps": 5402.740725807848,
+          "app_bps": 1167.2671061247438
+        },
+        "opus_6k": {
+          "acc": 0.919047619047619,
+          "wer_fleurs": 0.11531613012115663,
+          "wire_bps": 10018.30890961721,
+          "app_bps": 6004.58891339288
+        },
+        "opus_12k": {
+          "acc": 0.9761904761904763,
+          "wer_fleurs": 0.07180798649855706,
+          "wire_bps": 16022.897823010091,
+          "app_bps": 12009.17782678576
+        },
+        "opus_24k": {
+          "acc": 0.9857142857142858,
+          "wer_fleurs": 0.06435198577541776,
+          "wire_bps": 28032.07564979585,
+          "app_bps": 24018.35565357152
+        }
+      },
+      "ge05": {
+        "k8": {
+          "acc": 0.9142857142857143,
+          "wer_fleurs": 0.12012757410648779,
+          "wire_bps": 7824.448301896735,
+          "app_bps": 1780.0676289464911
+        },
+        "adaptive": {
+          "acc": 0.8952380952380953,
+          "wer_fleurs": null,
+          "wire_bps": 4768.631728789573,
+          "app_bps": 1016.6390527861026
+        },
+        "opus_6k": {
+          "acc": 0.9476190476190477,
+          "wer_fleurs": 0.0974124096380739,
+          "wire_bps": 10018.30890961721,
+          "app_bps": 6004.58891339288
+        },
+        "opus_12k": {
+          "acc": 0.9761904761904763,
+          "wer_fleurs": 0.07296874006352373,
+          "wire_bps": 16022.897823010091,
+          "app_bps": 12009.17782678576
+        },
+        "opus_24k": {
+          "acc": 0.9857142857142858,
+          "wer_fleurs": 0.07047420889786432,
+          "wire_bps": 28032.07564979585,
+          "app_bps": 24018.35565357152
+        }
+      },
+      "ge10": {
+        "k8": {
+          "acc": 0.8714285714285714,
+          "wer_fleurs": 0.19668620656396554,
+          "wire_bps": 7824.448301896735,
+          "app_bps": 1780.0676289464911
+        },
+        "adaptive": {
+          "acc": 0.8380952380952381,
+          "wer_fleurs": null,
+          "wire_bps": 5189.621255889868,
+          "app_bps": 1116.1438445143592
+        },
+        "opus_6k": {
+          "acc": 0.9238095238095237,
+          "wer_fleurs": 0.16672457119078107,
+          "wire_bps": 10018.30890961721,
+          "app_bps": 6004.58891339288
+        },
+        "opus_12k": {
+          "acc": 0.9666666666666667,
+          "wer_fleurs": 0.1069257433252696,
+          "wire_bps": 16022.897823010091,
+          "app_bps": 12009.17782678576
+        },
+        "opus_24k": {
+          "acc": 0.9761904761904763,
+          "wer_fleurs": 0.10063035840065794,
+          "wire_bps": 28032.07564979585,
+          "app_bps": 24018.35565357152
+        }
+      }
+    },
+    "success_2b_lite": true
+  },
+  "processing_constants": {
+    "mimi_decode_seconds": 0.02,
+    "asr_seconds_per_call": 0.28,
+    "classifier_seconds": 0.002
+  },
+  "figures": [
+    "fig_accuracy_wer_vs_condition.png",
+    "fig_accuracy_vs_bitrate_10pct.png"
+  ]
+}

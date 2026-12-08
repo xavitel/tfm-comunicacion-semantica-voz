@@ -1,0 +1,87 @@
+{
+  "protocol_sha256": "3eeff928c612db0848dd16b97b04ba1ffe3224ab9ae6682623e1c0eceed8e8e0",
+  "uep_specific_value": {
+    "iid10": {
+      "R8_minus_U8": 0.07142857142857142,
+      "ci95": [
+        0.028571428571428577,
+        0.11428571428571428
+      ],
+      "mean_favors_uep": true,
+      "interval_excludes_zero": true,
+      "verdict": "favorable"
+    },
+    "ge10": {
+      "R8_minus_U8": 0.014285714285714285,
+      "ci95": [
+        -0.01904761904761905,
+        0.04761904761904763
+      ],
+      "mean_favors_uep": true,
+      "interval_excludes_zero": false,
+      "verdict": "inconcluso"
+    }
+  },
+  "engineering": {
+    "iid05": {
+      "recovered_fraction": 1.4999999999999978,
+      "AR_minus_A0_pp": 7.14285714285714,
+      "AR_wire_over_O6": 0.5276970580202358,
+      "gate_not_worse_than_A0_by_2pp": true,
+      "gate_wait_le_320ms": true
+    },
+    "iid10": {
+      "recovered_fraction": 0.7741935483870969,
+      "AR_minus_A0_pp": 11.428571428571432,
+      "AR_wire_over_O6": 0.537425960558165,
+      "gate_recover_50pct": true,
+      "gate_wire_minus_20pct": true,
+      "gate_wait_le_320ms": true
+    },
+    "ge05": {
+      "recovered_fraction": 0.6363636363636337,
+      "AR_minus_A0_pp": 3.3333333333333215,
+      "AR_wire_over_O6": 0.5434771277804533,
+      "gate_not_worse_than_A0_by_2pp": true,
+      "gate_wait_le_320ms": true
+    },
+    "ge10": {
+      "recovered_fraction": 0.5,
+      "AR_minus_A0_pp": 4.285714285714281,
+      "AR_wire_over_O6": 0.5470660470391521,
+      "gate_recover_50pct": true,
+      "gate_wire_minus_20pct": true,
+      "gate_wait_le_320ms": true
+    }
+  },
+  "r3_diagnostic": {
+    "iid05": {
+      "T1P_accuracy": 0.9619047619047619,
+      "F8_accuracy": 0.9238095238095237,
+      "target": null
+    },
+    "iid10": {
+      "T1P_accuracy": 0.9238095238095237,
+      "F8_accuracy": 0.8142857142857144,
+      "target": 0.8452380952380952
+    },
+    "ge05": {
+      "T1P_accuracy": 0.9571428571428572,
+      "F8_accuracy": 0.9142857142857143,
+      "target": null
+    },
+    "ge10": {
+      "T1P_accuracy": 0.938095238095238,
+      "F8_accuracy": 0.8714285714285714,
+      "target": 0.880952380952381
+    }
+  },
+  "engineering_all_passed": true,
+  "uep_all_favorable": false,
+  "selection_for_2h1": {
+    "candidate": "R",
+    "engineering_gates_passed": true,
+    "note": "R es la candidata principal; X solo la sustituye si mejora ≥ 2 pp la media de IID10/GE10 sin superar bytes ni plazo (mismos bytes por construcción)",
+    "status": "selección sobre desarrollo"
+  }
+}

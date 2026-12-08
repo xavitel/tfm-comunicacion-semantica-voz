@@ -1,0 +1,122 @@
+{
+  "kind": "phase2a-verification",
+  "created_utc": "2026-09-02T20:55:37Z",
+  "results_dir": "C:\\Users\\Javier Espejo\\Downloads\\VoiceExp\\largesc-mimi-lab\\work\\phase2-results\\phase2a-20260902T1900Z",
+  "gates": {
+    "addendum_json_exists": true,
+    "addendum_md_exists": true,
+    "policy_exists": true,
+    "policy_hash_matches_manifest": true,
+    "sealed_record_exists": true,
+    "sealed_opened_after_freeze": true,
+    "calibration_grid_exists": true,
+    "features_validation.jsonl_samples": true,
+    "features_validation.jsonl_complete": true,
+    "features_eval.jsonl_samples": true,
+    "features_eval.jsonl_complete": true,
+    "eval_decisions_exist": true,
+    "eval_decisions_count": true,
+    "eval_final_k_valid": true,
+    "eval_summary_exists": true,
+    "eval_has_all_comparisons": true,
+    "eval_figures_exist": true,
+    "public_gallery_exists": true,
+    "no_private_files_under_public": true,
+    "private_job_receipt_exists": true,
+    "private_job_done": true,
+    "private_s3_clean": true,
+    "private_remote_clean_verified": true,
+    "private_results_hash_verified": true,
+    "private_receipt_sanitized": true,
+    "private_clip_count": true,
+    "private_summary_sanitized_exists": true,
+    "private_summary_sanitized_clean": true,
+    "private_gallery_labeled": true,
+    "private_snapshot_hashes_verified": true,
+    "sha256sums_valid": true
+  },
+  "gates_failed": [],
+  "ok": true,
+  "diagnostics": {
+    "counts": {
+      "features_validation.jsonl": {
+        "samples": 85,
+        "conditions": [
+          "mimi_k1",
+          "mimi_k2",
+          "mimi_k4",
+          "mimi_k8",
+          "original"
+        ]
+      },
+      "features_eval.jsonl": {
+        "samples": 70,
+        "conditions": [
+          "mimi_k1",
+          "mimi_k2",
+          "mimi_k4",
+          "mimi_k8",
+          "opus_12k",
+          "opus_24k",
+          "opus_6k",
+          "original"
+        ]
+      }
+    },
+    "problems": [],
+    "verdict": {
+      "accuracy_drop_pp": 0.0,
+      "accuracy_target_met": true,
+      "mean_k": 4.171428571428572,
+      "mean_k_target_met": true,
+      "beats_budget_matched_mean": true,
+      "beats_budget_matched_ci_upper": true,
+      "targets": {
+        "accuracy_drop_vs_k8_max_pp": 3.0,
+        "mean_k_max": 6.0,
+        "must_beat_budget_matched_baseline": true,
+        "note": "fijados antes de abrir la evaluación sellada; no se modifican después"
+      },
+      "all_targets_met": true
+    },
+    "leaked_public": [],
+    "private_job": {
+      "job_id": "job-20260902T204522Z-9c87",
+      "status": "done",
+      "stages": [
+        "upload_inputs",
+        "download",
+        "generate",
+        "asr",
+        "package",
+        "upload",
+        "cleanup"
+      ],
+      "s3_clean": true,
+      "remote_clean_verified_by_test": true,
+      "clips": [
+        "clip-000003",
+        "clip-000004",
+        "clip-000005",
+        "clip-000006",
+        "clip-000007",
+        "clip-000008",
+        "clip-000009",
+        "clip-000010",
+        "clip-000011",
+        "clip-000012",
+        "clip-000014",
+        "clip-000015",
+        "clip-000016",
+        "clip-000017",
+        "clip-000018",
+        "clip-000019"
+      ]
+    },
+    "snapshot_problems": [],
+    "sha256sums": {
+      "checked": 606,
+      "mismatches": []
+    }
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "kind": "e03-protocol",
+  "protocol_id": "e03-fleurs-enus-test-v1",
+  "status": "FROZEN · congelado antes de descargar audio de en_us test y de generar máscaras",
+  "frozen_utc": "2026-11-10T22:13:56Z",
+  "approved_by": "Javier Espejo Garrido (10/11/2026): protocolo de gestion/EXPERIMENTOS.md del TFM revisado y aprobado tal cual; redactado por Claude por delegación suya",
+  "design_timing": "E03 se diseñó el 10/11/2026, después de conocer los resultados de E01 (run e01-20261015T1504Z): los datos de español ya están vistos y solo los de inglés son nuevos",
+  "question": {
+    "primary": "¿Cambian con la lengua el coste de MIMI en canal limpio, su fragilidad ante pérdidas sin protección y la ventaja de proteger el tier 1?",
+    "motivation": "hoy «en español» es una condición del diseño y no un hallazgo: sin control en otra lengua, la memoria no puede decir si los resultados de E01 son propios del español o generales",
+    "out_of_scope": "política adaptativa e intención (como en E01); no se reanaliza nada de E01"
+  },
+  "design": "réplica de E01 sobre FLEURS en_us test con los mismos brazos, condiciones, receptor, contabilidad, puertas y estadística (análisis A), y contraste entre lenguas emparejado por sentence_id (análisis B). Opus actúa además de control: es un códec sin aprendizaje, de modo que una diferencia entre lenguas que también aparezca con Opus apunta al receptor o a la lengua y no a MIMI",
+  "corpus": {
+    "repo_id": "google/fleurs",
+    "revision": "437d9e667fa3a2a08a1957f810bf2c3b5050d221",
+    "config": "en_us",
+    "split": "test",
+    "shard": "en_us/test-00000-of-00001.parquet",
+    "shard_sha256": "6428a4d04d3aac29e16b45e039bb1470a8bd7aa334cf92f7984c9c520d1f234d",
+    "shard_size_bytes": 401722686,
+    "rows": 647,
+    "sentence_id_range": [
+      1660,
+      2009
+    ],
+    "gender_counts": {
+      "female": 412,
+      "male": 235,
+      "other": 0
+    },
+    "num_samples_range_16k": [
+      57600,
+      468800
+    ],
+    "metadata_source": "API del Hub (árbol de la revisión fijada: un solo shard de test, tamaño y oid LFS) y datasets-server de Hugging Face (/size y /statistics, cuyo parquet refs/convert/parquet en_us/test/0000.parquet tiene el mismo oid LFS que el shard fijado), consulta del 10/11/2026; sin descargar audio. El número de frases distintas no se conoce sin descargar (/rows rechaza el shard por tamaño); como máximo 350",
+    "independence": "el laboratorio nunca ha usado inglés (búsqueda del 10/11 en código, pruebas y protocolos); FLEURS separa los hablantes de test de los de train y dev (Conneau et al., 2022, sec. 2.1). Las frases de FLEURS son traducciones de FLoRes con identificador común en todas las lenguas",
+    "limits": [
+      "sin identificador de hablante: varias frases pueden ser de la misma persona; la unidad de análisis es el audio en A y la frase en B",
+      "se desconoce si Whisper vio FLEURS en su entrenamiento; afecta por igual a todos los brazos"
+    ]
+  },
+  "selection": {
+    "seed": 20261110,
+    "label": "fleurs-e03",
+    "qc": "controles de fase 1 (phase1.QC_THRESHOLDS; duración 1,5-20 s; proporción de habla solo si la política de fiabilidad la aplica)",
+    "rule": "regla de E01 sin listas de exclusión: una grabación por frase, la primera que pasa el QC en el orden stable_key(20261110, 'fleurs-e03', sentence_id, uid); todas las frases elegibles",
+    "range_check": "obligatoria: todos los sentence_id del shard en 1660-2009 (rango de test); si alguno cae fuera, la preparación se detiene",
+    "samples": "dos muestras: la inglesa completa (análisis A) y la emparejada (análisis B), con las frases seleccionadas a la vez en E01 (337) y en E03; se informan el número de compartidas y de frases solo en una lengua",
+    "size": "lo fija la regla; no se amplía ni recorta a la vista de resultados; se informan frases sin grabación elegible y reparto por sexo",
+    "script": "scripts/e03-prepare-corpus.py; se niega si ya existe el manifiesto"
+  },
+  "arms": {
+    "F8": "MIMI K=8 sin protección (phase2b-generate-lossy, brazo k8; contenedor v3 para la contabilidad)",
+    "R8": "K=8 con repetición diferida del tier 1 (phase2c-generate main, r8)",
+    "U8": "K=8 con control uniforme de bytes y calendario idénticos (u8)",
+    "T1P": "diagnóstico: tier 1 nunca perdido (phase2c-generate diagnostic, t1p)",
+    "O6": "Opus CBR 6 kbit/s, 20 ms, VoIP, complejidad 10, sin FEC, PLC nativo; slot de 160 ms en dos paquetes de 80 ms (opus_6k)",
+    "K2_K4": "descriptivos: K=2 y K=4 fijos con pérdidas (k2, k4)",
+    "clean_references": "original, MIMI K=8 y Opus 6k sin pérdidas (variantes de fase 1), descriptivos",
+    "clean_layers": "nuevo en E03, descriptivo: K=2 y K=4 en canal limpio (mimi_k2 y mimi_k4 de fase 1; K2_clean y K4_clean)",
+    "excluded": "A0, AR, AX y X8, como en E01; k8wp, Opus 12/24k y X8 se generan por los scripts existentes, no se transcriben ni analizan y se retiran del disco tras registrar nombre y SHA-256",
+    "receiver_timing": "receptor causal v3, plazo 320 ms (phase2c.TIMING_MAIN)"
+  },
+  "losses": {
+    "conditions": [
+      "iid05",
+      "iid10",
+      "ge05",
+      "ge10"
+    ],
+    "model": "phase2b.LOSS_CONDITIONS (IID; Gilbert simple, ráfaga media 2 slots, r=0,5); un flujo por tier, el del tier 1 común con Opus",
+    "seeds": [
+      201,
+      202,
+      203
+    ],
+    "generation": "scripts/e03-plan.py una sola vez, antes de cualquier decodificación con pérdidas; hash en plan.json (e01-plan.py no admite otras semillas)"
+  },
+  "receiver": {
+    "asr": "faster-whisper large-v3-turbo, configuración de phase1-asr.py (beam 5, temperatura 0, sin VAD, sin condicionar en el texto previo) con language «en»: scripts/e03-asr.py carga phase1-asr.py sin modificarlo, comprueba su configuración y sustituye solo language; el informe registra la configuración efectiva y el script envuelto con su SHA-256",
+    "repetitions": 1,
+    "determinism_spot": "24 trabajos (e03.spot_jobs, stable_key(20261110, 'e03-spot', job_id)) con 3 repeticiones; deben ser idénticos y coincidir con la pasada principal",
+    "normalization": "phase1-es-v1 sin cambios, para tratar igual a las dos lenguas: las contracciones se parten por el apóstrofo en referencia e hipótesis, y cifras frente a palabras cuentan como error, como en español"
+  },
+  "receiver_2": {
+    "role": "solo evaluador, secundario y descriptivo, como el anexo 01 de E01: sin Holm ni veredicto",
+    "key": "w2v",
+    "adapter": "hf-wav2vec2-ctc-greedy (scripts/e01a1-asr.py sin cambios, envuelto por scripts/e03a1-asr.py con el receptor de e03a1.RECEIVER)",
+    "requirements": "requirements-e01a1-w2v.txt (entorno venv-w2v del anexo 01, reutilizado si existe y su pip freeze coincide con el registrado en E01)",
+    "repo_id": "jonatasgrosman/wav2vec2-xls-r-1b-english",
+    "revision": "24ee09749bb6c198a8c90ae24e2d0b5a43efd533",
+    "revision_note": "es la cabeza de main el 10/11/2026 (commit del 14/12/2022, «Update README.md»)",
+    "license": "Apache-2.0",
+    "family": "codificador autosupervisado wav2vec 2.0 (XLS-R 1B, 48 capas) con cabeza CTC de caracteres (33 símbolos: letras a-z, apóstrofo, guion); sin decodificador autorregresivo ni modelo de lenguaje",
+    "pretraining": "facebook/wav2vec2-xls-r-1b: VoxPopuli, Multilingual LibriSpeech, Common Voice, VoxLingua107 y BABEL",
+    "finetuning_declared": {
+      "card_yaml_datasets": [
+        "mozilla-foundation/common_voice_8_0"
+      ],
+      "card_text": "train y validation de Common Voice 8.0, Multilingual LibriSpeech, TED-LIUM v3 y VoxPopuli",
+      "fleurs": "ninguna de las dos lo menciona"
+    },
+    "weights_upload": "pytorch_model.bin se subió el 2022-02-07T18:36:37Z (commit 14359da378fd3c9615783e9bae3152cd0bdbf08a, «add model»), con el mismo oid LFS que en la revisión fijada; FLEURS se publicó el 25/5/2022 (arXiv 2205.12446). El createdAt del repositorio (2022-03-02) es un valor por defecto del Hub y no se usa",
+    "declared_wer_greedy": {
+      "common_voice_8_0_en_test": 21.05,
+      "robust_speech_event_dev_en": 20.53,
+      "source": "model-index de la ficha en la revisión fijada; sin modelo de lenguaje"
+    },
+    "files": {
+      "pytorch_model.bin": {
+        "size": 3850481841,
+        "sha256": "a89f9eaf110691dbb7d717a7dc1ce8a23825ff31404da81abebcda49c8a8ddd3"
+      },
+      "vocab.json": {
+        "size": 300,
+        "sha256": "1ec5eeced764da0e4a4d2e95c1c3470c3235222db0182088beac3e7c67eda8ff"
+      },
+      "config.json": {
+        "size": 2037,
+        "sha256": "4c4537a86a504a859d250a2fae28cc96be4b4be74dc07b9d75235491b2cdb3bf"
+      },
+      "preprocessor_config.json": {
+        "size": 260,
+        "sha256": "8f9f560daa144e525174a9ce159ac4d168e010006d6c3e46cad02cae72a6c5ad"
+      },
+      "special_tokens_map.json": {
+        "size": 85,
+        "sha256": "bb7068de1150661a10b55f9e4b12a0e77af8bf91f5e45e1b58afaf1d0e17f675"
+      }
+    },
+    "files_source": "SHA-256 de pytorch_model.bin = oid LFS del Hub; los demás, calculados sobre los ficheros de la revisión fijada, cuyo id de blob git coincide con el del Hub (consulta del 10/11/2026). La revisión no tiene tokenizer_config.json: el tokenizador se construye con vocab.json y special_tokens_map.json",
+    "allow_patterns": [
+      "config.json",
+      "preprocessor_config.json",
+      "vocab.json",
+      "special_tokens_map.json",
+      "pytorch_model.bin"
+    ],
+    "ignore_patterns": [
+      "language_model/*",
+      "alphabet.json",
+      "*.msgpack",
+      "flax_model*",
+      "tf_model*",
+      "*.safetensors",
+      "*.h5"
+    ],
+    "decoding": "CTC voraz (e01a1.ctc_greedy_decode): argmax por trama, se funden repeticiones, se quita el blanco <pad> y los especiales <s>, </s>, <unk>; | pasa a espacio; sin pyctcdecode ni kenlm",
+    "preprocessing_inference": "los de e01a1.RECEIVER: mono, 16 kHz con soxr VHQ, normalización del feature extractor, un audio por lote sin padding, fp32 estricto, atención eager, cuDNN determinista",
+    "arms": {
+      "clean": [
+        "original",
+        "K8_clean",
+        "O6_clean"
+      ],
+      "lossy": [
+        "F8",
+        "R8",
+        "U8",
+        "O6"
+      ],
+      "excluded": [
+        "T1P",
+        "K2",
+        "K4",
+        "K2_clean",
+        "K4_clean"
+      ]
+    },
+    "spot": {
+      "n": 24,
+      "repetitions": 3,
+      "seed": 20261110,
+      "label": "e03a1-spot"
+    },
+    "contrasts": "U8-R8, F8-R8, F8-O6, R8-O6 en las cuatro condiciones; bootstrap por audio de 2000 réplicas con np.random.default_rng(int(stable_key(20261111, 'e03a1', cond, a, b)[:16], 16)); concordancia con los de Whisper de E03 (etiquetas de e01a1)",
+    "fitness_gate": {
+      "max_wer_mean_original": 0.3,
+      "rule": "fijada a priori, igual que en E01: si la WER media del original limpio supera 0,30 (o el original no está completo), el receptor se declara no apto y sus resultados se informan sin clasificar"
+    },
+    "validity_gates": [
+      "cobertura completa; un trabajo faltante invalida su brazo",
+      "determinismo de la muestra (24 × 3) idéntico entre sí y con la pasada principal; si falla, se invalidan todos sus brazos",
+      "identidad: revisión resuelta y tamaño y SHA-256 de los cinco ficheros; la descarga y la transcripción se niegan si no coinciden"
+    ],
+    "known_limits": [
+      "escribe los números con palabras; la referencia de FLEURS usa a menudo cifras y phase1-es-v1 no las convierte: cuenta como error, igual en todos los brazos",
+      "FLEURS es fuera de dominio para él"
+    ]
+  },
+  "es_clean_layers": {
+    "purpose": "comparar entre lenguas K2 y K4 en canal limpio: E01 generó esos WAV (fase 1) pero no los transcribió",
+    "condition": "solo si los 674 WAV variants/<sample>/mimi_k2.wav y mimi_k4.wav del run de E01 siguen en el disco de la VM (/root/voiceexp-e01/e01-20261015T1504Z/) y su SHA-256 coincide con el SHA256SUMS sellado de E01 (cuyo hash está en e01_inputs.run_sha256sums); todo o nada",
+    "procedure": "scripts/e03-es-clean-jobs.py (solo lectura sobre E01) y scripts/e03-asr.py --language es; salidas en asr/es_clean/ del run de E03; no se escribe nada dentro del directorio de E01. Muestra de determinismo de 8 trabajos × 3 repeticiones (stable_key(20261110, 'e03-es-clean-spot', job_id))",
+    "if_not_met": "el paso se salta, queda registrado en asr/es_clean/eligibility.json y la comparación de capas en limpio se omite y se declara",
+    "reference": "reference_text_normalized del manifiesto de E01"
+  },
+  "metrics": {
+    "primary": "WER por audio (referencia humana de FLEURS)",
+    "secondary": [
+      "CER",
+      "huecos residuales del tier 1 por audio",
+      "bytes de aplicación y de red por audio (v3; +40 B por paquete IPv4/UDP/RTP)"
+    ],
+    "not_compared": "WER absoluta entre lenguas y entre receptores; espera"
+  },
+  "analysis": {
+    "A": "réplica en inglés con los criterios de E01 y sin márgenes nuevos: H1-en, media por audio de WER(U8) − WER(R8) > 0 en iid10 y ge10, Holm sobre las dos, veredicto de E01 (confirmada / desfavorable / inconclusa); secundarios y exploratorios de E01 con IC; descriptivos en limpio K8−original, K2−K8, K4−K8 y K8−O6",
+    "unit": "audio; diferencia por audio promediando las tres semillas presentes en ambos brazos (e01.per_audio_differences)",
+    "bootstrap_seed": 20261111,
+    "n_boot": 2000,
+    "bootstrap": "2000 réplicas por audio; generador por contraste np.random.default_rng(int(stable_key(20261111, cond, a, b)[:16], 16)) (esquema de E01 con la semilla de E03); IC percentil 95 %",
+    "p_value": "bilateral del bootstrap: min(1, 2·min(P(b ≤ 0), P(b ≥ 0)))",
+    "script": "scripts/e03-evaluate.py, una sola ejecución; se niega a escribir si ya existe la evaluación",
+    "reporting": "todos los resultados, también nulos y desfavorables"
+  },
+  "analysis_B": {
+    "unit": "la frase (sentence_id) seleccionada a la vez en E01 y en E03",
+    "statistic": "para cada frase, el mismo contraste dentro de cada audio en cada lengua, promediando sus tres semillas (101-103 en español, 201-203 en inglés), y la diferencia español − inglés; media sobre frases",
+    "within_audio": "misma condición con pérdidas: e01.per_audio_differences; si un término es limpio, media del término con pérdidas sobre sus semillas menos el valor limpio",
+    "spanish_values": "se leen de la evaluación de E01 (eval/rows.csv y eval_w2v/rows.csv) sin recalcularla, tras verificar su sello (e01_inputs); las capas K2/K4 en limpio de español salen del paso es_clean_layers",
+    "bootstrap": "2000 réplicas por frase; generador por contraste np.random.default_rng(int(stable_key(20261111, 'e03-lang', receptor, id_contraste)[:16], 16)); WER y CER de un contraste comparten remuestreo; IC percentil 95 %",
+    "p_value": "bilateral del bootstrap, sin dirección",
+    "primary_family": [
+      "L1",
+      "L2@iid10",
+      "L2@ge10",
+      "L3@iid10",
+      "L3@ge10"
+    ],
+    "definitions": {
+      "L1": "coste del códec en limpio: WER(K8 limpio) − WER(original)",
+      "L2": "fragilidad sin protección: WER(F8) − WER(K8 limpio), en iid10 y ge10 (secundario en iid05 y ge05)",
+      "L3": "ventaja de la protección: WER(U8) − WER(R8), en iid10 y ge10 (secundario en iid05 y ge05)"
+    },
+    "multiplicity": "Holm sobre los cinco de la familia primaria (Whisper, WER)",
+    "verdict": "«diferencia entre lenguas» si la p de Holm < 0,05; en otro caso «inconclusa», que no indica igualdad porque no hay margen fijado; «no válida» si algún brazo implicado cayó por una puerta en E01 o en E03",
+    "secondary_descriptive": [
+      "L2 y L3 en iid05 y ge05",
+      "controles con Opus: K8 limpio − O6 limpio; F8 − O6 y R8 − O6 por condición",
+      "capas en limpio K2 − K8 y K4 − K8, solo si se cumple es_clean_layers",
+      "todo lo anterior en CER",
+      "los mismos contrastes con el segundo receptor de cada lengua (sin capas, que no transcribe), con concordancia descriptiva frente a Whisper"
+    ]
+  },
+  "validity_gates": [
+    "las de E01 para el run inglés: G0 de 2B-Lite; identidades de 2C; R8 y U8 con bytes, paquetes y calendario idénticos por audio y realización; cobertura completa de los trabajos ASR esperados; determinismo del ASR en la muestra",
+    "idioma de Whisper: los informes de la pasada principal y de la muestra registran language «en»; si no, se invalidan todos los brazos",
+    "los ficheros congelados de E01 y de su anexo no cambian: sha256sum -c de work/e01-prep/code.sha256, amendment-01/code.sha256 y sus SHA256SUMS; bloqueante",
+    "sello de la evaluación de E01: SHA-256 de e01_inputs.files, cadena con el SHA256SUMS del run de E01 y con los hashes que registran eval/summary.json y eval_w2v/summary.json; bloqueante"
+  ],
+  "e01_inputs": {
+    "run_id": "e01-20261015T1504Z",
+    "run_dir_local": "work/e01-results/e01-20261015T1504Z/run",
+    "run_dir_vm": "/root/voiceexp-e01/e01-20261015T1504Z",
+    "run_sha256sums": "bc2176e5d0fab2cdc1f84baa8baae6c78d7a12ccfdedd74661ecd4f1e9ee9f9c",
+    "protocol_sha256": "2de8f15f55b8f1adab2890631769bb27018c95cda64406100794934f8b7bcd51",
+    "amendment_sha256": "4e2912e11515184644eb9033d5c329b0565cf1cc256f1f2d81a51dba27222aec",
+    "files": {
+      "corpus/corpus_manifest.jsonl": "ca495bcaa7618e8460567592e242b2f829a952c12b1767477d7192521c4c1acb",
+      "asr/main.jsonl": "33f4be607339634c408a8990e84e8d1707829de115fc038b4ee5dc603f4823d7",
+      "asr/w2v/main.jsonl": "5476db0ffaa75e2f2896748aa9ae6644b2f74df83b720f5d5035f496070cdc3a",
+      "eval/rows.csv": "938573cbd9510dca76dea675a10110dd9556d0700c89b70a0879bc4cbf41ec1b",
+      "eval/summary.json": "ac569640d4aaab4495a76775e63cc85eaf0721d824bf64e381adb36bae75e4bc",
+      "eval/contrasts.json": "4746348dd22bd0061a54bce84021d76c36ca7330bc816267ce867b8b0d423815",
+      "eval_w2v/rows.csv": "ed3c90938fd52b92e3de53c5aecf51d89e4a51c0ef966ed55817c12f23ae635a",
+      "eval_w2v/summary.json": "5d2ac97a80bd80f8e457a5e73bd944ced3712cd218d487c25cd7f73d09f964e6",
+      "eval_w2v/contrasts.json": "4ea57bca6f14df04b767780b8f7edbb7824f906cc8e1a46c438c8ecc159aab51"
+    },
+    "seal_note": "eval/ y eval_w2v/ se escribieron en local después del SHA256SUMS del run y no tienen sello propio; sus hashes se fijan aquí (medidos el 10/11/2026 sobre la copia local, sin cambios desde el 15/10) y se encadenan con los que registran los summary.json de E01"
+  },
+  "limits": [
+    "E03 se diseñó después de conocer los resultados de E01: los datos de español ya están vistos y solo los de inglés son nuevos",
+    "hablantes distintos en cada lengua",
+    "Whisper no rinde igual en ambas lenguas: se comparan diferencias dentro de cada lengua y no la WER absoluta",
+    "los puntos de WER no son del todo comparables entre lenguas (longitud de palabra y morfología); por eso se informan también la CER y el control con Opus",
+    "el normalizador phase1-es-v1 se diseñó para el español",
+    "los datos de entrenamiento de MIMI no están detallados",
+    "no cubre la política adaptativa ni la intención",
+    "la ficha del segundo receptor inglés es incoherente sobre sus datos de ajuste (cabecera: solo Common Voice 8.0; texto: también MLS, TED-LIUM v3 y VoxPopuli); ninguna menciona FLEURS y los pesos son anteriores a FLEURS"
+  ],
+  "stop_and_rerun_rule": "un fallo técnico invalida el brazo afectado y se informa; solo se repite la ejecución por fallo técnico documentado, nunca por el resultado; ni la selección ni las máscaras se regeneran (los scripts se niegan)",
+  "cost_estimate": "≈ 340 audios × 89 trabajos Whisper (≈ 30 000, 0,31 s de media en E01) ≈ 2,6 h; segundo receptor ≈ 340 × 51 (≈ 17 300, 0,23 s) ≈ 1,1 h; capas en español 674 + 24 ≈ 5 min; corpus, generación y empaquetado ≈ 1,2 h; en total ≈ 5-5,5 h de VM L4 (≈ 5-6 USD). Estimación extrapolada de E01, no medida",
+  "execution": "VM del laboratorio con el método de E01 (SSM, código por trozos); RUNBOOK.md y work/e03-results/driver/. La VM se apaga al terminar, también si falla",
+  "code_sha256": {
+    "src/largesc_mimi_lab/e03.py": "2789751a952af937db6902e4a72de08b709449229e7c5452dafb878bda10b487",
+    "src/largesc_mimi_lab/e03a1.py": "754b14601094c846d6959fe47066d3ee7a178979ccfed966996107aea865f89b",
+    "scripts/e03-prepare-corpus.py": "ae485b2f73dd80cab3e9d92b3c6f78de58f9ada341662b5a7a2feff5f6e8b70d",
+    "scripts/e03-plan.py": "f318188be4fc33f3af72e4e2df5601080caf1364afc9bde99fec01d1242a5b65",
+    "scripts/e03-jobs.py": "66d631fadd819160a8604a100950e3838363d83dfb8afc2a1a37dbc7a1dba0cc",
+    "scripts/e03-asr.py": "2da834b9dbe8ae33503f5b1757feb306e476f7a42a2adda64cd08785e6ed0600",
+    "scripts/e03-es-clean-jobs.py": "e55dc1c7e23e808755b6db3f952be1a0c89af76c0ca5813a7e7a27c2ee998597",
+    "scripts/e03a1-jobs.py": "cfeb1465d552dc3e230c02280c734a830a802309c9697736f9c66a7ab0800e30",
+    "scripts/e03a1-fetch-model.py": "e040f480f74c21e103746a283371cad2ad5cc20dbcb66e1b42b92d42a1f7e6b8",
+    "scripts/e03a1-asr.py": "4407b19c3b5d93fa2b0cc961e2ae09d9131cac1bf42c6600bdf66250c87b3547",
+    "scripts/e03-evaluate.py": "598238e032c01174fe9251e011c01475b4f3dea74a9e29067830cd82db368a59",
+    "tests/test_e03.py": "ed2fa29d395ad14e43a1fa03d647eaa2d1a85ca5881e540f332c4b486a3263b6",
+    "tests/test_e03_scripts.py": "52ceccdab3bd1cc39e1f9f2357799742ff989ad5ae711ebcb762ebd20c6a96d4",
+    "tests/test_e03_protocol.py": "13b59d1e82df000e2ae1171d3b78b5b17205b78abed423c11a91c8f2606613ca",
+    "src/largesc_mimi_lab/e01.py": "6acab6eb140a56e39542682efcaacfc807405c3f6f5d64fe369e606d523b9f43",
+    "src/largesc_mimi_lab/e01a1.py": "c5e78723eefb152bc5be636b3f626b5767638388a9d4e45c3b4b2dc45538ea62",
+    "src/largesc_mimi_lab/phase1.py": "2ac03caf2d78943cd065eb39ac5dfe8a8b69505966f2674b2088764ba41d810d",
+    "src/largesc_mimi_lab/phase2b.py": "8b9e2fb23dce20e13967b46dd5446ee0c148b21399dcb67fd833e82c2567bea1",
+    "src/largesc_mimi_lab/phase2c.py": "af079010500340bcf224c2be13f5a6828cbb73070660815e5e86ee9b6ca5306d",
+    "src/largesc_mimi_lab/opus.py": "3198003329d492d38d02e32d104d5e8577022397252faf16abe3d9c24fba0282",
+    "scripts/phase1-prepare-corpus.py": "f835bdc1e0d2bf8323f92fba156986be4eebf38107949e586ff6e9d23a681c21",
+    "scripts/phase1-generate-variants.py": "88e0690021da9ef4b3c14e7a6f819be1f0e9303a998c56d30bebb310e3c94ab1",
+    "scripts/phase1-asr.py": "f40145defd5b33f9cae3e2ec20b97cd9d7f741b07bbf23b744ad74b9db8f021f",
+    "scripts/phase2b-generate-lossy.py": "a4e24a8e597a88e270bc021f0dd76620eb469c9660ffa4a5c6de67f9491e5559",
+    "scripts/phase2c-generate.py": "dec77f428485ec653332b5835910e858e5ab98b8b76cc74cf39ba3e0a8515803",
+    "scripts/e01a1-asr.py": "50bfcc4c40dca8eebdc280611bc024f7bca994e36667d4bdc1ad8d01dccc46a3",
+    "scripts/e01a1-fetch-model.py": "aa624130360690e6e10be4a410500f8a3b020194ae25882cd344e9990fca0966",
+    "requirements-e01a1-w2v.txt": "449e4fac0225215cd5b16db4da4551e8b5d00d7df855b0b37af67fdc2fb0f5e0"
+  }
+}

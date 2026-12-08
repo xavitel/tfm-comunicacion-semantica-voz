@@ -1,0 +1,211 @@
+{
+  "kind": "phase2b-lite-plan",
+  "run_id": "phase2b-lite-20260902T2150Z",
+  "created_utc": "2026-09-02T21:40:33Z",
+  "phase1_run": "C:\\Users\\Javier Espejo\\Downloads\\VoiceExp\\largesc-mimi-lab\\work\\phase1-results\\phase1-20260902T1630Z\\run",
+  "n_samples": 100,
+  "by_dataset": {
+    "fleurs": 30,
+    "minds14": 70
+  },
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "conditions": {
+    "clean": {
+      "model": "none",
+      "loss": 0.0
+    },
+    "iid05": {
+      "model": "iid",
+      "loss": 0.05
+    },
+    "iid10": {
+      "model": "iid",
+      "loss": 0.1
+    },
+    "ge05": {
+      "model": "gilbert",
+      "loss": 0.05,
+      "mean_burst_slots": 2.0,
+      "gilbert_p_g2b_r_b2g": [
+        0.026315789473684213,
+        0.5
+      ]
+    },
+    "ge10": {
+      "model": "gilbert",
+      "loss": 0.1,
+      "mean_burst_slots": 2.0,
+      "gilbert_p_g2b_r_b2g": [
+        0.05555555555555556,
+        0.5
+      ]
+    }
+  },
+  "realizations": 1300,
+  "realized_loss_base_by_condition": {
+    "iid05": {
+      "mean": 0.048921805367048564,
+      "min": 0.0,
+      "max": 0.14705882352941177
+    },
+    "iid10": {
+      "mean": 0.10162140322921466,
+      "min": 0.0,
+      "max": 0.30952380952380953
+    },
+    "ge05": {
+      "mean": 0.05058091548176775,
+      "min": 0.0,
+      "max": 0.25
+    },
+    "ge10": {
+      "mean": 0.09642006150991021,
+      "min": 0.0,
+      "max": 0.3548387096774194
+    }
+  },
+  "burst_length_base_by_condition": {
+    "iid05": {
+      "mean": 1.046875,
+      "max": 3,
+      "hist": {
+        "1": 795,
+        "2": 35,
+        "3": 2,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      }
+    },
+    "iid10": {
+      "mean": 1.108616504854369,
+      "max": 4,
+      "hist": {
+        "1": 1484,
+        "2": 151,
+        "3": 11,
+        "4": 2,
+        "5": 0,
+        "6": 0
+      }
+    },
+    "ge05": {
+      "mean": 2.0,
+      "max": 10,
+      "hist": {
+        "1": 224,
+        "2": 117,
+        "3": 69,
+        "4": 29,
+        "5": 9,
+        "6": 8
+      }
+    },
+    "ge10": {
+      "mean": 1.9303097345132743,
+      "max": 13,
+      "hist": {
+        "1": 461,
+        "2": 231,
+        "3": 121,
+        "4": 42,
+        "5": 24,
+        "6": 18
+      }
+    }
+  },
+  "mask_streams": {
+    "1": "base",
+    "2": "tier2",
+    "3": "tier3"
+  },
+  "masks_sha256": "48e1c066f173efce183acfca0e35366da69c92bb7ed5ca4493b9ea548e881104",
+  "container": {
+    "name": "MIMI-LAYERED-v2",
+    "version": 2,
+    "slot": "2 frames MIMI = 160 ms; un paquete por slot y franja de capas",
+    "tiers": {
+      "1": "capas 1-2 (etapa K=2)",
+      "2": "capas 3-4 (etapa K=4)",
+      "3": "capas 5-8 (etapa K=8)"
+    },
+    "session_header": "26 bytes big-endian: magic MLV2, version, flags, sample_rate, frame_size, bits, total_codebooks, n_frames, segment_id, crc32; viaja en el primer paquete de la etapa K=2",
+    "packet_header": "4 bytes: (version<<4 | tier<<2 | flags), slot uint16, CRC-8 (poly 0x07) de cabecera+payload; flag 0x1 = paquete de un solo frame (último slot impar)",
+    "payload": "índices a 11 bits MSB-first, orden frame-mayor (frame t: capas first..last), relleno a byte por paquete",
+    "feedback": "mensajes MLF1 de 16 bytes (accept/request), uno por etapa; perfecto en 2B-Lite",
+    "application_bytes": "cabecera de sesión + cabeceras de paquete + payload + feedback",
+    "wire_bytes": "application_bytes + 40 bytes (IPv4+UDP+RTP sin extensiones) por paquete y por feedback; ROHC 4 bytes solo como sensibilidad idealizada",
+    "reception_rule": "prefijo por slot: la franja t solo es utilizable si llegaron todas las inferiores del mismo slot; K del frame = mayor etapa con prefijo completo; 0 = hueco",
+    "concealment": "frames con K=0: repetir el último latente mixto recibido; si no existe (pérdida al inicio), latente de silencio codificado (decisión de 2B-0)",
+    "opus_packetization": "misma máscara temporal (stream base) sobre 8 frames de 20 ms; 2 paquetes de 80 ms por slot que se pierden juntos; PLC nativo de libopus; sin FEC en banda",
+    "not_included": [
+      "FEC",
+      "retransmisión",
+      "pérdida/retraso del feedback",
+      "cifrado",
+      "jitter",
+      "capa de enlace"
+    ]
+  },
+  "wire_overhead_bytes": {
+    "ipv4_udp_rtp": 40,
+    "rohc_idealized": 4
+  },
+  "arms": {
+    "adaptive": "política congelada de 2A (p_max ≥ 0,20 en K=2; ≥ 0,15 en K=4; K=8 acepta) aplicada sobre el audio recibido con pérdidas en cada etapa; feedback perfecto",
+    "k2": "MIMI K=2 fijo (tier 1) con ocultación repetir-último-latente",
+    "k4": "MIMI K=4 fijo (tiers 1-2)",
+    "k8": "MIMI K=8 fijo (tiers 1-3): techo de calidad",
+    "k8wp": "diagnóstico: K=8 con los huecos parcheados en forma de onda (repetir audio anterior con crossfade de 20 ms) en lugar de repetir el latente",
+    "bytes_matched": "asignación no semántica de K por audio con el mismo tráfico de aplicación (±1 %) que la adaptativa, estratificada por duración, definida sin mirar aciertos (2 000 asignaciones por realización)",
+    "opus_6k": "Opus CBR 6 kbit/s con PLC nativo bajo la máscara base (slots de 160 ms = 2 paquetes de 80 ms)",
+    "opus_12k": "Opus CBR 12 kbit/s, ídem",
+    "opus_24k": "Opus CBR 24 kbit/s, ídem"
+  },
+  "policy": {
+    "path": "work\\phase2-results\\phase2a-20260902T1900Z\\public\\policy\\policy.json",
+    "sha256": "a67abb6ba0480fc70ee6c56e08a1dd5bacbcb8c40a065a3c1bcc40c5a77ae25e",
+    "frozen_utc": "2026-09-02T19:00:36Z",
+    "rule": {
+      "name": "p_max_t2=0.2_t4=0.15",
+      "feature": "p_max",
+      "thresholds": {
+        "2": 0.2,
+        "4": 0.15
+      },
+      "guard": null,
+      "guard_min": null,
+      "require_non_empty": true,
+      "version": "policy-v1",
+      "stages": [
+        2,
+        4,
+        8
+      ],
+      "final_stage_always_accepts": true
+    }
+  },
+  "receiver": "faster-whisper large-v3-turbo (1 repetición; determinismo comprobado en 2B-0 y con comprobación puntual en este run) + clasificador TF-IDF de Fase 1",
+  "a_priori": {
+    "gate_G0": "Ruta con pérdidas en canal limpio (clean) bit a bit igual a las variantes de la Fase 1 (MIMI K=2/4/8 y Opus 6/12/24) para los 100 audios; si falla, la campaña no es válida.",
+    "H1_primary": "En cada condición con pérdidas (iid05, iid10, ge05, ge10), la accuracy de intención de la adaptativa (media de 3 semillas, n=70 por semilla) es ≥ accuracy de K=8 fijo − 5 pp bajo las mismas máscaras, con menos application_bytes que K=8.",
+    "H2": "En cada realización (condición × semilla), la accuracy de la adaptativa está en el percentil ≥ 95 de la distribución de asignaciones aleatorias factibles igualadas en bytes; se informa la fracción de realizaciones que lo cumplen.",
+    "H3_exploratory": "Sin dirección a priori: MIMI K=8 (repetir latente) frente a Opus 6k/12k/24k en accuracy de intención y WER bajo la misma máscara base, con wire_bytes por audio; se informa como comparación descriptiva.",
+    "secondary": [
+      "WER en FLEURS (referencia humana, n=30) y MInDS (n=70) por brazo y condición",
+      "cambios de intención respecto al canal limpio por brazo",
+      "K medio, rondas, bytes enviados/recibidos, latencia simulada con RTT 20/50/100 ms",
+      "k8wp frente a k8 como diagnóstico de la ocultación"
+    ],
+    "success_2b_lite": "G0 superada y H1 y H2 cumplidas en las cuatro condiciones con pérdidas; si alguna falla se documenta como resultado, no se recalibra la política.",
+    "not_done": [
+      "corpus privado bajo pérdidas (requiere un trabajo privado aparte; queda fuera de 2B-Lite)",
+      "pérdida/retraso del feedback",
+      "FEC/UEP (Fase 2C)"
+    ]
+  }
+}

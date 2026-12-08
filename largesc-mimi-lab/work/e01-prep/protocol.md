@@ -1,0 +1,16 @@
+# E01 · Protocolo congelado (e01-fleurs-es419-test-v1)
+
+Congelado el 2026-10-11T18:44:12Z, antes de descargar audio de test y de generar máscaras. Lo aprobó Javier Espejo Garrido (11/10/2026), protocolo de gestion/EXPERIMENTOS.md del TFM aprobado tal cual. El texto normativo es `protocol.json`; este resumen no lo sustituye.
+
+- **Pregunta principal:** Sobre audio nunca usado en el desarrollo, ¿proteger solo el tier 1 (capas 1-2) con repetición diferida (R8) reduce la WER frente a la misma redundancia repartida de forma uniforme (U8), a igual tráfico y plazo?
+- **Fuera de alcance:** política adaptativa e intención (FLEURS no tiene tarea de intención): quedan como evidencia de desarrollo de 2A-2C.
+- **Corpus:** FLEURS es_419 test, `437d9e667fa3…`, shard `f1e8b7f6eecb…` (908 grabaciones, 350 frases). FLEURS reparte las frases en train/dev/test (1509/150/350) y separa los hablantes de test de los de train y dev (Conneau et al., 2022, sec. 2.1). Ninguna fase previa descargó test; las frases FLEURS usadas (fase 1 y 2H-0) son 1520-1659, todas de validation (precomprobación del 11/10 con los manifiestos de exclusión: 0 coincidencias en 1660-2009).
+- **Selección:** una grabación por frase: la primera que pasa el QC en el orden stable_key(seed, 'fleurs-e01', sentence_id, uid); todas las frases elegibles; una frase con cualquier coincidencia con lo usado antes (sentence_id, uid, hash de audio o texto normalizado) se excluye entera. Semilla 20261011.
+- **Brazos:** F8, R8, U8, T1P (diagnóstico) y O6; K2 y K4 son descriptivos. Excluidos: A0, AR, AX (sin tarea de intención en FLEURS), X8 (descartada en 2C); k8wp y Opus 12/24k se generan por los scripts existentes pero no se transcriben ni analizan.
+- **Pérdidas:** iid05, iid10, ge05 y ge10, con semillas [101, 102, 103].
+- **H1:** media por audio de WER(U8) − WER(R8) > 0, juzgada por separado en iid10 y ge10 (criterio UEP de 2C aplicado a la WER; D12, sin márgenes nuevos).
+- **Análisis:** audio; diferencia por audio promediando las tres semillas presentes en ambos brazos. Bootstrap de 2000 réplicas, p bilateral, Holm sobre iid10 y ge10. confirmada si la media favorece a R8 y la p de Holm < 0,05; desfavorable si favorece a U8 con p de Holm < 0,05; en otro caso inconclusa (no indica equivalencia).
+- **Puertas de validez:** G0 de 2B-Lite: canal limpio de la ruta con pérdidas idéntico bit a bit a las variantes de fase 1 (K=2/4/8 y Opus); identidades de 2C: esquemas protegidos en canal limpio = K=8 de fase 1 (hash PCM16); F8 vía receptor v3 = WAV de la ruta sin protección; R8 y U8 con bytes, paquetes y calendario idénticos por audio y realización; cobertura completa de los trabajos ASR esperados; determinismo del ASR en la muestra.
+- **Repetición:** un fallo técnico invalida el brazo afectado y se informa; solo se repite la ejecución por fallo técnico documentado, nunca por el resultado; las máscaras y la selección no se regeneran.
+- **Coste estimado:** ≈ 350 × 12 realizaciones × 7 brazos transcritos ≈ 29 400 WAV más 1 050 limpios; 3-6 h de VM L4 (≈ 3-7 USD), extrapolado de 2B-Lite y 2C; estimación, no medida.
+- **Ejecución:** la lanza Javier en la VM siguiendo RUNBOOK.md; ningún encargo de redacción arranca recursos de pago. Ver `RUNBOOK.md`.

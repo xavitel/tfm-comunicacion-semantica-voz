@@ -1,0 +1,601 @@
+{
+  "kind": "phase1-statistical-addendum",
+  "created_utc": "2026-09-02T18:47:41Z",
+  "phase1_run": "C:\\Users\\Javier Espejo\\Downloads\\VoiceExp\\largesc-mimi-lab\\work\\phase1-results\\phase1-20260902T1630Z\\run",
+  "inputs": {
+    "eval/per_sample_condition.csv": "4caba73d75290dd3ced19f4659aea5097c29f8c626a1eecfdee6517411c50521",
+    "receiver/gates_report.json": "02d68f2b3ef69379ecb13b7f6d7128c5c41258c88b1c6da745c7827b911429e0",
+    "receiver/receiver_report.json": "baa5ed22a57927264393eb07c0e29e1cf2ee0cc362307a96c46758444a272e97",
+    "eval/long_table.csv": "96a905af5dbcdcfbdd93dd9b5a5b149af63141faa205c0dccbe173d092f90d65"
+  },
+  "n_boot": 2000,
+  "seed": 20260902,
+  "proportions": {
+    "gate1_reference_text_to_classifier": {
+      "k": 84,
+      "n": 85,
+      "wilson": {
+        "estimate": 0.9882352941176471,
+        "ci_low": 0.9363282911750611,
+        "ci_high": 0.997920212865336,
+        "k": 84,
+        "n": 85,
+        "method": "wilson"
+      },
+      "clopper_pearson": {
+        "estimate": 0.9882352941176471,
+        "ci_low": 0.9361871214464716,
+        "ci_high": 0.9997021877903416,
+        "k": 84,
+        "n": 85,
+        "method": "clopper_pearson"
+      },
+      "phase1_bootstrap": {
+        "estimate": 0.9882352941176471,
+        "ci_low": 0.9647058823529412,
+        "ci_high": 1.0,
+        "n": 85,
+        "n_boot": 2000,
+        "std": 0.1084652289093281,
+        "median": 1.0
+      }
+    },
+    "gate2_validation_audio_asr_to_classifier": {
+      "k": 85,
+      "n": 85,
+      "wilson": {
+        "estimate": 1.0,
+        "ci_low": 0.9567605161859486,
+        "ci_high": 1.0,
+        "k": 85,
+        "n": 85,
+        "method": "wilson"
+      },
+      "clopper_pearson": {
+        "estimate": 1.0,
+        "ci_low": 0.9575296600887508,
+        "ci_high": 1.0,
+        "k": 85,
+        "n": 85,
+        "method": "clopper_pearson"
+      },
+      "phase1_bootstrap": {
+        "estimate": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 85,
+        "n_boot": 2000,
+        "std": 0.0,
+        "median": 1.0
+      },
+      "note": "El bootstrap por audio degenera en [1, 1] con 85/85; Wilson y Clopper-Pearson dan la incertidumbre real."
+    }
+  },
+  "minds14_per_condition": {
+    "original": {
+      "k": 69,
+      "n": 70,
+      "accuracy": 0.9857142857142858,
+      "wilson": {
+        "estimate": 0.9857142857142858,
+        "ci_low": 0.9234181286879168,
+        "ci_high": 0.9974737535421097,
+        "k": 69,
+        "n": 70,
+        "method": "wilson"
+      },
+      "clopper_pearson": {
+        "estimate": 0.9857142857142858,
+        "ci_low": 0.9229562376632334,
+        "ci_high": 0.9996383824281969,
+        "k": 69,
+        "n": 70,
+        "method": "clopper_pearson"
+      },
+      "macro_f1_stratified_bootstrap": {
+        "estimate": 0.9855699855699855,
+        "ci_low": 0.9529042386185244,
+        "ci_high": 1.0,
+        "n": 70,
+        "n_boot": 2000,
+        "method": "bootstrap estratificado por intención"
+      },
+      "accuracy_delta_vs_original_stratified": null
+    },
+    "mimi_k1": {
+      "k": 13,
+      "n": 70,
+      "accuracy": 0.18571428571428572,
+      "wilson": {
+        "estimate": 0.18571428571428572,
+        "ci_low": 0.11187300001902034,
+        "ci_high": 0.29225578206743313,
+        "k": 13,
+        "n": 70,
+        "method": "wilson"
+      },
+      "clopper_pearson": {
+        "estimate": 0.18571428571428572,
+        "ci_low": 0.10276108170170134,
+        "ci_high": 0.2966147501850479,
+        "k": 13,
+        "n": 70,
+        "method": "clopper_pearson"
+      },
+      "macro_f1_stratified_bootstrap": {
+        "estimate": 0.17719336219336218,
+        "ci_low": 0.09590428452082585,
+        "ci_high": 0.23920746834087167,
+        "n": 70,
+        "n_boot": 2000,
+        "method": "bootstrap estratificado por intención"
+      },
+      "accuracy_delta_vs_original_stratified": {
+        "estimate": -0.8,
+        "ci_low": -0.8714285714285714,
+        "ci_high": -0.7142857142857143,
+        "n": 70,
+        "n_boot": 2000,
+        "method": "bootstrap estratificado"
+      }
+    },
+    "mimi_k2": {
+      "k": 42,
+      "n": 70,
+      "accuracy": 0.6,
+      "wilson": {
+        "estimate": 0.6,
+        "ci_low": 0.48293796477356277,
+        "ci_high": 0.7066574227443838,
+        "k": 42,
+        "n": 70,
+        "method": "wilson"
+      },
+      "clopper_pearson": {
+        "estimate": 0.6,
+        "ci_low": 0.4759319252890307,
+        "ci_high": 0.7153288984281267,
+        "k": 42,
+        "n": 70,
+        "method": "clopper_pearson"
+      },
+      "macro_f1_stratified_bootstrap": {
+        "estimate": 0.585645143838421,
+        "ci_low": 0.4845533533926391,
+        "ci_high": 0.6729601210193316,
+        "n": 70,
+        "n_boot": 2000,
+        "method": "bootstrap estratificado por intención"
+      },
+      "accuracy_delta_vs_original_stratified": {
+        "estimate": -0.38571428571428573,
+        "ci_low": -0.4857142857142857,
+        "ci_high": -0.2857142857142857,
+        "n": 70,
+        "n_boot": 2000,
+        "method": "bootstrap estratificado"
+      }
+    },
+    "mimi_k4": {
+      "k": 57,
+      "n": 70,
+      "accuracy": 0.8142857142857143,
+      "wilson": {
+        "estimate": 0.8142857142857143,
+        "ci_low": 0.7077442179325669,
+        "ci_high": 0.8881269999809797,
+        "k": 57,
+        "n": 70,
+        "method": "wilson"
+      },
+      "clopper_pearson": {
+        "estimate": 0.8142857142857143,
+        "ci_low": 0.7033852498149522,
+        "ci_high": 0.8972389182982976,
+        "k": 57,
+        "n": 70,
+        "method": "clopper_pearson"
+      },
+      "macro_f1_stratified_bootstrap": {
+        "estimate": 0.8168446632732349,
+        "ci_low": 0.7190524479022379,
+        "ci_high": 0.8934706166849025,
+        "n": 70,
+        "n_boot": 2000,
+        "method": "bootstrap estratificado por intención"
+      },
+      "accuracy_delta_vs_original_stratified": {
+        "estimate": -0.17142857142857143,
+        "ci_low": -0.2571428571428571,
+        "ci_high": -0.08571428571428572,
+        "n": 70,
+        "n_boot": 2000,
+        "method": "bootstrap estratificado"
+      }
+    },
+    "mimi_k8": {
+      "k": 68,
+      "n": 70,
+      "accuracy": 0.9714285714285714,
+      "wilson": {
+        "estimate": 0.9714285714285714,
+        "ci_low": 0.9016774388157609,
+        "ci_high": 0.9921293880545587,
+        "k": 68,
+        "n": 70,
+        "method": "wilson"
+      },
+      "clopper_pearson": {
+        "estimate": 0.9714285714285714,
+        "ci_low": 0.9005710699078315,
+        "ci_high": 0.9965209429289579,
+        "k": 68,
+        "n": 70,
+        "method": "clopper_pearson"
+      },
+      "macro_f1_stratified_bootstrap": {
+        "estimate": 0.9702380952380952,
+        "ci_low": 0.9319727891156463,
+        "ci_high": 1.0,
+        "n": 70,
+        "n_boot": 2000,
+        "method": "bootstrap estratificado por intención"
+      },
+      "accuracy_delta_vs_original_stratified": {
+        "estimate": -0.014285714285714285,
+        "ci_low": -0.04285714285714286,
+        "ci_high": 0.0,
+        "n": 70,
+        "n_boot": 2000,
+        "method": "bootstrap estratificado"
+      }
+    },
+    "opus_6k": {
+      "k": 68,
+      "n": 70,
+      "accuracy": 0.9714285714285714,
+      "wilson": {
+        "estimate": 0.9714285714285714,
+        "ci_low": 0.9016774388157609,
+        "ci_high": 0.9921293880545587,
+        "k": 68,
+        "n": 70,
+        "method": "wilson"
+      },
+      "clopper_pearson": {
+        "estimate": 0.9714285714285714,
+        "ci_low": 0.9005710699078315,
+        "ci_high": 0.9965209429289579,
+        "k": 68,
+        "n": 70,
+        "method": "clopper_pearson"
+      },
+      "macro_f1_stratified_bootstrap": {
+        "estimate": 0.9711399711399711,
+        "ci_low": 0.9231423338566197,
+        "ci_high": 1.0,
+        "n": 70,
+        "n_boot": 2000,
+        "method": "bootstrap estratificado por intención"
+      },
+      "accuracy_delta_vs_original_stratified": {
+        "estimate": -0.014285714285714285,
+        "ci_low": -0.04285714285714286,
+        "ci_high": 0.0,
+        "n": 70,
+        "n_boot": 2000,
+        "method": "bootstrap estratificado"
+      }
+    },
+    "opus_12k": {
+      "k": 69,
+      "n": 70,
+      "accuracy": 0.9857142857142858,
+      "wilson": {
+        "estimate": 0.9857142857142858,
+        "ci_low": 0.9234181286879168,
+        "ci_high": 0.9974737535421097,
+        "k": 69,
+        "n": 70,
+        "method": "wilson"
+      },
+      "clopper_pearson": {
+        "estimate": 0.9857142857142858,
+        "ci_low": 0.9229562376632334,
+        "ci_high": 0.9996383824281969,
+        "k": 69,
+        "n": 70,
+        "method": "clopper_pearson"
+      },
+      "macro_f1_stratified_bootstrap": {
+        "estimate": 0.9855699855699855,
+        "ci_low": 0.9529042386185244,
+        "ci_high": 1.0,
+        "n": 70,
+        "n_boot": 2000,
+        "method": "bootstrap estratificado por intención"
+      },
+      "accuracy_delta_vs_original_stratified": {
+        "estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 70,
+        "n_boot": 2000,
+        "method": "bootstrap estratificado"
+      }
+    },
+    "opus_24k": {
+      "k": 69,
+      "n": 70,
+      "accuracy": 0.9857142857142858,
+      "wilson": {
+        "estimate": 0.9857142857142858,
+        "ci_low": 0.9234181286879168,
+        "ci_high": 0.9974737535421097,
+        "k": 69,
+        "n": 70,
+        "method": "wilson"
+      },
+      "clopper_pearson": {
+        "estimate": 0.9857142857142858,
+        "ci_low": 0.9229562376632334,
+        "ci_high": 0.9996383824281969,
+        "k": 69,
+        "n": 70,
+        "method": "clopper_pearson"
+      },
+      "macro_f1_stratified_bootstrap": {
+        "estimate": 0.9855699855699855,
+        "ci_low": 0.9529042386185244,
+        "ci_high": 1.0,
+        "n": 70,
+        "n_boot": 2000,
+        "method": "bootstrap estratificado por intención"
+      },
+      "accuracy_delta_vs_original_stratified": {
+        "estimate": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 70,
+        "n_boot": 2000,
+        "method": "bootstrap estratificado"
+      }
+    }
+  },
+  "paired_k8_vs_opus6k": {
+    "fleurs": {
+      "wer": {
+        "mean_difference_a_minus_b": -0.0010966742794035406,
+        "ci95": {
+          "estimate": -0.0010966742794035406,
+          "ci_low": -0.019884242934923513,
+          "ci_high": 0.015958611633765763,
+          "n": 30,
+          "n_boot": 2000,
+          "method": "bootstrap estratificado"
+        },
+        "a_better": 6,
+        "b_better": 8,
+        "ties": 16,
+        "sign_test": {
+          "wins": 6,
+          "losses": 8,
+          "ties_excluded": true,
+          "p_value": 0.79052734375,
+          "method": "test de signos exacto (empates excluidos)"
+        },
+        "n": 30
+      },
+      "cer": {
+        "mean_difference_a_minus_b": 0.0006404447488151988,
+        "ci95": {
+          "estimate": 0.0006404447488151988,
+          "ci_low": -0.008072722434154246,
+          "ci_high": 0.00832453307928397,
+          "n": 30,
+          "n_boot": 2000,
+          "method": "bootstrap estratificado"
+        },
+        "a_better": 6,
+        "b_better": 8,
+        "ties": 16,
+        "sign_test": {
+          "wins": 6,
+          "losses": 8,
+          "ties_excluded": true,
+          "p_value": 0.79052734375,
+          "method": "test de signos exacto (empates excluidos)"
+        },
+        "n": 30
+      },
+      "note": "A = MIMI K=8, B = Opus 6 kbit/s; diferencia A − B (negativa favorece a MIMI). Bootstrap estratificado por género. No es una comparación a igual bitrate de transporte."
+    },
+    "minds14": {
+      "both_correct": 67,
+      "k8_only": 1,
+      "opus6k_only": 1,
+      "neither": 1,
+      "mcnemar_exact": {
+        "b": 1,
+        "c": 1,
+        "discordant": 2,
+        "p_value": 1.0,
+        "method": "mcnemar exacto (binomial bilateral)"
+      },
+      "accuracy_difference_k8_minus_opus6k": {
+        "estimate": 0.0,
+        "ci_low": -0.02857142857142857,
+        "ci_high": 0.02857142857142857,
+        "n": 70,
+        "n_boot": 2000,
+        "method": "bootstrap estratificado"
+      },
+      "k8_only_samples": [
+        "minds-602662c7c7abb7f83213822f"
+      ],
+      "opus6k_only_samples": [
+        "minds-60266500c7abb7f83213833a"
+      ]
+    }
+  },
+  "monotonicity": {
+    "fleurs_wer_non_increasing": {
+      "count": 27,
+      "n": 30,
+      "violations": [
+        {
+          "sample_id": "fleurs-01526",
+          "wer_k1_k2_k4_k8": [
+            0.9666666666666667,
+            1.0,
+            0.16666666666666666,
+            0.03333333333333333
+          ],
+          "non_increasing": false
+        },
+        {
+          "sample_id": "fleurs-01584",
+          "wer_k1_k2_k4_k8": [
+            1.0,
+            0.045454545454545456,
+            0.09090909090909091,
+            0.045454545454545456
+          ],
+          "non_increasing": false
+        },
+        {
+          "sample_id": "fleurs-01649",
+          "wer_k1_k2_k4_k8": [
+            1.0,
+            0.15384615384615385,
+            0.038461538461538464,
+            0.07692307692307693
+          ],
+          "non_increasing": false
+        }
+      ]
+    },
+    "minds14_correctness_non_decreasing": {
+      "count": 65,
+      "n": 70,
+      "violations": [
+        {
+          "sample_id": "minds-602660a5c421a821df7c16e4",
+          "correct_k1_k2_k4_k8": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "non_decreasing": false
+        },
+        {
+          "sample_id": "minds-60266133cfa37e1cf217af54",
+          "correct_k1_k2_k4_k8": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "non_decreasing": false
+        },
+        {
+          "sample_id": "minds-6026626ec421a821df7c1708",
+          "correct_k1_k2_k4_k8": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "non_decreasing": false
+        },
+        {
+          "sample_id": "minds-602666b7cfa37e1cf217afca",
+          "correct_k1_k2_k4_k8": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "non_decreasing": false
+        },
+        {
+          "sample_id": "minds-602666dfc7abb7f832138542",
+          "correct_k1_k2_k4_k8": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "non_decreasing": false
+        }
+      ]
+    }
+  },
+  "fleurs_wer_ge_1_wilson": {
+    "original": {
+      "estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.11351339317396876,
+      "k": 0,
+      "n": 30,
+      "method": "wilson"
+    },
+    "mimi_k1": {
+      "estimate": 0.6666666666666666,
+      "ci_low": 0.4878005164454384,
+      "ci_high": 0.8076950191632386,
+      "k": 20,
+      "n": 30,
+      "method": "wilson"
+    },
+    "mimi_k2": {
+      "estimate": 0.06666666666666667,
+      "ci_low": 0.018477023791270378,
+      "ci_high": 0.2132345836261692,
+      "k": 2,
+      "n": 30,
+      "method": "wilson"
+    },
+    "mimi_k4": {
+      "estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.11351339317396876,
+      "k": 0,
+      "n": 30,
+      "method": "wilson"
+    },
+    "mimi_k8": {
+      "estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.11351339317396876,
+      "k": 0,
+      "n": 30,
+      "method": "wilson"
+    },
+    "opus_6k": {
+      "estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.11351339317396876,
+      "k": 0,
+      "n": 30,
+      "method": "wilson"
+    },
+    "opus_12k": {
+      "estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.11351339317396876,
+      "k": 0,
+      "n": 30,
+      "method": "wilson"
+    },
+    "opus_24k": {
+      "estimate": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.11351339317396876,
+      "k": 0,
+      "n": 30,
+      "method": "wilson"
+    }
+  }
+}

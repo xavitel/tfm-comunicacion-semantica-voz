@@ -1,0 +1,30 @@
+=== prepare corpus (17:07:42) ===
+{
+  "status": "passed",
+  "counts": {
+    "manifest_rows": 185,
+    "fleurs_eval": 30,
+    "minds14_eval": 70,
+    "minds14_validation": 85,
+    "minds14_train_text": 331,
+    "exclusions": 81
+  },
+  "errors": []
+}
+exit=0
+=== resumen ===
+status passed counts {'manifest_rows': 185, 'fleurs_eval': 30, 'minds14_eval': 70, 'minds14_validation': 85, 'minds14_train_text': 331, 'exclusions': 81}
+fleurs policy {'total': 408, 'rejected_only_by_speech_ratio': 306, 'fraction': 0.75, 'max_reject_fraction': 0.3, 'enforced': False}
+fleurs counts {"pool_rows": 408, "pool_qc_ok": 393, "selected": 30, "by_gender": {"female": 15, "male": 15}}
+minds14 policy {'total': 486, 'rejected_only_by_speech_ratio': 338, 'fraction': 0.6954732510288066, 'max_reject_fraction': 0.3, 'enforced': False}
+minds14 counts {"pool_rows": 486, "pool_qc_ok": 430, "duplicate_text_groups": 4, "rows_in_duplicate_groups": 10, "eval": 70, "validation": 85, "train": 331, "train_qc_ok": 275}
+exclusions [(('minds14', 'qc_pool', ('duration_max',)), 56), (('fleurs', 'qc_pool', ('duration_max',)), 15), (('minds14', 'selection_eval', ('rejected_qc', 'duration_max')), 6), (('fleurs', 'selection', ('rejected_qc', 'duration_max')), 3), (('fleurs', 'selection', ('skipped_sentence_used',)), 1)]
+shards {'fleurs': ('4318ab0fdf28bc41', True, None), 'minds14': ('989bf2f90676a5eb', True, True)}
+manifest rows 185 Counter({('minds14', 'validation'): 85, ('minds14', 'eval'): 70, ('fleurs', 'eval'): 30})
+113M	/root/voiceexp-phase1/phase1-20260902T1630Z/corpus
+DONE
+
+=== EXIT ===
+EXIT=0
+=== STDERR (tail) ===
+

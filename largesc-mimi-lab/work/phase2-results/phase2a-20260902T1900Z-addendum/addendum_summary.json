@@ -1,0 +1,220 @@
+{
+  "kind": "phase2a-methodological-addendum",
+  "created_utc": "2026-09-02T21:13:25Z",
+  "inputs_sha256": {
+    "eval/summary.json": "2924be665e35beb1d9a3ad8662f833983633e3fc49de7b3f410d417a493dc87f",
+    "eval/decisions.jsonl": "0db77cd064fee6cdab8777fa4bae23774c6ae95a0276f90df39e5b4ecbc7e0de",
+    "features_eval.jsonl": "23d2f29ebbe16430a40fb07f95ec65c96a319839de69f4de2f77ec9cf6236e33",
+    "features_validation.jsonl": "0581f61f243431f4e07c9793a965a4ec7898477c9c2a3407901134e38ab3b5ec",
+    "policy/policy.json": "a67abb6ba0480fc70ee6c56e08a1dd5bacbcb8c40a065a3c1bcc40c5a77ae25e"
+  },
+  "public_dir": "C:\\Users\\Javier Espejo\\Downloads\\VoiceExp\\largesc-mimi-lab\\work\\phase2-results\\phase2a-20260902T1900Z\\public",
+  "bytes_matched": {
+    "definition": "Asignación de K por audio usando solo duración y aleatoriedad, con total de bits del contenedor MIMI-LAYERED-v1 (incremental) dentro de ±1 % del total de la política adaptativa; evaluada después con las predicciones que cada audio habría dado en el K asignado. Es una distribución de asignaciones factibles, no un test de permutación exacto.",
+    "target_bits_total": 388520,
+    "policy_k_multiset": {
+      "2": 22,
+      "4": 34,
+      "8": 14
+    },
+    "policy_accuracy": 0.9714285714285714,
+    "stratified_by_duration_quartile": {
+      "method": "stratified_permutation_then_swaps",
+      "n_requested": 2000,
+      "n_accepted": 2000,
+      "n_rejected": 0,
+      "rejection_rate": 0.0,
+      "tolerance": 0.01,
+      "target_bits_total": 388520,
+      "strata": 4,
+      "seed": 20260902,
+      "swaps_used_mean": 1.4055,
+      "mean_k_distribution": {
+        "mean": 4.136457142857142,
+        "min": 4.0,
+        "max": 4.228571428571429
+      },
+      "k_multiset_mean_counts": {
+        "2": 22.661,
+        "4": 33.6205,
+        "8": 13.7185
+      },
+      "k_duration_correlation_mean": -0.30380789203090597,
+      "evaluation": {
+        "n": 2000,
+        "accuracy_mean": 0.7881785714285715,
+        "accuracy_ci95": [
+          0.7285714285714285,
+          0.8428571428571429
+        ],
+        "accuracy_min": 0.7,
+        "accuracy_max": 0.8714285714285714,
+        "mean_bits_mean": 5577.443885714285,
+        "mean_bits_min": 5495.542857142857,
+        "mean_bits_max": 5605.714285714285,
+        "semantic_accuracy": 0.9714285714285714,
+        "fraction_at_or_above_semantic": 0.0,
+        "semantic_percentile": 100.0
+      }
+    },
+    "unstratified": {
+      "method": "permutation_then_swaps_unstratified",
+      "n_requested": 2000,
+      "n_accepted": 2000,
+      "n_rejected": 0,
+      "rejection_rate": 0.0,
+      "tolerance": 0.01,
+      "target_bits_total": 388520,
+      "strata": 1,
+      "seed": 20260903,
+      "swaps_used_mean": 11.9975,
+      "mean_k_distribution": {
+        "mean": 3.8897142857142857,
+        "min": 3.5142857142857142,
+        "max": 4.171428571428572
+      },
+      "k_multiset_mean_counts": {
+        "2": 27.424,
+        "4": 30.794,
+        "8": 11.782
+      },
+      "k_duration_correlation_mean": -0.006114778702787102,
+      "evaluation": {
+        "n": 2000,
+        "accuracy_mean": 0.7570785714285714,
+        "accuracy_ci95": [
+          0.7,
+          0.8142857142857143
+        ],
+        "accuracy_min": 0.6285714285714286,
+        "accuracy_max": 0.8571428571428571,
+        "mean_bits_mean": 5573.830342857143,
+        "mean_bits_min": 5496.342857142857,
+        "mean_bits_max": 5605.714285714285,
+        "semantic_accuracy": 0.9714285714285714,
+        "fraction_at_or_above_semantic": 0.0,
+        "semantic_percentile": 100.0
+      }
+    },
+    "bits_sanity_mismatches": []
+  },
+  "inference_cost": {
+    "per_audio_mean": {
+      "mimi_decodes": 1.8857142857142857,
+      "asr_calls_3_reps": 5.657142857142857,
+      "asr_calls_1_rep": 1.8857142857142857,
+      "classifier_calls_3_reps": 5.657142857142857,
+      "feedback_messages": 1.8857142857142857,
+      "round_trips_extra": 0.8857142857142857
+    },
+    "distribution_messages": {
+      "1": 22,
+      "2": 34,
+      "3": 14
+    },
+    "fixed_k8_reference": {
+      "mimi_decodes": 1,
+      "asr_calls_3_reps": 3,
+      "feedback_messages": 0,
+      "round_trips_extra": 0
+    },
+    "processing": {
+      "mimi_decode_seconds": 0.02,
+      "asr_seconds_per_call": 0.28,
+      "classifier_seconds": 0.002,
+      "note": "tiempos medidos en L4 (Fase 1/2A): decodificación MIMI ≈0,02 s por llamada, ASR faster-whisper ≈0,28 s por transcripción"
+    },
+    "latency_added_seconds_mean_by_rtt": {
+      "20": {
+        "adaptive_mean": 0.5872,
+        "adaptive_max": 0.9460000000000002,
+        "fixed_k8": 0.30200000000000005
+      },
+      "50": {
+        "adaptive_mean": 0.6137714285714289,
+        "adaptive_max": 1.0060000000000002,
+        "fixed_k8": 0.30200000000000005
+      },
+      "100": {
+        "adaptive_mean": 0.658057142857143,
+        "adaptive_max": 1.106,
+        "fixed_k8": 0.30200000000000005
+      }
+    },
+    "note": "Latencia añadida por enunciado (esquema por enunciado, no streaming) = rondas extra × RTT + procesamiento por etapa (decodificación + ASR con 1 repetición + clasificador). No incluye la latencia de codificación ni la del primer envío, comunes a todas las políticas."
+  },
+  "cv_calibration_summary": {
+    "uncalibrated": {
+      "folds": 20,
+      "heldout_accuracy_mean": 0.9647058823529411,
+      "heldout_accuracy_minus_k8_mean": 0.0,
+      "heldout_mean_k_mean": 3.6941176470588233,
+      "heldout_bps_mean": 603.901506358339,
+      "temperature_mean": 1.0,
+      "temperature_range": [
+        1.0,
+        1.0
+      ],
+      "rules_chosen": {
+        "p_max_t2=0.2_t4=0.15": 19,
+        "p_max_t2=0.2_t4=0.2": 1
+      }
+    },
+    "calibrated": {
+      "folds": 20,
+      "heldout_accuracy_mean": 0.9411764705882353,
+      "heldout_accuracy_minus_k8_mean": -0.02352941176470589,
+      "heldout_mean_k_mean": 3.4235294117647057,
+      "heldout_bps_mean": 561.376869632799,
+      "temperature_mean": 0.2679248046101164,
+      "temperature_range": [
+        0.2552954592830388,
+        0.2793438731553857
+      ],
+      "rules_chosen": {
+        "p_max_t2=0.65_t4=0.35": 6,
+        "p_max_t2=0.55_t4=0.3": 1,
+        "p_max_t2=0.65_t4=0.4": 2,
+        "p_max_t2=0.55_t4=0.35": 7,
+        "p_max_t2=0.6_t4=0.6": 1,
+        "p_max_t2=0.65_t4=0.3": 3
+      }
+    }
+  },
+  "numbers": {
+    "adaptive_accuracy": 0.9714285714285714,
+    "adaptive_mean_k": 4.171428571428572,
+    "adaptive_k_distribution": {
+      "2": 22,
+      "4": 34,
+      "8": 14
+    },
+    "adaptive_mean_bytes": 693.7857142857143,
+    "adaptive_median_bytes": 636.5,
+    "adaptive_min_max_bytes": [
+      169,
+      2059
+    ],
+    "adaptive_mean_effective_bps_per_audio": 680.3710590057821,
+    "adaptive_aggregate_bps": 608.9276978682948,
+    "k8_aggregate_bps": 1132.5691566570024,
+    "k8_mean_effective_bps_per_audio": 1139.995492531268,
+    "bytes_reduction_vs_k8": 0.4623483305287397,
+    "permutations_same_k_min_max": [
+      0.6714285714285714,
+      0.8714285714285714
+    ],
+    "permutations_same_k_mean_ci": [
+      0.779314285714286,
+      [
+        0.7142857142857143,
+        0.8428571428571429
+      ]
+    ],
+    "oracle_mean_k": 3.4285714285714284,
+    "overhead_fraction_adaptive": 0.1304643261608154
+  },
+  "figures": [
+    "fig_addendum_baselines.png"
+  ]
+}

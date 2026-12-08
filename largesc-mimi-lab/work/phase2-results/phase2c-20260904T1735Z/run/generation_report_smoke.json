@@ -1,0 +1,2116 @@
+{
+  "kind": "phase2c-generation-smoke",
+  "started_utc": "2026-09-04T17:38:18Z",
+  "config": {
+    "run_dir": "/root/voiceexp-phase2/phase2c-20260904T1735Z",
+    "phase1_run": "/root/voiceexp-phase1/phase1-20260902T1630Z",
+    "phase2b_run": "/root/voiceexp-phase2/phase2b-lite-20260902T2150Z",
+    "stage": "smoke",
+    "dev_variants": "/root/voiceexp-phase2/phase2a-20260902T1900Z/variants",
+    "dev_samples": 3,
+    "device": "cuda:0",
+    "checkpoint_path": null,
+    "limit": null,
+    "skip_adaptive": false,
+    "skip_opus_fec": false
+  },
+  "masks_sha256": "48e1c066f173efce183acfca0e35366da69c92bb7ed5ca4493b9ea548e881104",
+  "samples": [
+    {
+      "sample_id": "minds-60265cc9dc3604f481bcb300",
+      "dataset": "minds14",
+      "duration_seconds": 3.669375,
+      "ok": true,
+      "realizations": {
+        "iid10__s1": {
+          "closing_lost": false,
+          "arms": {
+            "ident_k2": {
+              "kpf_equals_2b_rule": true
+            },
+            "ident_k4": {
+              "kpf_equals_2b_rule": true
+            },
+            "ident_k8": {
+              "kpf_equals_2b_rule": true
+            },
+            "t1p": {
+              "k_hist": {
+                "4": 8,
+                "8": 38
+              },
+              "sha256": "e9b3e6038407e5ef4dc7194276819973916238142e70149c73a5a013eb33fe98"
+            },
+            "r8": {
+              "k_hist": {
+                "4": 8,
+                "8": 38
+              },
+              "sha256": "e9b3e6038407e5ef4dc7194276819973916238142e70149c73a5a013eb33fe98",
+              "reception": {
+                "n_slots": 23,
+                "base_slots_lost": 2,
+                "base_slots_recovered_in_time": 2,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 0,
+                "hole_slots_after_protection": 0,
+                "hole_runs_frames": [],
+                "hole_run_lengths": [],
+                "frames_in_hole": 0,
+                "k_unlocked_hist": {
+                  "0": 0,
+                  "2": 0,
+                  "4": 4,
+                  "8": 19
+                },
+                "invalid_packets": 0
+              }
+            },
+            "u8": {
+              "k_hist": {
+                "0": 4,
+                "4": 6,
+                "8": 36
+              },
+              "sha256": "5f4f5ace4b2bfeba41b35fe38961381995930efe7fbb51f42aa6f606a82dc588",
+              "reception": {
+                "n_slots": 23,
+                "base_slots_lost": 2,
+                "base_slots_recovered_in_time": 0,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 2,
+                "hole_slots_after_protection": 2,
+                "hole_runs_frames": [
+                  [
+                    18,
+                    20
+                  ],
+                  [
+                    42,
+                    44
+                  ]
+                ],
+                "hole_run_lengths": [
+                  2,
+                  2
+                ],
+                "frames_in_hole": 4,
+                "k_unlocked_hist": {
+                  "0": 2,
+                  "2": 0,
+                  "4": 3,
+                  "8": 18
+                },
+                "invalid_packets": 0
+              }
+            },
+            "x8": {
+              "k_hist": {
+                "4": 8,
+                "8": 38
+              },
+              "sha256": "e9b3e6038407e5ef4dc7194276819973916238142e70149c73a5a013eb33fe98",
+              "reception": {
+                "n_slots": 23,
+                "base_slots_lost": 2,
+                "base_slots_recovered_in_time": 2,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 0,
+                "hole_slots_after_protection": 0,
+                "hole_runs_frames": [],
+                "hole_run_lengths": [],
+                "frames_in_hole": 0,
+                "k_unlocked_hist": {
+                  "0": 0,
+                  "2": 0,
+                  "4": 4,
+                  "8": 19
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ar_k2": {
+              "k_hist": {
+                "2": 46
+              },
+              "sha256": "b7f752071d50397dfc7dccb4c0bf089d33c6fc9440019ae64454244f7a0af81f",
+              "reception": {
+                "n_slots": 23,
+                "base_slots_lost": 2,
+                "base_slots_recovered_in_time": 2,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 0,
+                "hole_slots_after_protection": 0,
+                "hole_runs_frames": [],
+                "hole_run_lengths": [],
+                "frames_in_hole": 0,
+                "k_unlocked_hist": {
+                  "0": 0,
+                  "2": 23,
+                  "4": 0,
+                  "8": 0
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ar_k4": {
+              "k_hist": {
+                "4": 46
+              },
+              "sha256": "146ad5e0d81db155bf201ebdfac56035d244b3fc5153f4a4773dfc156ae89253",
+              "reception": {
+                "n_slots": 23,
+                "base_slots_lost": 2,
+                "base_slots_recovered_in_time": 2,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 0,
+                "hole_slots_after_protection": 0,
+                "hole_runs_frames": [],
+                "hole_run_lengths": [],
+                "frames_in_hole": 0,
+                "k_unlocked_hist": {
+                  "0": 0,
+                  "2": 0,
+                  "4": 23,
+                  "8": 0
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ar_k8": {
+              "identical_kpf_to_fixed": true,
+              "reuses": "r8"
+            },
+            "ax_k2": {
+              "k_hist": {
+                "2": 46
+              },
+              "sha256": "b7f752071d50397dfc7dccb4c0bf089d33c6fc9440019ae64454244f7a0af81f",
+              "reception": {
+                "n_slots": 23,
+                "base_slots_lost": 2,
+                "base_slots_recovered_in_time": 2,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 0,
+                "hole_slots_after_protection": 0,
+                "hole_runs_frames": [],
+                "hole_run_lengths": [],
+                "frames_in_hole": 0,
+                "k_unlocked_hist": {
+                  "0": 0,
+                  "2": 23,
+                  "4": 0,
+                  "8": 0
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ax_k4": {
+              "k_hist": {
+                "4": 46
+              },
+              "sha256": "146ad5e0d81db155bf201ebdfac56035d244b3fc5153f4a4773dfc156ae89253",
+              "reception": {
+                "n_slots": 23,
+                "base_slots_lost": 2,
+                "base_slots_recovered_in_time": 2,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 0,
+                "hole_slots_after_protection": 0,
+                "hole_runs_frames": [],
+                "hole_run_lengths": [],
+                "frames_in_hole": 0,
+                "k_unlocked_hist": {
+                  "0": 0,
+                  "2": 0,
+                  "4": 23,
+                  "8": 0
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ax_k8": {
+              "identical_kpf_to_fixed": true,
+              "reuses": "x8"
+            },
+            "opus6k_fec": {
+              "sha256": "b3f6a4834ad8e1de30a61ed3418671449fac685b020900b89f0ac95e61e364d9",
+              "loss_perc_configured": 10,
+              "packet_bytes_total": 2760,
+              "packet_sizes_unique": [
+                15
+              ],
+              "toc_first": {
+                "config": 1,
+                "mode": "SILK",
+                "bandwidth": "NB",
+                "frame_duration_ms": 20.0,
+                "stereo": false,
+                "frame_count_code": 0
+              },
+              "fec_ctl_ok": true,
+              "inband_fec_get": 1,
+              "fec_frames": 2,
+              "plc_frames": 14,
+              "normal_frames": 168
+            }
+          }
+        },
+        "ge10__s1": {
+          "closing_lost": false,
+          "arms": {
+            "ident_k2": {
+              "kpf_equals_2b_rule": true
+            },
+            "ident_k4": {
+              "kpf_equals_2b_rule": true
+            },
+            "ident_k8": {
+              "kpf_equals_2b_rule": true
+            },
+            "t1p": {
+              "k_hist": {
+                "4": 2,
+                "8": 44
+              },
+              "sha256": "e4c381325dff2625bd45b00c781d3b5138b9748a1059723103a70240346ac232"
+            },
+            "r8": {
+              "k_hist": {
+                "0": 6,
+                "4": 2,
+                "8": 38
+              },
+              "sha256": "96ea368e2ddd83cd467cb0664da27b0a89d6e6848621db452f258dd886b2fb81",
+              "reception": {
+                "n_slots": 23,
+                "base_slots_lost": 5,
+                "base_slots_recovered_in_time": 2,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 3,
+                "hole_slots_after_protection": 3,
+                "hole_runs_frames": [
+                  [
+                    18,
+                    22
+                  ],
+                  [
+                    42,
+                    44
+                  ]
+                ],
+                "hole_run_lengths": [
+                  4,
+                  2
+                ],
+                "frames_in_hole": 6,
+                "k_unlocked_hist": {
+                  "0": 3,
+                  "2": 0,
+                  "4": 1,
+                  "8": 19
+                },
+                "invalid_packets": 0
+              }
+            },
+            "u8": {
+              "k_hist": {
+                "0": 8,
+                "4": 2,
+                "8": 36
+              },
+              "sha256": "3ce799bd06e718ebce6700945dff5f6b384eb230cd9df46ba7dc4cb1a41bb65d",
+              "reception": {
+                "n_slots": 23,
+                "base_slots_lost": 5,
+                "base_slots_recovered_in_time": 1,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 4,
+                "hole_slots_after_protection": 4,
+                "hole_runs_frames": [
+                  [
+                    18,
+                    24
+                  ],
+                  [
+                    42,
+                    44
+                  ]
+                ],
+                "hole_run_lengths": [
+                  6,
+                  2
+                ],
+                "frames_in_hole": 8,
+                "k_unlocked_hist": {
+                  "0": 4,
+                  "2": 0,
+                  "4": 1,
+                  "8": 18
+                },
+                "invalid_packets": 0
+              }
+            },
+            "x8": {
+              "k_hist": {
+                "0": 8,
+                "4": 2,
+                "8": 36
+              },
+              "sha256": "e609b6391e26064f976e36dea88225a44822993523185d9a7d2f04d3d2370009",
+              "reception": {
+                "n_slots": 23,
+                "base_slots_lost": 5,
+                "base_slots_recovered_in_time": 1,
+                "base_slots_recovered_late": 1,
+                "base_slots_unrecovered": 3,
+                "hole_slots_after_protection": 4,
+                "hole_runs_frames": [
+                  [
+                    18,
+                    22
+                  ],
+                  [
+                    42,
+                    46
+                  ]
+                ],
+                "hole_run_lengths": [
+                  4,
+                  4
+                ],
+                "frames_in_hole": 8,
+                "k_unlocked_hist": {
+                  "0": 4,
+                  "2": 0,
+                  "4": 1,
+                  "8": 18
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ar_k2": {
+              "k_hist": {
+                "0": 6,
+                "2": 40
+              },
+              "sha256": "a87cb958fc119ee2e40aa8c513368129aec054bfec8c5989b72514ee77957be1",
+              "reception": {
+                "n_slots": 23,
+                "base_slots_lost": 5,
+                "base_slots_recovered_in_time": 2,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 3,
+                "hole_slots_after_protection": 3,
+                "hole_runs_frames": [
+                  [
+                    18,
+                    22
+                  ],
+                  [
+                    42,
+                    44
+                  ]
+                ],
+                "hole_run_lengths": [
+                  4,
+                  2
+                ],
+                "frames_in_hole": 6,
+                "k_unlocked_hist": {
+                  "0": 3,
+                  "2": 20,
+                  "4": 0,
+                  "8": 0
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ar_k4": {
+              "k_hist": {
+                "0": 6,
+                "4": 40
+              },
+              "sha256": "55a11147eeb53b6705c95d3f0cc759324e65a4eb0d7a9cdb82934275a9b4fa53",
+              "reception": {
+                "n_slots": 23,
+                "base_slots_lost": 5,
+                "base_slots_recovered_in_time": 2,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 3,
+                "hole_slots_after_protection": 3,
+                "hole_runs_frames": [
+                  [
+                    18,
+                    22
+                  ],
+                  [
+                    42,
+                    44
+                  ]
+                ],
+                "hole_run_lengths": [
+                  4,
+                  2
+                ],
+                "frames_in_hole": 6,
+                "k_unlocked_hist": {
+                  "0": 3,
+                  "2": 0,
+                  "4": 20,
+                  "8": 0
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ar_k8": {
+              "identical_kpf_to_fixed": true,
+              "reuses": "r8"
+            },
+            "ax_k2": {
+              "k_hist": {
+                "0": 8,
+                "2": 38
+              },
+              "sha256": "1c5f1c5734e5b5fb039f468ffc8e0be995b23eae835f6e281cd1ab490beaf388",
+              "reception": {
+                "n_slots": 23,
+                "base_slots_lost": 5,
+                "base_slots_recovered_in_time": 1,
+                "base_slots_recovered_late": 1,
+                "base_slots_unrecovered": 3,
+                "hole_slots_after_protection": 4,
+                "hole_runs_frames": [
+                  [
+                    18,
+                    22
+                  ],
+                  [
+                    42,
+                    46
+                  ]
+                ],
+                "hole_run_lengths": [
+                  4,
+                  4
+                ],
+                "frames_in_hole": 8,
+                "k_unlocked_hist": {
+                  "0": 4,
+                  "2": 19,
+                  "4": 0,
+                  "8": 0
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ax_k4": {
+              "k_hist": {
+                "0": 8,
+                "4": 38
+              },
+              "sha256": "bf5479aca609e55e50c56fae603b477dca252868001cb9403686bad88a305e0b",
+              "reception": {
+                "n_slots": 23,
+                "base_slots_lost": 5,
+                "base_slots_recovered_in_time": 1,
+                "base_slots_recovered_late": 1,
+                "base_slots_unrecovered": 3,
+                "hole_slots_after_protection": 4,
+                "hole_runs_frames": [
+                  [
+                    18,
+                    22
+                  ],
+                  [
+                    42,
+                    46
+                  ]
+                ],
+                "hole_run_lengths": [
+                  4,
+                  4
+                ],
+                "frames_in_hole": 8,
+                "k_unlocked_hist": {
+                  "0": 4,
+                  "2": 0,
+                  "4": 19,
+                  "8": 0
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ax_k8": {
+              "identical_kpf_to_fixed": true,
+              "reuses": "x8"
+            },
+            "opus6k_fec": {
+              "sha256": "83a226a2ae027233c2b67ab2fb7ee6d08d2f47969f182b921ba017bc5e0be9e9",
+              "loss_perc_configured": 10,
+              "packet_bytes_total": 2760,
+              "packet_sizes_unique": [
+                15
+              ],
+              "toc_first": {
+                "config": 1,
+                "mode": "SILK",
+                "bandwidth": "NB",
+                "frame_duration_ms": 20.0,
+                "stereo": false,
+                "frame_count_code": 0
+              },
+              "fec_ctl_ok": true,
+              "inband_fec_get": 1,
+              "fec_frames": 1,
+              "plc_frames": 39,
+              "normal_frames": 144
+            }
+          }
+        }
+      },
+      "codes8_sha256": "9116da34755a9e17d061d3bb4c65191bd2ac320d92f8e6c9067c2e802b0368b4",
+      "n_frames": 46,
+      "n_slots": 23,
+      "identity_clean": {
+        "clean_repeat_all_k8": true,
+        "clean_uniform_all_k8": true,
+        "clean_xor_all_k8": true
+      },
+      "seconds": 2.010657207999998
+    },
+    {
+      "sample_id": "minds-60265ddec7abb7f83213813c",
+      "dataset": "minds14",
+      "duration_seconds": 19.285375,
+      "ok": true,
+      "realizations": {
+        "iid10__s1": {
+          "closing_lost": false,
+          "arms": {
+            "ident_k2": {
+              "kpf_equals_2b_rule": true
+            },
+            "ident_k4": {
+              "kpf_equals_2b_rule": true
+            },
+            "ident_k8": {
+              "kpf_equals_2b_rule": true
+            },
+            "t1p": {
+              "k_hist": {
+                "2": 36,
+                "4": 24,
+                "8": 182
+              },
+              "sha256": "b1b8b8378631f4166360a0b143f66a2771729ffaee32fa48ef7697b09fcbc422"
+            },
+            "r8": {
+              "k_hist": {
+                "2": 36,
+                "4": 24,
+                "8": 182
+              },
+              "sha256": "b1b8b8378631f4166360a0b143f66a2771729ffaee32fa48ef7697b09fcbc422",
+              "reception": {
+                "n_slots": 121,
+                "base_slots_lost": 16,
+                "base_slots_recovered_in_time": 16,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 0,
+                "hole_slots_after_protection": 0,
+                "hole_runs_frames": [],
+                "hole_run_lengths": [],
+                "frames_in_hole": 0,
+                "k_unlocked_hist": {
+                  "0": 0,
+                  "2": 18,
+                  "4": 12,
+                  "8": 91
+                },
+                "invalid_packets": 0
+              }
+            },
+            "u8": {
+              "k_hist": {
+                "0": 28,
+                "2": 22,
+                "4": 20,
+                "8": 172
+              },
+              "sha256": "6dfd74a5c92dcc789e16af3258de95695b7f50d0145cbf1b76e1bfec784cdaa1",
+              "reception": {
+                "n_slots": 121,
+                "base_slots_lost": 16,
+                "base_slots_recovered_in_time": 2,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 14,
+                "hole_slots_after_protection": 14,
+                "hole_runs_frames": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    6,
+                    8
+                  ],
+                  [
+                    36,
+                    38
+                  ],
+                  [
+                    52,
+                    54
+                  ],
+                  [
+                    92,
+                    94
+                  ],
+                  [
+                    108,
+                    110
+                  ],
+                  [
+                    112,
+                    114
+                  ],
+                  [
+                    128,
+                    130
+                  ],
+                  [
+                    132,
+                    134
+                  ],
+                  [
+                    140,
+                    142
+                  ],
+                  [
+                    144,
+                    146
+                  ],
+                  [
+                    160,
+                    162
+                  ],
+                  [
+                    192,
+                    194
+                  ],
+                  [
+                    220,
+                    222
+                  ]
+                ],
+                "hole_run_lengths": [
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "frames_in_hole": 28,
+                "k_unlocked_hist": {
+                  "0": 14,
+                  "2": 11,
+                  "4": 10,
+                  "8": 86
+                },
+                "invalid_packets": 0
+              }
+            },
+            "x8": {
+              "k_hist": {
+                "2": 36,
+                "4": 24,
+                "8": 182
+              },
+              "sha256": "b1b8b8378631f4166360a0b143f66a2771729ffaee32fa48ef7697b09fcbc422",
+              "reception": {
+                "n_slots": 121,
+                "base_slots_lost": 16,
+                "base_slots_recovered_in_time": 16,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 0,
+                "hole_slots_after_protection": 0,
+                "hole_runs_frames": [],
+                "hole_run_lengths": [],
+                "frames_in_hole": 0,
+                "k_unlocked_hist": {
+                  "0": 0,
+                  "2": 18,
+                  "4": 12,
+                  "8": 91
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ar_k2": {
+              "k_hist": {
+                "2": 242
+              },
+              "sha256": "e689d6939555f4353ea70c45cebf71315e6c7043cfd64eed00ffa7ab47234a80",
+              "reception": {
+                "n_slots": 121,
+                "base_slots_lost": 16,
+                "base_slots_recovered_in_time": 16,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 0,
+                "hole_slots_after_protection": 0,
+                "hole_runs_frames": [],
+                "hole_run_lengths": [],
+                "frames_in_hole": 0,
+                "k_unlocked_hist": {
+                  "0": 0,
+                  "2": 121,
+                  "4": 0,
+                  "8": 0
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ar_k4": {
+              "k_hist": {
+                "2": 36,
+                "4": 206
+              },
+              "sha256": "fef1bd5e1058af162c86fd6b8632d5e79ba68f46fcf684f6acf598b989703015",
+              "reception": {
+                "n_slots": 121,
+                "base_slots_lost": 16,
+                "base_slots_recovered_in_time": 16,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 0,
+                "hole_slots_after_protection": 0,
+                "hole_runs_frames": [],
+                "hole_run_lengths": [],
+                "frames_in_hole": 0,
+                "k_unlocked_hist": {
+                  "0": 0,
+                  "2": 18,
+                  "4": 103,
+                  "8": 0
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ar_k8": {
+              "identical_kpf_to_fixed": true,
+              "reuses": "r8"
+            },
+            "ax_k2": {
+              "k_hist": {
+                "2": 242
+              },
+              "sha256": "e689d6939555f4353ea70c45cebf71315e6c7043cfd64eed00ffa7ab47234a80",
+              "reception": {
+                "n_slots": 121,
+                "base_slots_lost": 16,
+                "base_slots_recovered_in_time": 16,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 0,
+                "hole_slots_after_protection": 0,
+                "hole_runs_frames": [],
+                "hole_run_lengths": [],
+                "frames_in_hole": 0,
+                "k_unlocked_hist": {
+                  "0": 0,
+                  "2": 121,
+                  "4": 0,
+                  "8": 0
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ax_k4": {
+              "k_hist": {
+                "2": 36,
+                "4": 206
+              },
+              "sha256": "fef1bd5e1058af162c86fd6b8632d5e79ba68f46fcf684f6acf598b989703015",
+              "reception": {
+                "n_slots": 121,
+                "base_slots_lost": 16,
+                "base_slots_recovered_in_time": 16,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 0,
+                "hole_slots_after_protection": 0,
+                "hole_runs_frames": [],
+                "hole_run_lengths": [],
+                "frames_in_hole": 0,
+                "k_unlocked_hist": {
+                  "0": 0,
+                  "2": 18,
+                  "4": 103,
+                  "8": 0
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ax_k8": {
+              "identical_kpf_to_fixed": true,
+              "reuses": "x8"
+            },
+            "opus6k_fec": {
+              "sha256": "9858f18486d6ed694112458a61c7ad4da3ffc035b5190abe8194580522dc9ce5",
+              "loss_perc_configured": 10,
+              "packet_bytes_total": 14475,
+              "packet_sizes_unique": [
+                15
+              ],
+              "toc_first": {
+                "config": 1,
+                "mode": "SILK",
+                "bandwidth": "NB",
+                "frame_duration_ms": 20.0,
+                "stereo": false,
+                "frame_count_code": 3
+              },
+              "fec_ctl_ok": true,
+              "inband_fec_get": 1,
+              "fec_frames": 16,
+              "plc_frames": 112,
+              "normal_frames": 837
+            }
+          }
+        },
+        "ge10__s1": {
+          "closing_lost": false,
+          "arms": {
+            "ident_k2": {
+              "kpf_equals_2b_rule": true
+            },
+            "ident_k4": {
+              "kpf_equals_2b_rule": true
+            },
+            "ident_k8": {
+              "kpf_equals_2b_rule": true
+            },
+            "t1p": {
+              "k_hist": {
+                "2": 40,
+                "4": 12,
+                "8": 190
+              },
+              "sha256": "066026d2b0d3355f453ac5b8c99ae3cb2793f51e12494fc479935eee17cdfb0b"
+            },
+            "r8": {
+              "k_hist": {
+                "0": 24,
+                "2": 28,
+                "4": 12,
+                "8": 178
+              },
+              "sha256": "52bb442c4cc2c80b9ff68c9c14f1934fa554961cbffdcca57ae09dc70be067c3",
+              "reception": {
+                "n_slots": 121,
+                "base_slots_lost": 23,
+                "base_slots_recovered_in_time": 11,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 12,
+                "hole_slots_after_protection": 12,
+                "hole_runs_frames": [
+                  [
+                    36,
+                    38
+                  ],
+                  [
+                    52,
+                    56
+                  ],
+                  [
+                    92,
+                    102
+                  ],
+                  [
+                    140,
+                    142
+                  ],
+                  [
+                    160,
+                    162
+                  ],
+                  [
+                    192,
+                    194
+                  ],
+                  [
+                    220,
+                    222
+                  ]
+                ],
+                "hole_run_lengths": [
+                  2,
+                  4,
+                  10,
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "frames_in_hole": 24,
+                "k_unlocked_hist": {
+                  "0": 12,
+                  "2": 14,
+                  "4": 6,
+                  "8": 89
+                },
+                "invalid_packets": 0
+              }
+            },
+            "u8": {
+              "k_hist": {
+                "0": 40,
+                "2": 20,
+                "4": 14,
+                "8": 168
+              },
+              "sha256": "8ef7492f28085b342a6a2cbbd6b055acaca2ff9f7bed0c185e548be9bd6b8e43",
+              "reception": {
+                "n_slots": 121,
+                "base_slots_lost": 23,
+                "base_slots_recovered_in_time": 3,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 20,
+                "hole_slots_after_protection": 20,
+                "hole_runs_frames": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    6,
+                    8
+                  ],
+                  [
+                    36,
+                    40
+                  ],
+                  [
+                    52,
+                    58
+                  ],
+                  [
+                    92,
+                    104
+                  ],
+                  [
+                    112,
+                    114
+                  ],
+                  [
+                    140,
+                    144
+                  ],
+                  [
+                    160,
+                    162
+                  ],
+                  [
+                    192,
+                    194
+                  ],
+                  [
+                    220,
+                    224
+                  ]
+                ],
+                "hole_run_lengths": [
+                  2,
+                  2,
+                  4,
+                  6,
+                  12,
+                  2,
+                  4,
+                  2,
+                  2,
+                  4
+                ],
+                "frames_in_hole": 40,
+                "k_unlocked_hist": {
+                  "0": 20,
+                  "2": 10,
+                  "4": 7,
+                  "8": 84
+                },
+                "invalid_packets": 0
+              }
+            },
+            "x8": {
+              "k_hist": {
+                "0": 24,
+                "2": 28,
+                "4": 12,
+                "8": 178
+              },
+              "sha256": "52bb442c4cc2c80b9ff68c9c14f1934fa554961cbffdcca57ae09dc70be067c3",
+              "reception": {
+                "n_slots": 121,
+                "base_slots_lost": 23,
+                "base_slots_recovered_in_time": 11,
+                "base_slots_recovered_late": 7,
+                "base_slots_unrecovered": 5,
+                "hole_slots_after_protection": 12,
+                "hole_runs_frames": [
+                  [
+                    36,
+                    38
+                  ],
+                  [
+                    52,
+                    56
+                  ],
+                  [
+                    92,
+                    102
+                  ],
+                  [
+                    140,
+                    142
+                  ],
+                  [
+                    160,
+                    162
+                  ],
+                  [
+                    192,
+                    194
+                  ],
+                  [
+                    220,
+                    222
+                  ]
+                ],
+                "hole_run_lengths": [
+                  2,
+                  4,
+                  10,
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "frames_in_hole": 24,
+                "k_unlocked_hist": {
+                  "0": 12,
+                  "2": 14,
+                  "4": 6,
+                  "8": 89
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ar_k2": {
+              "k_hist": {
+                "0": 24,
+                "2": 218
+              },
+              "sha256": "2e91212684b11d8865eae0cc568ab8c6dfd6ef597860e670e5e3769c146eea24",
+              "reception": {
+                "n_slots": 121,
+                "base_slots_lost": 23,
+                "base_slots_recovered_in_time": 11,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 12,
+                "hole_slots_after_protection": 12,
+                "hole_runs_frames": [
+                  [
+                    36,
+                    38
+                  ],
+                  [
+                    52,
+                    56
+                  ],
+                  [
+                    92,
+                    102
+                  ],
+                  [
+                    140,
+                    142
+                  ],
+                  [
+                    160,
+                    162
+                  ],
+                  [
+                    192,
+                    194
+                  ],
+                  [
+                    220,
+                    222
+                  ]
+                ],
+                "hole_run_lengths": [
+                  2,
+                  4,
+                  10,
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "frames_in_hole": 24,
+                "k_unlocked_hist": {
+                  "0": 12,
+                  "2": 109,
+                  "4": 0,
+                  "8": 0
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ar_k4": {
+              "k_hist": {
+                "0": 24,
+                "2": 28,
+                "4": 190
+              },
+              "sha256": "3d28d14f5fc4774491b1edefff2f3d3214a9e889f3f912bdf79edc9b9dbfc4ae",
+              "reception": {
+                "n_slots": 121,
+                "base_slots_lost": 23,
+                "base_slots_recovered_in_time": 11,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 12,
+                "hole_slots_after_protection": 12,
+                "hole_runs_frames": [
+                  [
+                    36,
+                    38
+                  ],
+                  [
+                    52,
+                    56
+                  ],
+                  [
+                    92,
+                    102
+                  ],
+                  [
+                    140,
+                    142
+                  ],
+                  [
+                    160,
+                    162
+                  ],
+                  [
+                    192,
+                    194
+                  ],
+                  [
+                    220,
+                    222
+                  ]
+                ],
+                "hole_run_lengths": [
+                  2,
+                  4,
+                  10,
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "frames_in_hole": 24,
+                "k_unlocked_hist": {
+                  "0": 12,
+                  "2": 14,
+                  "4": 95,
+                  "8": 0
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ar_k8": {
+              "identical_kpf_to_fixed": true,
+              "reuses": "r8"
+            },
+            "ax_k2": {
+              "k_hist": {
+                "0": 24,
+                "2": 218
+              },
+              "sha256": "2e91212684b11d8865eae0cc568ab8c6dfd6ef597860e670e5e3769c146eea24",
+              "reception": {
+                "n_slots": 121,
+                "base_slots_lost": 23,
+                "base_slots_recovered_in_time": 11,
+                "base_slots_recovered_late": 7,
+                "base_slots_unrecovered": 5,
+                "hole_slots_after_protection": 12,
+                "hole_runs_frames": [
+                  [
+                    36,
+                    38
+                  ],
+                  [
+                    52,
+                    56
+                  ],
+                  [
+                    92,
+                    102
+                  ],
+                  [
+                    140,
+                    142
+                  ],
+                  [
+                    160,
+                    162
+                  ],
+                  [
+                    192,
+                    194
+                  ],
+                  [
+                    220,
+                    222
+                  ]
+                ],
+                "hole_run_lengths": [
+                  2,
+                  4,
+                  10,
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "frames_in_hole": 24,
+                "k_unlocked_hist": {
+                  "0": 12,
+                  "2": 109,
+                  "4": 0,
+                  "8": 0
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ax_k4": {
+              "k_hist": {
+                "0": 24,
+                "2": 28,
+                "4": 190
+              },
+              "sha256": "3d28d14f5fc4774491b1edefff2f3d3214a9e889f3f912bdf79edc9b9dbfc4ae",
+              "reception": {
+                "n_slots": 121,
+                "base_slots_lost": 23,
+                "base_slots_recovered_in_time": 11,
+                "base_slots_recovered_late": 7,
+                "base_slots_unrecovered": 5,
+                "hole_slots_after_protection": 12,
+                "hole_runs_frames": [
+                  [
+                    36,
+                    38
+                  ],
+                  [
+                    52,
+                    56
+                  ],
+                  [
+                    92,
+                    102
+                  ],
+                  [
+                    140,
+                    142
+                  ],
+                  [
+                    160,
+                    162
+                  ],
+                  [
+                    192,
+                    194
+                  ],
+                  [
+                    220,
+                    222
+                  ]
+                ],
+                "hole_run_lengths": [
+                  2,
+                  4,
+                  10,
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "frames_in_hole": 24,
+                "k_unlocked_hist": {
+                  "0": 12,
+                  "2": 14,
+                  "4": 95,
+                  "8": 0
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ax_k8": {
+              "identical_kpf_to_fixed": true,
+              "reuses": "x8"
+            },
+            "opus6k_fec": {
+              "sha256": "5d4130e10b9ecb932b3b774c09a2993c002cdc5ae6f060bd69fc9c07cdeb1409",
+              "loss_perc_configured": 10,
+              "packet_bytes_total": 14475,
+              "packet_sizes_unique": [
+                15
+              ],
+              "toc_first": {
+                "config": 1,
+                "mode": "SILK",
+                "bandwidth": "NB",
+                "frame_duration_ms": 20.0,
+                "stereo": false,
+                "frame_count_code": 3
+              },
+              "fec_ctl_ok": true,
+              "inband_fec_get": 1,
+              "fec_frames": 11,
+              "plc_frames": 173,
+              "normal_frames": 781
+            }
+          }
+        }
+      },
+      "codes8_sha256": "30e89be2446fc832c8e6727c9344eef0156c98e1b53a6f5c7019435663b6d85f",
+      "n_frames": 242,
+      "n_slots": 121,
+      "identity_clean": {
+        "clean_repeat_all_k8": true,
+        "clean_uniform_all_k8": true,
+        "clean_xor_all_k8": true
+      },
+      "seconds": 1.8487542339999976
+    },
+    {
+      "sample_id": "minds-60265e0ec7abb7f83213813f",
+      "dataset": "minds14",
+      "duration_seconds": 6.058625,
+      "ok": true,
+      "realizations": {
+        "iid10__s1": {
+          "closing_lost": false,
+          "arms": {
+            "ident_k2": {
+              "kpf_equals_2b_rule": true
+            },
+            "ident_k4": {
+              "kpf_equals_2b_rule": true
+            },
+            "ident_k8": {
+              "kpf_equals_2b_rule": true
+            },
+            "t1p": {
+              "k_hist": {
+                "2": 8,
+                "4": 4,
+                "8": 64
+              },
+              "sha256": "075d20bf49c1d89cce08956840a5def751183f02cbf40482c5ab8c907acf4f8c"
+            },
+            "r8": {
+              "k_hist": {
+                "2": 8,
+                "4": 4,
+                "8": 64
+              },
+              "sha256": "075d20bf49c1d89cce08956840a5def751183f02cbf40482c5ab8c907acf4f8c",
+              "reception": {
+                "n_slots": 38,
+                "base_slots_lost": 2,
+                "base_slots_recovered_in_time": 2,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 0,
+                "hole_slots_after_protection": 0,
+                "hole_runs_frames": [],
+                "hole_run_lengths": [],
+                "frames_in_hole": 0,
+                "k_unlocked_hist": {
+                  "0": 0,
+                  "2": 4,
+                  "4": 2,
+                  "8": 32
+                },
+                "invalid_packets": 0
+              }
+            },
+            "u8": {
+              "k_hist": {
+                "0": 4,
+                "2": 4,
+                "4": 2,
+                "8": 66
+              },
+              "sha256": "0ef6c4e253d16e143bcdc95facf02d6bb8e0ca2e8e7f06f5a135923432c4dbac",
+              "reception": {
+                "n_slots": 38,
+                "base_slots_lost": 2,
+                "base_slots_recovered_in_time": 0,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 2,
+                "hole_slots_after_protection": 2,
+                "hole_runs_frames": [
+                  [
+                    16,
+                    18
+                  ],
+                  [
+                    70,
+                    72
+                  ]
+                ],
+                "hole_run_lengths": [
+                  2,
+                  2
+                ],
+                "frames_in_hole": 4,
+                "k_unlocked_hist": {
+                  "0": 2,
+                  "2": 2,
+                  "4": 1,
+                  "8": 33
+                },
+                "invalid_packets": 0
+              }
+            },
+            "x8": {
+              "k_hist": {
+                "2": 8,
+                "4": 4,
+                "8": 64
+              },
+              "sha256": "075d20bf49c1d89cce08956840a5def751183f02cbf40482c5ab8c907acf4f8c",
+              "reception": {
+                "n_slots": 38,
+                "base_slots_lost": 2,
+                "base_slots_recovered_in_time": 2,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 0,
+                "hole_slots_after_protection": 0,
+                "hole_runs_frames": [],
+                "hole_run_lengths": [],
+                "frames_in_hole": 0,
+                "k_unlocked_hist": {
+                  "0": 0,
+                  "2": 4,
+                  "4": 2,
+                  "8": 32
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ar_k2": {
+              "k_hist": {
+                "2": 76
+              },
+              "sha256": "195e6881f8c8a0c4a780ffb71ff87b39273a7961273249d903318037bc9928e8",
+              "reception": {
+                "n_slots": 38,
+                "base_slots_lost": 2,
+                "base_slots_recovered_in_time": 2,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 0,
+                "hole_slots_after_protection": 0,
+                "hole_runs_frames": [],
+                "hole_run_lengths": [],
+                "frames_in_hole": 0,
+                "k_unlocked_hist": {
+                  "0": 0,
+                  "2": 38,
+                  "4": 0,
+                  "8": 0
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ar_k4": {
+              "k_hist": {
+                "2": 8,
+                "4": 68
+              },
+              "sha256": "98452b6a220ed3d08626969571dd6f7cf661234a9676f7b7e44b59931e9d1da6",
+              "reception": {
+                "n_slots": 38,
+                "base_slots_lost": 2,
+                "base_slots_recovered_in_time": 2,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 0,
+                "hole_slots_after_protection": 0,
+                "hole_runs_frames": [],
+                "hole_run_lengths": [],
+                "frames_in_hole": 0,
+                "k_unlocked_hist": {
+                  "0": 0,
+                  "2": 4,
+                  "4": 34,
+                  "8": 0
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ar_k8": {
+              "identical_kpf_to_fixed": true,
+              "reuses": "r8"
+            },
+            "ax_k2": {
+              "k_hist": {
+                "2": 76
+              },
+              "sha256": "195e6881f8c8a0c4a780ffb71ff87b39273a7961273249d903318037bc9928e8",
+              "reception": {
+                "n_slots": 38,
+                "base_slots_lost": 2,
+                "base_slots_recovered_in_time": 2,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 0,
+                "hole_slots_after_protection": 0,
+                "hole_runs_frames": [],
+                "hole_run_lengths": [],
+                "frames_in_hole": 0,
+                "k_unlocked_hist": {
+                  "0": 0,
+                  "2": 38,
+                  "4": 0,
+                  "8": 0
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ax_k4": {
+              "k_hist": {
+                "2": 8,
+                "4": 68
+              },
+              "sha256": "98452b6a220ed3d08626969571dd6f7cf661234a9676f7b7e44b59931e9d1da6",
+              "reception": {
+                "n_slots": 38,
+                "base_slots_lost": 2,
+                "base_slots_recovered_in_time": 2,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 0,
+                "hole_slots_after_protection": 0,
+                "hole_runs_frames": [],
+                "hole_run_lengths": [],
+                "frames_in_hole": 0,
+                "k_unlocked_hist": {
+                  "0": 0,
+                  "2": 4,
+                  "4": 34,
+                  "8": 0
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ax_k8": {
+              "identical_kpf_to_fixed": true,
+              "reuses": "x8"
+            },
+            "opus6k_fec": {
+              "sha256": "2da1925af023c58b2d3729fdcfb1c06f2efaf3f9b3ab9161724e8e81916af00a",
+              "loss_perc_configured": 10,
+              "packet_bytes_total": 4545,
+              "packet_sizes_unique": [
+                15
+              ],
+              "toc_first": {
+                "config": 1,
+                "mode": "SILK",
+                "bandwidth": "NB",
+                "frame_duration_ms": 20.0,
+                "stereo": false,
+                "frame_count_code": 3
+              },
+              "fec_ctl_ok": true,
+              "inband_fec_get": 1,
+              "fec_frames": 2,
+              "plc_frames": 14,
+              "normal_frames": 287
+            }
+          }
+        },
+        "ge10__s1": {
+          "closing_lost": false,
+          "arms": {
+            "ident_k2": {
+              "kpf_equals_2b_rule": true
+            },
+            "ident_k4": {
+              "kpf_equals_2b_rule": true
+            },
+            "ident_k8": {
+              "kpf_equals_2b_rule": true
+            },
+            "t1p": {
+              "k_hist": {
+                "2": 22,
+                "4": 2,
+                "8": 52
+              },
+              "sha256": "9689eb9f4b078a8e2d2b62b7953a64f9fd16367617dc39bd3c08424a5a3a6b47"
+            },
+            "r8": {
+              "k_hist": {
+                "2": 22,
+                "4": 2,
+                "8": 52
+              },
+              "sha256": "9689eb9f4b078a8e2d2b62b7953a64f9fd16367617dc39bd3c08424a5a3a6b47",
+              "reception": {
+                "n_slots": 38,
+                "base_slots_lost": 2,
+                "base_slots_recovered_in_time": 2,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 0,
+                "hole_slots_after_protection": 0,
+                "hole_runs_frames": [],
+                "hole_run_lengths": [],
+                "frames_in_hole": 0,
+                "k_unlocked_hist": {
+                  "0": 0,
+                  "2": 11,
+                  "4": 1,
+                  "8": 26
+                },
+                "invalid_packets": 0
+              }
+            },
+            "u8": {
+              "k_hist": {
+                "0": 4,
+                "2": 16,
+                "8": 56
+              },
+              "sha256": "b464539659b696f9bcee25015d9fa2d9e3bc8fb0648ea09e3ed565ab70a0f4df",
+              "reception": {
+                "n_slots": 38,
+                "base_slots_lost": 2,
+                "base_slots_recovered_in_time": 0,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 2,
+                "hole_slots_after_protection": 2,
+                "hole_runs_frames": [
+                  [
+                    16,
+                    18
+                  ],
+                  [
+                    70,
+                    72
+                  ]
+                ],
+                "hole_run_lengths": [
+                  2,
+                  2
+                ],
+                "frames_in_hole": 4,
+                "k_unlocked_hist": {
+                  "0": 2,
+                  "2": 8,
+                  "4": 0,
+                  "8": 28
+                },
+                "invalid_packets": 0
+              }
+            },
+            "x8": {
+              "k_hist": {
+                "2": 22,
+                "4": 2,
+                "8": 52
+              },
+              "sha256": "9689eb9f4b078a8e2d2b62b7953a64f9fd16367617dc39bd3c08424a5a3a6b47",
+              "reception": {
+                "n_slots": 38,
+                "base_slots_lost": 2,
+                "base_slots_recovered_in_time": 2,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 0,
+                "hole_slots_after_protection": 0,
+                "hole_runs_frames": [],
+                "hole_run_lengths": [],
+                "frames_in_hole": 0,
+                "k_unlocked_hist": {
+                  "0": 0,
+                  "2": 11,
+                  "4": 1,
+                  "8": 26
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ar_k2": {
+              "k_hist": {
+                "2": 76
+              },
+              "sha256": "195e6881f8c8a0c4a780ffb71ff87b39273a7961273249d903318037bc9928e8",
+              "reception": {
+                "n_slots": 38,
+                "base_slots_lost": 2,
+                "base_slots_recovered_in_time": 2,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 0,
+                "hole_slots_after_protection": 0,
+                "hole_runs_frames": [],
+                "hole_run_lengths": [],
+                "frames_in_hole": 0,
+                "k_unlocked_hist": {
+                  "0": 0,
+                  "2": 38,
+                  "4": 0,
+                  "8": 0
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ar_k4": {
+              "k_hist": {
+                "2": 22,
+                "4": 54
+              },
+              "sha256": "c3f75b7cee0bce85f8948bf26ffbd05c76cb5057fc1c96e767d27ad15f8d9c30",
+              "reception": {
+                "n_slots": 38,
+                "base_slots_lost": 2,
+                "base_slots_recovered_in_time": 2,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 0,
+                "hole_slots_after_protection": 0,
+                "hole_runs_frames": [],
+                "hole_run_lengths": [],
+                "frames_in_hole": 0,
+                "k_unlocked_hist": {
+                  "0": 0,
+                  "2": 11,
+                  "4": 27,
+                  "8": 0
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ar_k8": {
+              "identical_kpf_to_fixed": true,
+              "reuses": "r8"
+            },
+            "ax_k2": {
+              "k_hist": {
+                "2": 76
+              },
+              "sha256": "195e6881f8c8a0c4a780ffb71ff87b39273a7961273249d903318037bc9928e8",
+              "reception": {
+                "n_slots": 38,
+                "base_slots_lost": 2,
+                "base_slots_recovered_in_time": 2,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 0,
+                "hole_slots_after_protection": 0,
+                "hole_runs_frames": [],
+                "hole_run_lengths": [],
+                "frames_in_hole": 0,
+                "k_unlocked_hist": {
+                  "0": 0,
+                  "2": 38,
+                  "4": 0,
+                  "8": 0
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ax_k4": {
+              "k_hist": {
+                "2": 22,
+                "4": 54
+              },
+              "sha256": "c3f75b7cee0bce85f8948bf26ffbd05c76cb5057fc1c96e767d27ad15f8d9c30",
+              "reception": {
+                "n_slots": 38,
+                "base_slots_lost": 2,
+                "base_slots_recovered_in_time": 2,
+                "base_slots_recovered_late": 0,
+                "base_slots_unrecovered": 0,
+                "hole_slots_after_protection": 0,
+                "hole_runs_frames": [],
+                "hole_run_lengths": [],
+                "frames_in_hole": 0,
+                "k_unlocked_hist": {
+                  "0": 0,
+                  "2": 11,
+                  "4": 27,
+                  "8": 0
+                },
+                "invalid_packets": 0
+              }
+            },
+            "ax_k8": {
+              "identical_kpf_to_fixed": true,
+              "reuses": "x8"
+            },
+            "opus6k_fec": {
+              "sha256": "2da1925af023c58b2d3729fdcfb1c06f2efaf3f9b3ab9161724e8e81916af00a",
+              "loss_perc_configured": 10,
+              "packet_bytes_total": 4545,
+              "packet_sizes_unique": [
+                15
+              ],
+              "toc_first": {
+                "config": 1,
+                "mode": "SILK",
+                "bandwidth": "NB",
+                "frame_duration_ms": 20.0,
+                "stereo": false,
+                "frame_count_code": 3
+              },
+              "fec_ctl_ok": true,
+              "inband_fec_get": 1,
+              "fec_frames": 2,
+              "plc_frames": 14,
+              "normal_frames": 287
+            }
+          }
+        }
+      },
+      "codes8_sha256": "4907dca8e99ea260b50b0af3c26c691308341bfad344cd321a41a1bdd28b69b1",
+      "n_frames": 76,
+      "n_slots": 38,
+      "identity_clean": {
+        "clean_repeat_all_k8": true,
+        "clean_uniform_all_k8": true,
+        "clean_xor_all_k8": true
+      },
+      "seconds": 0.7215599140000108
+    }
+  ],
+  "status": "passed",
+  "errors": [],
+  "model_file": {
+    "path": "/root/.cache/huggingface/hub/models--kyutai--moshiko-pytorch-bf16/snapshots/2bfc9ae6e89079a5cc7ed2a68436010d91a3d289/tokenizer-e351c8d8-checkpoint125.safetensors",
+    "size_bytes": 384644900,
+    "sha256": "09b782f0629851a271227fb9d36db65c041790365f11bbe5d3d59369cf863f50"
+  },
+  "runtime": {
+    "python": "3.11.15",
+    "platform": "Linux-6.8.0-1061-aws-x86_64-with-glibc2.35",
+    "torch": "2.7.1+cu126",
+    "cuda_available": true,
+    "cuda_version": "12.6",
+    "cuda_device_name": "NVIDIA L4",
+    "moshi": "0.2.13"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "executable": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/bin/python",
+    "platform": "Linux-6.8.0-1061-aws-x86_64-with-glibc2.35",
+    "sys_path": [
+      "/root/voiceexp-phase2/phase2c-20260904T1735Z/code/src",
+      "/root/voiceexp-phase2/phase2c-20260904T1735Z/code/scripts",
+      "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/nvidia_cutlass_dsl/dsl_packages",
+      "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/nvidia_cutlass_dsl/dsl_packages",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python311.zip",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11",
+      "/root/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/lib/python3.11/lib-dynload",
+      "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages",
+      "/opt/semantic-voice-communication/experiments/network_robustness/largesc/src"
+    ],
+    "env": {
+      "PYTHONPATH": null,
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "LD_LIBRARY_PATH": null,
+      "CUDA_VISIBLE_DEVICES": null,
+      "VIRTUAL_ENV": null
+    },
+    "modules": {
+      "torch": {
+        "version": "2.7.1+cu126",
+        "location": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/torch"
+      },
+      "moshi": {
+        "version": "0.2.13",
+        "location": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/moshi"
+      },
+      "numpy": {
+        "version": "2.2.6",
+        "location": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/numpy"
+      },
+      "soundfile": {
+        "version": "0.14.0",
+        "location": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages"
+      }
+    },
+    "utc": "2026-09-04T17:38:25Z",
+    "shadowing_check": {
+      "forbidden_path_fragments": [
+        "/opt/largesc-web/site-packages"
+      ],
+      "modules_loaded_from_forbidden_paths": [],
+      "ok": true
+    }
+  },
+  "torch_backends": {
+    "cudnn_deterministic": false,
+    "cudnn_benchmark": false
+  },
+  "model": {
+    "frame_rate": 12.5,
+    "sample_rate": 24000,
+    "frame_size": 1920,
+    "cardinality": 2048,
+    "bits_per_token": 11.0,
+    "num_codebooks_active": 8,
+    "total_codebooks": 32,
+    "quantizer_class": "SplitResidualVectorQuantizer",
+    "n_q_semantic": 1,
+    "rvq_rest_n_q": 7,
+    "is_streaming": false
+  },
+  "timing_main": {
+    "slot_ms": 160.0,
+    "deadline_slots": 2
+  },
+  "dev_samples": [
+    "minds-60265cc9dc3604f481bcb300",
+    "minds-60265ddec7abb7f83213813c",
+    "minds-60265e0ec7abb7f83213813f"
+  ],
+  "opus_fec_smoke": {
+    "per_sample": [
+      {
+        "sample_id": "minds-60265cc9dc3604f481bcb300",
+        "n_frames": 184,
+        "toc_first": {
+          "config": 1,
+          "mode": "SILK",
+          "bandwidth": "NB",
+          "frame_duration_ms": 20.0,
+          "stereo": false,
+          "frame_count_code": 0
+        },
+        "inband_fec_get": 1,
+        "fec_ctl_ok": true,
+        "bytes_with_fec": 2760,
+        "bytes_without_fec": 2760,
+        "sizes_unique_with_fec": [
+          15
+        ],
+        "single_20ms": {
+          "fec_frames": 1,
+          "plc_frames_with_fec": 0,
+          "plc_frames_without_fec": 1,
+          "rms_diff_fec_vs_plc_in_gap": 0.0,
+          "rms_err_fec_in_gap": 0.028327230364084244,
+          "rms_err_plc_in_gap": 0.028327230364084244,
+          "identical_after_gap": true
+        },
+        "slot_160ms": {
+          "fec_frames": 1,
+          "plc_frames_with_fec": 7,
+          "plc_frames_without_fec": 8,
+          "rms_diff_fec_vs_plc_in_gap": 0.0,
+          "rms_err_fec_in_gap": 0.03778218850493431,
+          "rms_err_plc_in_gap": 0.03778218850493431,
+          "identical_after_gap": true
+        }
+      },
+      {
+        "sample_id": "minds-60265ddec7abb7f83213813c",
+        "n_frames": 965,
+        "toc_first": {
+          "config": 1,
+          "mode": "SILK",
+          "bandwidth": "NB",
+          "frame_duration_ms": 20.0,
+          "stereo": false,
+          "frame_count_code": 3
+        },
+        "inband_fec_get": 1,
+        "fec_ctl_ok": true,
+        "bytes_with_fec": 14475,
+        "bytes_without_fec": 14475,
+        "sizes_unique_with_fec": [
+          15
+        ],
+        "single_20ms": {
+          "fec_frames": 1,
+          "plc_frames_with_fec": 0,
+          "plc_frames_without_fec": 1,
+          "rms_diff_fec_vs_plc_in_gap": 0.0,
+          "rms_err_fec_in_gap": 0.07335968315601349,
+          "rms_err_plc_in_gap": 0.07335968315601349,
+          "identical_after_gap": true
+        },
+        "slot_160ms": {
+          "fec_frames": 1,
+          "plc_frames_with_fec": 7,
+          "plc_frames_without_fec": 8,
+          "rms_diff_fec_vs_plc_in_gap": 0.0,
+          "rms_err_fec_in_gap": 0.03147876262664795,
+          "rms_err_plc_in_gap": 0.03147876262664795,
+          "identical_after_gap": true
+        }
+      },
+      {
+        "sample_id": "minds-60265e0ec7abb7f83213813f",
+        "n_frames": 303,
+        "toc_first": {
+          "config": 1,
+          "mode": "SILK",
+          "bandwidth": "NB",
+          "frame_duration_ms": 20.0,
+          "stereo": false,
+          "frame_count_code": 3
+        },
+        "inband_fec_get": 1,
+        "fec_ctl_ok": true,
+        "bytes_with_fec": 4545,
+        "bytes_without_fec": 4545,
+        "sizes_unique_with_fec": [
+          15
+        ],
+        "single_20ms": {
+          "fec_frames": 1,
+          "plc_frames_with_fec": 0,
+          "plc_frames_without_fec": 1,
+          "rms_diff_fec_vs_plc_in_gap": 0.0,
+          "rms_err_fec_in_gap": 0.041692040860652924,
+          "rms_err_plc_in_gap": 0.041692040860652924,
+          "identical_after_gap": true
+        },
+        "slot_160ms": {
+          "fec_frames": 1,
+          "plc_frames_with_fec": 7,
+          "plc_frames_without_fec": 8,
+          "rms_diff_fec_vs_plc_in_gap": 0.0,
+          "rms_err_fec_in_gap": 0.05518045276403427,
+          "rms_err_plc_in_gap": 0.05518045276403427,
+          "identical_after_gap": true
+        }
+      }
+    ],
+    "fec_effective_single_20ms": false,
+    "silk_mode_first_packet": true
+  },
+  "jobs": 54,
+  "elapsed_seconds": 21.517838565000005,
+  "finished_utc": "2026-09-04T17:38:39Z"
+}

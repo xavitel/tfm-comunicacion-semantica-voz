@@ -1,0 +1,146 @@
+{
+  "kind": "e01-corpus-preparation",
+  "protocol_id": "e01-fleurs-es419-test-v1",
+  "started_utc": "2026-10-15T15:11:48Z",
+  "config": {
+    "run_dir": "/root/voiceexp-e01/e01-20261015T1504Z",
+    "protocol": "work/e01-prep/protocol.json",
+    "hf_cache_dir": "/root/voiceexp-phase1/hf-datasets-cache",
+    "test_shard_path": null,
+    "exclude_jsonl": [
+      "work/phase1-results/phase1-20260902T1630Z/run/corpus/corpus_manifest.jsonl"
+    ],
+    "exclude_csv": [
+      "work/phase2h0-prep/selection_manifest.csv",
+      "work/phase2h0-prep/reserve_2h1.csv",
+      "work/phase2h0-prep/training_material.csv"
+    ],
+    "exclude_split_manifest": [
+      "work/phase1-results/phase1-20260902T1630Z/run/corpus/split_manifest.json"
+    ],
+    "speech_ratio_max_reject_fraction": 0.3
+  },
+  "qc_thresholds": {
+    "min_seconds": 1.5,
+    "max_seconds": 20.0,
+    "max_clipped_fraction": 0.01,
+    "clip_threshold": 0.999,
+    "min_speech_ratio": 0.5,
+    "silence_dbfs": -60.0
+  },
+  "text_normalization": {
+    "name": "phase1-es-v1",
+    "steps": [
+      "unicodedata.normalize('NFC')",
+      "str.lower()",
+      "sustituir por espacio todo carácter que no sea letra, dígito o espacio (regex [^\\w\\s]); el guion bajo también se sustituye",
+      "colapsar espacios y recortar"
+    ],
+    "keeps": [
+      "tildes, diéresis y ñ",
+      "dígitos tal cual: no se convierten a palabras ni al revés",
+      "palabras negativas y cantidades: nunca se eliminan"
+    ],
+    "removes": [
+      "puntuación, incluidas ¿ y ¡",
+      "mayúsculas"
+    ],
+    "caveat": "Si el ASR escribe una cifra con dígitos y la referencia con palabras (o al revés), cuenta como error de palabra; se documenta y no se corrige."
+  },
+  "status": "passed",
+  "errors": [],
+  "protocol_sha256": "2de8f15f55b8f1adab2890631769bb27018c95cda64406100794934f8b7bcd51",
+  "environment": {
+    "python": "3.11.15",
+    "executable": "/root/voiceexp-phase1/envs/venv-aux/bin/python",
+    "platform": "Linux-6.8.0-1061-aws-x86_64-with-glibc2.35",
+    "sys_path": [
+      "/root/voiceexp-e01/e01-20261015T1504Z/code/src",
+      "/root/voiceexp-e01/e01-20261015T1504Z/code/src",
+      "/root/voiceexp-e01/e01-20261015T1504Z/code/scripts",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python311.zip",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11",
+      "/root/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/lib/python3.11/lib-dynload",
+      "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages"
+    ],
+    "env": {
+      "PYTHONPATH": null,
+      "HF_HUB_OFFLINE": "0",
+      "TRANSFORMERS_OFFLINE": "0",
+      "LD_LIBRARY_PATH": null,
+      "CUDA_VISIBLE_DEVICES": null,
+      "VIRTUAL_ENV": null
+    },
+    "modules": {
+      "numpy": {
+        "version": "2.2.6",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/numpy"
+      },
+      "soundfile": {
+        "version": "0.14.0",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages"
+      },
+      "soxr": {
+        "version": "1.1.0",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/soxr"
+      },
+      "scipy": {
+        "version": "1.17.1",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/scipy"
+      },
+      "pyarrow": {
+        "version": "24.0.0",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/pyarrow"
+      },
+      "huggingface_hub": {
+        "version": "1.29.0",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/huggingface_hub"
+      }
+    },
+    "utc": "2026-10-15T15:11:48Z",
+    "shadowing_check": {
+      "forbidden_path_fragments": [
+        "/opt/largesc-web/site-packages"
+      ],
+      "modules_loaded_from_forbidden_paths": [],
+      "ok": true
+    }
+  },
+  "shard": {
+    "dataset": "fleurs_test",
+    "repo_id": "google/fleurs",
+    "revision": "437d9e667fa3a2a08a1957f810bf2c3b5050d221",
+    "shard": "es_419/test-00000-of-00001.parquet",
+    "license": "CC-BY-4.0",
+    "hub_lfs_sha256": "f1e8b7f6eecb91d16b79d91bc1838d8b0e5ebc0b37b317e2b58eb8694c64d3c0",
+    "source": "hf_hub_download(revision fijada)",
+    "path": "/root/voiceexp-phase1/hf-datasets-cache/datasets--google--fleurs/snapshots/437d9e667fa3a2a08a1957f810bf2c3b5050d221/es_419/test-00000-of-00001.parquet",
+    "size_bytes": 703040007,
+    "sha256": "f1e8b7f6eecb91d16b79d91bc1838d8b0e5ebc0b37b317e2b58eb8694c64d3c0",
+    "sha256_matches_hub": true,
+    "expected_sha256": "f1e8b7f6eecb91d16b79d91bc1838d8b0e5ebc0b37b317e2b58eb8694c64d3c0",
+    "sha256_matches_expected": true
+  },
+  "counts": {
+    "pool_rows": 908,
+    "pool_sentences": 348,
+    "pool_qc_ok": 879,
+    "sentences_excluded_prior_use": 0,
+    "sentences_without_eligible_recording": 11,
+    "selected": 337,
+    "by_gender": {
+      "female": 103,
+      "male": 234,
+      "other": 0,
+      "unknown": 0
+    },
+    "exclusion_index_sizes": {
+      "sentence_id": 32,
+      "uid": 34,
+      "sha256": 60,
+      "text": 30
+    }
+  },
+  "elapsed_seconds": 35.396464758000036,
+  "finished_utc": "2026-10-15T15:12:23Z"
+}

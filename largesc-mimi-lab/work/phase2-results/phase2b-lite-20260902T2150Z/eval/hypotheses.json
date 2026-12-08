@@ -1,0 +1,241 @@
+{
+  "a_priori": {
+    "gate_G0": "Ruta con pérdidas en canal limpio (clean) bit a bit igual a las variantes de la Fase 1 (MIMI K=2/4/8 y Opus 6/12/24) para los 100 audios; si falla, la campaña no es válida.",
+    "H1_primary": "En cada condición con pérdidas (iid05, iid10, ge05, ge10), la accuracy de intención de la adaptativa (media de 3 semillas, n=70 por semilla) es ≥ accuracy de K=8 fijo − 5 pp bajo las mismas máscaras, con menos application_bytes que K=8.",
+    "H2": "En cada realización (condición × semilla), la accuracy de la adaptativa está en el percentil ≥ 95 de la distribución de asignaciones aleatorias factibles igualadas en bytes; se informa la fracción de realizaciones que lo cumplen.",
+    "H3_exploratory": "Sin dirección a priori: MIMI K=8 (repetir latente) frente a Opus 6k/12k/24k en accuracy de intención y WER bajo la misma máscara base, con wire_bytes por audio; se informa como comparación descriptiva.",
+    "secondary": [
+      "WER en FLEURS (referencia humana, n=30) y MInDS (n=70) por brazo y condición",
+      "cambios de intención respecto al canal limpio por brazo",
+      "K medio, rondas, bytes enviados/recibidos, latencia simulada con RTT 20/50/100 ms",
+      "k8wp frente a k8 como diagnóstico de la ocultación"
+    ],
+    "success_2b_lite": "G0 superada y H1 y H2 cumplidas en las cuatro condiciones con pérdidas; si alguna falla se documenta como resultado, no se recalibra la política.",
+    "not_done": [
+      "corpus privado bajo pérdidas (requiere un trabajo privado aparte; queda fuera de 2B-Lite)",
+      "pérdida/retraso del feedback",
+      "FEC/UEP (Fase 2C)"
+    ]
+  },
+  "G0": {
+    "passed": true,
+    "samples": 100
+  },
+  "H1": {
+    "iid05": {
+      "adaptive_acc": 0.8904761904761905,
+      "k8_acc": 0.9238095238095237,
+      "drop_pp": 3.3333333333333215,
+      "fewer_app_bytes": true,
+      "passed": true
+    },
+    "iid10": {
+      "adaptive_acc": 0.7714285714285714,
+      "k8_acc": 0.8142857142857144,
+      "drop_pp": 4.285714285714304,
+      "fewer_app_bytes": true,
+      "passed": true
+    },
+    "ge05": {
+      "adaptive_acc": 0.8952380952380953,
+      "k8_acc": 0.9142857142857143,
+      "drop_pp": 1.904761904761898,
+      "fewer_app_bytes": true,
+      "passed": true
+    },
+    "ge10": {
+      "adaptive_acc": 0.8380952380952381,
+      "k8_acc": 0.8714285714285714,
+      "drop_pp": 3.3333333333333326,
+      "fewer_app_bytes": true,
+      "passed": true
+    },
+    "all_passed": true
+  },
+  "H2": {
+    "iid05": {
+      "semantic_percentile_per_seed": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "passed_per_seed": [
+        true,
+        true,
+        true
+      ],
+      "passed": true
+    },
+    "iid10": {
+      "semantic_percentile_per_seed": [
+        99.8,
+        99.25,
+        99.95
+      ],
+      "passed_per_seed": [
+        true,
+        true,
+        true
+      ],
+      "passed": true
+    },
+    "ge05": {
+      "semantic_percentile_per_seed": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "passed_per_seed": [
+        true,
+        true,
+        true
+      ],
+      "passed": true
+    },
+    "ge10": {
+      "semantic_percentile_per_seed": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "passed_per_seed": [
+        true,
+        true,
+        true
+      ],
+      "passed": true
+    },
+    "all_passed": true
+  },
+  "H3": {
+    "iid05": {
+      "k8": {
+        "acc": 0.9238095238095237,
+        "wer_fleurs": 0.12213137726118538,
+        "wire_bps": 7824.448301896735,
+        "app_bps": 1780.0676289464911
+      },
+      "adaptive": {
+        "acc": 0.8904761904761905,
+        "wer_fleurs": null,
+        "wire_bps": 4943.701315311465,
+        "app_bps": 1056.1266734282635
+      },
+      "opus_6k": {
+        "acc": 0.9380952380952382,
+        "wer_fleurs": 0.07985436980555646,
+        "wire_bps": 10018.30890961721,
+        "app_bps": 6004.58891339288
+      },
+      "opus_12k": {
+        "acc": 0.9857142857142858,
+        "wer_fleurs": 0.0472028666602706,
+        "wire_bps": 16022.897823010091,
+        "app_bps": 12009.17782678576
+      },
+      "opus_24k": {
+        "acc": 0.9857142857142858,
+        "wer_fleurs": 0.04650246103387402,
+        "wire_bps": 28032.07564979585,
+        "app_bps": 24018.35565357152
+      }
+    },
+    "iid10": {
+      "k8": {
+        "acc": 0.8142857142857144,
+        "wer_fleurs": 0.23409121753665324,
+        "wire_bps": 7824.448301896735,
+        "app_bps": 1780.0676289464911
+      },
+      "adaptive": {
+        "acc": 0.7714285714285714,
+        "wer_fleurs": null,
+        "wire_bps": 5402.740725807848,
+        "app_bps": 1167.2671061247438
+      },
+      "opus_6k": {
+        "acc": 0.919047619047619,
+        "wer_fleurs": 0.11531613012115663,
+        "wire_bps": 10018.30890961721,
+        "app_bps": 6004.58891339288
+      },
+      "opus_12k": {
+        "acc": 0.9761904761904763,
+        "wer_fleurs": 0.07180798649855706,
+        "wire_bps": 16022.897823010091,
+        "app_bps": 12009.17782678576
+      },
+      "opus_24k": {
+        "acc": 0.9857142857142858,
+        "wer_fleurs": 0.06435198577541776,
+        "wire_bps": 28032.07564979585,
+        "app_bps": 24018.35565357152
+      }
+    },
+    "ge05": {
+      "k8": {
+        "acc": 0.9142857142857143,
+        "wer_fleurs": 0.12012757410648779,
+        "wire_bps": 7824.448301896735,
+        "app_bps": 1780.0676289464911
+      },
+      "adaptive": {
+        "acc": 0.8952380952380953,
+        "wer_fleurs": null,
+        "wire_bps": 4768.631728789573,
+        "app_bps": 1016.6390527861026
+      },
+      "opus_6k": {
+        "acc": 0.9476190476190477,
+        "wer_fleurs": 0.0974124096380739,
+        "wire_bps": 10018.30890961721,
+        "app_bps": 6004.58891339288
+      },
+      "opus_12k": {
+        "acc": 0.9761904761904763,
+        "wer_fleurs": 0.07296874006352373,
+        "wire_bps": 16022.897823010091,
+        "app_bps": 12009.17782678576
+      },
+      "opus_24k": {
+        "acc": 0.9857142857142858,
+        "wer_fleurs": 0.07047420889786432,
+        "wire_bps": 28032.07564979585,
+        "app_bps": 24018.35565357152
+      }
+    },
+    "ge10": {
+      "k8": {
+        "acc": 0.8714285714285714,
+        "wer_fleurs": 0.19668620656396554,
+        "wire_bps": 7824.448301896735,
+        "app_bps": 1780.0676289464911
+      },
+      "adaptive": {
+        "acc": 0.8380952380952381,
+        "wer_fleurs": null,
+        "wire_bps": 5189.621255889868,
+        "app_bps": 1116.1438445143592
+      },
+      "opus_6k": {
+        "acc": 0.9238095238095237,
+        "wer_fleurs": 0.16672457119078107,
+        "wire_bps": 10018.30890961721,
+        "app_bps": 6004.58891339288
+      },
+      "opus_12k": {
+        "acc": 0.9666666666666667,
+        "wer_fleurs": 0.1069257433252696,
+        "wire_bps": 16022.897823010091,
+        "app_bps": 12009.17782678576
+      },
+      "opus_24k": {
+        "acc": 0.9761904761904763,
+        "wer_fleurs": 0.10063035840065794,
+        "wire_bps": 28032.07564979585,
+        "app_bps": 24018.35565357152
+      }
+    }
+  },
+  "success_2b_lite": true
+}

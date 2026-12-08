@@ -1,0 +1,70 @@
+EXIT=0
+=== OUT (tail) ===
+'truncation_checks': 8} truncation {'checked': 8, 'all_equal': 8, 'failures': [], 'ok': True}
+model {'frame_rate': 12.5, 'sample_rate': 24000, 'frame_size': 1920, 'cardinality': 2048, 'bits_per_token': 11.0, 'num_codebooks_active': 8, 'total_codebooks': 32, 'quantizer_class': 'SplitResidualVectorQuantizer', 'n_q_semantic': 1, 'rvq_rest_n_q': 7, 'is_streaming': False}
+libopus libopus 1.3.1
+warmup_s 3.1175576850000652
+errors []
+360M	/root/voiceexp-phase1/phase1-20260902T1630Z/variants
+102
+DONE
+
+=== step70-asr start 2026-09-02T17:17:21Z ===
+=== step70-asr exit=0 2026-09-02T17:28:20Z ===
+=== ASR campaign (17:17:21) ===
+{
+  "status": "passed",
+  "counts": {
+    "transcribed": 2400,
+    "skipped": 0,
+    "errors": 0
+  },
+  "timing": {
+    "transcriptions": 2400,
+    "seconds_total": 655.5406437180682,
+    "seconds_mean": 0.2731419348825284
+  },
+  "errors": []
+}
+exit=0
+rows=2400
+DONE
+
+=== step80-evaluate start 2026-09-02T17:28:20Z ===
+=== step80-evaluate exit=0 2026-09-02T17:28:42Z ===
+ | 100 % | 0.394 |
+
+## Tasas: tokens teóricos frente a payload medido
+
+| Condición | Familia | Tasa nominal (bit/s) | Tipo de tasa | Payload medido (bit/s) | Comparable como bitrate de transporte |
+|---|---|---|---|---|---|
+| original | reference | — | — | — | no |
+| mimi_k1 | mimi | 137.5 | tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión | — | no |
+| mimi_k2 | mimi | 275.0 | tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión | — | no |
+| mimi_k4 | mimi | 550.0 | tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión | — | no |
+| mimi_k8 | mimi | 1100.0 | tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión | — | no |
+| opus_6k | opus | 6000.0 | bitrate CBR solicitado a libopus (payload; sin cabeceras RTP/UDP/IP) | 6000 | sí |
+| opus_12k | opus | 12000.0 | bitrate CBR solicitado a libopus (payload; sin cabeceras RTP/UDP/IP) | 12000 | sí |
+| opus_24k | opus | 24000.0 | bitrate CBR solicitado a libopus (payload; sin cabeceras RTP/UDP/IP) | 24000 | sí |
+
+## Figuras
+
+- `eval/fig_rate_wer.png`
+- `eval/fig_rate_cer.png`
+- `eval/fig_wer_distribution.png`
+- `eval/fig_rate_intent.png`
+- `eval/fig_confusions_minds14.png`
+
+## Galería auditiva
+
+Índice: `gallery/GALLERY.md`
+
+
+Bootstrap: {"n_boot": 2000, "seed": 20260902, "unit": "audio original (no las repeticiones ASR)"}
+
+DONE
+
+DONE
+
+=== ERR (tail) ===
+

@@ -1,0 +1,296 @@
+{
+  "kind": "phase2a-calibration-summary",
+  "created_utc": "2026-09-02T19:00:36Z",
+  "n_validation": 85,
+  "fixed": {
+    "1": {
+      "k": 1,
+      "n": 85,
+      "accuracy": 0.1411764705882353,
+      "wilson": {
+        "estimate": 0.1411764705882353,
+        "ci_low": 0.08264232932726706,
+        "ci_high": 0.23074130023340517,
+        "k": 12,
+        "n": 85,
+        "method": "wilson"
+      },
+      "macro_f1": 0.12150228512457614
+    },
+    "2": {
+      "k": 2,
+      "n": 85,
+      "accuracy": 0.5764705882352941,
+      "wilson": {
+        "estimate": 0.5764705882352941,
+        "ci_low": 0.47036350207487576,
+        "ci_high": 0.6759645768712104,
+        "k": 49,
+        "n": 85,
+        "method": "wilson"
+      },
+      "macro_f1": 0.6080979244844791,
+      "mean_total_bytes": 345.22352941176473,
+      "mean_effective_bps": 312.4543493083805
+    },
+    "4": {
+      "k": 4,
+      "n": 85,
+      "accuracy": 0.8352941176470589,
+      "wilson": {
+        "estimate": 0.8352941176470589,
+        "ci_low": 0.7423169668021896,
+        "ci_high": 0.8992753793460349,
+        "k": 71,
+        "n": 85,
+        "method": "wilson"
+      },
+      "macro_f1": 0.8394384327157436,
+      "mean_total_bytes": 658.0117647058823,
+      "mean_effective_bps": 588.703181047728
+    },
+    "8": {
+      "k": 8,
+      "n": 85,
+      "accuracy": 0.9647058823529412,
+      "wilson": {
+        "estimate": 0.9647058823529412,
+        "ci_low": 0.9012995216039354,
+        "ci_high": 0.987924958145358,
+        "k": 82,
+        "n": 85,
+        "method": "wilson"
+      },
+      "macro_f1": 0.9627372627372628,
+      "mean_total_bytes": 1283.6705882352942,
+      "mean_effective_bps": 1141.362623438002
+    }
+  },
+  "oracle": {
+    "mean_k": 3.2705882352941176,
+    "accuracy": 0.9882352941176471,
+    "stop_fraction": {
+      "2": 0.5764705882352941,
+      "4": 0.3176470588235294,
+      "8": 0.10588235294117647
+    },
+    "mean_total_bytes": 560.8352941176471
+  },
+  "grid_size": 2592,
+  "criterion": {
+    "reference_accuracy": 0.9647058823529412,
+    "tolerance": 0.02,
+    "max_mean_k": 6.0,
+    "objective": "minimizar bitrate efectivo medio sujeto a accuracy ≥ referencia − tolerancia; empates: regla más sencilla, luego mayor accuracy, luego nombre",
+    "eligible": 603,
+    "total": 2592
+  },
+  "chosen": {
+    "name": "p_max_t2=0.2_t4=0.15",
+    "rule": {
+      "name": "p_max_t2=0.2_t4=0.15",
+      "feature": "p_max",
+      "thresholds": {
+        "2": 0.2,
+        "4": 0.15
+      },
+      "guard": null,
+      "guard_min": null,
+      "require_non_empty": true,
+      "version": "policy-v1",
+      "stages": [
+        2,
+        4,
+        8
+      ],
+      "final_stage_always_accepts": true
+    },
+    "complexity": 2,
+    "n": 85,
+    "accuracy": 0.9647058823529412,
+    "macro_f1": 0.9651182151182152,
+    "mean_k": 3.6941176470588237,
+    "stop_fraction": {
+      "2": 0.43529411764705883,
+      "4": 0.4235294117647059,
+      "8": 0.1411764705882353
+    },
+    "mean_total_bytes": 638.5176470588235,
+    "mean_effective_bps": 603.9015063583389,
+    "mean_raw_token_bits": 4448.917647058824
+  },
+  "top10_by_bps_within_tolerance": [
+    {
+      "name": "p_max_t2=0.2_t4=0.15",
+      "complexity": 2,
+      "n": 85,
+      "accuracy": 0.9647058823529412,
+      "macro_f1": 0.9651182151182152,
+      "mean_k": 3.6941176470588237,
+      "stop_fraction": {
+        "2": 0.43529411764705883,
+        "4": 0.4235294117647059,
+        "8": 0.1411764705882353
+      },
+      "mean_total_bytes": 638.5176470588235,
+      "mean_effective_bps": 603.9015063583389,
+      "mean_raw_token_bits": 4448.917647058824
+    },
+    {
+      "name": "p_max_t2=0.2_t4=0.15_avg_logprob>=-1",
+      "complexity": 3,
+      "n": 85,
+      "accuracy": 0.9647058823529412,
+      "macro_f1": 0.9651182151182152,
+      "mean_k": 3.788235294117647,
+      "stop_fraction": {
+        "2": 0.4117647058823529,
+        "4": 0.43529411764705883,
+        "8": 0.15294117647058825
+      },
+      "mean_total_bytes": 646.1764705882352,
+      "mean_effective_bps": 620.8799744015431,
+      "mean_raw_token_bits": 4496.541176470589
+    },
+    {
+      "name": "p_max_t2=0.2_t4=0.2",
+      "complexity": 1,
+      "n": 85,
+      "accuracy": 0.9764705882352941,
+      "macro_f1": 0.977022977022977,
+      "mean_k": 3.976470588235294,
+      "stop_fraction": {
+        "2": 0.43529411764705883,
+        "4": 0.35294117647058826,
+        "8": 0.21176470588235294
+      },
+      "mean_total_bytes": 682.2470588235294,
+      "mean_effective_bps": 647.0708054788165,
+      "mean_raw_token_bits": 4771.411764705882
+    },
+    {
+      "name": "p_max_t2=0.25_t4=0.15",
+      "complexity": 2,
+      "n": 85,
+      "accuracy": 0.9529411764705882,
+      "macro_f1": 0.9518315018315019,
+      "mean_k": 3.976470588235294,
+      "stop_fraction": {
+        "2": 0.36470588235294116,
+        "4": 0.4588235294117647,
+        "8": 0.17647058823529413
+      },
+      "mean_total_bytes": 676.435294117647,
+      "mean_effective_bps": 650.9712439995092,
+      "mean_raw_token_bits": 4711.364705882353
+    },
+    {
+      "name": "p_max_t2=0.25_t4=0.15_avg_logprob>=-1",
+      "complexity": 3,
+      "n": 85,
+      "accuracy": 0.9529411764705882,
+      "macro_f1": 0.9518315018315019,
+      "mean_k": 4.0,
+      "stop_fraction": {
+        "2": 0.35294117647058826,
+        "4": 0.47058823529411764,
+        "8": 0.17647058823529413
+      },
+      "mean_total_bytes": 679.2705882352941,
+      "mean_effective_bps": 655.0293637250913,
+      "mean_raw_token_bits": 4729.482352941176
+    },
+    {
+      "name": "p_max_t2=0.2_t4=0.2_avg_logprob>=-1",
+      "complexity": 2,
+      "n": 85,
+      "accuracy": 0.9764705882352941,
+      "macro_f1": 0.977022977022977,
+      "mean_k": 4.070588235294117,
+      "stop_fraction": {
+        "2": 0.4117647058823529,
+        "4": 0.36470588235294116,
+        "8": 0.2235294117647059
+      },
+      "mean_total_bytes": 689.9058823529411,
+      "mean_effective_bps": 664.0492735220207,
+      "mean_raw_token_bits": 4819.035294117647
+    },
+    {
+      "name": "p_max_t2=0.3_t4=0.15",
+      "complexity": 2,
+      "n": 85,
+      "accuracy": 0.9529411764705882,
+      "macro_f1": 0.9518315018315019,
+      "mean_k": 4.211764705882353,
+      "stop_fraction": {
+        "2": 0.24705882352941178,
+        "4": 0.5764705882352941,
+        "8": 0.17647058823529413
+      },
+      "mean_total_bytes": 720.5529411764705,
+      "mean_effective_bps": 689.023558273151,
+      "mean_raw_token_bits": 5018.84705882353
+    },
+    {
+      "name": "p_max_t2=0.3_t4=0.15_avg_logprob>=-1",
+      "complexity": 3,
+      "n": 85,
+      "accuracy": 0.9529411764705882,
+      "macro_f1": 0.9518315018315019,
+      "mean_k": 4.211764705882353,
+      "stop_fraction": {
+        "2": 0.24705882352941178,
+        "4": 0.5764705882352941,
+        "8": 0.17647058823529413
+      },
+      "mean_total_bytes": 720.5529411764705,
+      "mean_effective_bps": 689.023558273151,
+      "mean_raw_token_bits": 5018.84705882353
+    },
+    {
+      "name": "p_max_t2=0.25_t4=0.2",
+      "complexity": 2,
+      "n": 85,
+      "accuracy": 0.9647058823529412,
+      "macro_f1": 0.9637362637362639,
+      "mean_k": 4.258823529411765,
+      "stop_fraction": {
+        "2": 0.36470588235294116,
+        "4": 0.38823529411764707,
+        "8": 0.24705882352941178
+      },
+      "mean_total_bytes": 720.1647058823529,
+      "mean_effective_bps": 694.1405431199868,
+      "mean_raw_token_bits": 5033.858823529412
+    },
+    {
+      "name": "p_max_t2=0.2_t4=0.15_avg_logprob>=-0.7",
+      "complexity": 3,
+      "n": 85,
+      "accuracy": 0.9647058823529412,
+      "macro_f1": 0.9627372627372628,
+      "mean_k": 4.235294117647059,
+      "stop_fraction": {
+        "2": 0.35294117647058826,
+        "4": 0.4117647058823529,
+        "8": 0.23529411764705882
+      },
+      "mean_total_bytes": 695.435294117647,
+      "mean_effective_bps": 695.5970846832824,
+      "mean_raw_token_bits": 4836.117647058823
+    }
+  ],
+  "diagnostics_keys": [
+    "1",
+    "2",
+    "4",
+    "8",
+    "chosen_policy_validation"
+  ],
+  "figures": [
+    "fig_validation_frontier.png",
+    "fig_validation_reliability.png",
+    "fig_validation_accuracy_coverage.png"
+  ]
+}

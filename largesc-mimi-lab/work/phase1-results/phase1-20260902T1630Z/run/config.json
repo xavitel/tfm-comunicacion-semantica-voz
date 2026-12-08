@@ -1,0 +1,166 @@
+{
+  "run_id": "phase1-20260902T1630Z",
+  "title": "Benchmark de preservación lingüística y semántica en canal limpio (Fase 1)",
+  "remote_root": "/root/voiceexp-phase1/phase1-20260902T1630Z",
+  "corpus": {
+    "run_dir": "/root/voiceexp-phase1/phase1-20260902T1630Z",
+    "hf_cache_dir": "/root/voiceexp-phase1/hf-datasets-cache",
+    "seed": 20260902,
+    "fleurs_per_gender": 15,
+    "minds_per_class": 5,
+    "minds_validation_per_class": 6,
+    "minds_classes": null,
+    "smoke": false,
+    "fleurs_shard_path": null,
+    "minds_shard_path": null,
+    "speech_ratio_max_reject_fraction": 0.3
+  },
+  "split_parameters": {
+    "fleurs_per_gender": 15,
+    "minds_per_class": 5,
+    "minds_validation_per_class": 6,
+    "minds_classes_eval": null
+  },
+  "receiver": {
+    "vectorizer": {
+      "class": "TfidfVectorizer",
+      "analyzer": "char_wb",
+      "ngram_range": [
+        3,
+        5
+      ],
+      "min_df": 2,
+      "sublinear_tf": true
+    },
+    "classifier": {
+      "class": "LogisticRegression",
+      "max_iter": 2000,
+      "class_weight": "balanced",
+      "random_state": 20260902,
+      "solver": "lbfgs (por defecto)"
+    },
+    "input": "texto normalizado (phase1.normalize_text)",
+    "labels": [
+      "abroad",
+      "address",
+      "app_error",
+      "atm_limit",
+      "balance",
+      "business_loan",
+      "card_issues",
+      "cash_deposit",
+      "direct_debit",
+      "freeze",
+      "high_value_payment",
+      "joint_account",
+      "latest_transactions",
+      "pay_bill"
+    ],
+    "seed": 20260902,
+    "gate1_threshold": 0.8,
+    "no_tuning_note": "Sin ajuste de hiperparámetros; configuración fijada a priori. Las muestras de evaluación selladas no se usan aquí."
+  },
+  "asr_validation": {
+    "language": "es",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "without_timestamps": false,
+    "word_timestamps": false,
+    "best_of": 5,
+    "patience": 1.0,
+    "length_penalty": 1.0,
+    "note": "temperature=0 desactiva el fallback por temperaturas; best_of solo aplica al muestreo y no interviene",
+    "model": "large-v3-turbo",
+    "device": "cuda",
+    "compute_type": "float16",
+    "repetitions": 3,
+    "pass_order": "todas las muestras por repetición (pasadas completas)"
+  },
+  "asr_campaign": {
+    "language": "es",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "without_timestamps": false,
+    "word_timestamps": false,
+    "best_of": 5,
+    "patience": 1.0,
+    "length_penalty": 1.0,
+    "note": "temperature=0 desactiva el fallback por temperaturas; best_of solo aplica al muestreo y no interviene",
+    "model": "large-v3-turbo",
+    "device": "cuda",
+    "compute_type": "float16",
+    "repetitions": 3,
+    "pass_order": "todas las muestras por repetición (pasadas completas)"
+  },
+  "generation": {
+    "run_dir": "/root/voiceexp-phase1/phase1-20260902T1630Z",
+    "manifest": null,
+    "roles": [
+      "eval"
+    ],
+    "device": "cuda:0",
+    "checkpoint_path": null,
+    "limit": null,
+    "truncation_check_count": 8,
+    "strict_offline": true,
+    "conditions": [
+      "original",
+      "mimi_k1",
+      "mimi_k2",
+      "mimi_k4",
+      "mimi_k8",
+      "opus_6k",
+      "opus_12k",
+      "opus_24k"
+    ],
+    "mimi_reduction_method": "B: un único encode a K_ref=8 + truncación física codes[:, :K]; sin relleno de ceros",
+    "opus": {
+      "mode": "CBR",
+      "frame_ms": 20,
+      "application": "VOIP",
+      "complexity": 10,
+      "losses": "none",
+      "fec": "off (por defecto)",
+      "dtx": "off (por defecto)"
+    },
+    "sample_count": 100
+  },
+  "bootstrap": {
+    "n_boot": 2000,
+    "seed": 20260902,
+    "unit": "audio original (no las repeticiones ASR)"
+  },
+  "text_normalization": {
+    "name": "phase1-es-v1",
+    "steps": [
+      "unicodedata.normalize('NFC')",
+      "str.lower()",
+      "sustituir por espacio todo carácter que no sea letra, dígito o espacio (regex [^\\w\\s]); el guion bajo también se sustituye",
+      "colapsar espacios y recortar"
+    ],
+    "keeps": [
+      "tildes, diéresis y ñ",
+      "dígitos tal cual: no se convierten a palabras ni al revés",
+      "palabras negativas y cantidades: nunca se eliminan"
+    ],
+    "removes": [
+      "puntuación, incluidas ¿ y ¡",
+      "mayúsculas"
+    ],
+    "caveat": "Si el ASR escribe una cifra con dígitos y la referencia con palabras (o al revés), cuenta como error de palabra; se documenta y no se corrige."
+  },
+  "conditions": [
+    "original",
+    "mimi_k1",
+    "mimi_k2",
+    "mimi_k4",
+    "mimi_k8",
+    "opus_6k",
+    "opus_12k",
+    "opus_24k"
+  ]
+}

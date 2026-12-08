@@ -1,0 +1,70 @@
+e01-90-chain: EXIT=0
+e01-10-w2v-env: EXIT=0
+e01-30-asr: EXIT=0
+e01-40-w2v-asr: EXIT=0
+e01-50-package: EXIT=0
+--- chain
+chain start 15:14:31
+generación OK 16:00:01
+asr=0 w2v_env=0 18:30:42
+w2v asr OK 19:36:38
+CHAIN_OK 19:55:50
+--- w2v env
+idia-nccl-cu12-2.21.5 nvidia-nvjitlink-cu12-12.4.127 nvidia-nvtx-cu12-12.4.127 packaging-26.3 pycparser-3.11 pyyaml-6.0.3 regex-2026.9.29 requests-2.34.2 safetensors-0.5.2 soundfile-0.14.0 soxr-1.1.0 sympy-1.13.1 tokenizers-0.21.0 torch-2.6.0+cu124 tqdm-4.70.1 transformers-4.49.0 triton-3.2.0 typing-extensions-4.16.0 urllib3-2.8.0
+2.6.0+cu124 12.4 4.49.0 True NVIDIA L4
+=== A1 16:01:23
+fetch exit=0
+{
+ "ok": true,
+ "status": "passed",
+ "snapshot_dir": "/root/.cache/huggingface/hub/models--jonatasgrosman--wav2vec2-xls-r-1b-spanish/snapshots/c5a0ece512e3402ce25690ef70d6df66b8fd1ba3",
+ "files": {
+  "pytorch_model.bin": true,
+  "vocab.json": true,
+  "config.json": true,
+  "preprocessor_config.json": true,
+  "tokenizer_config.json": true,
+  "special_tokens_map.json": true
+ },
+ "errors": []
+}
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:00,  5.36it/s]Fetching 6 files:  33%|███▎      | 2/6 [00:00<00:00,  5.98it/s]Fetching 6 files:  50%|█████     | 3/6 [01:03<01:03, 21.33s/it]Fetching 6 files:  67%|██████▋   | 4/6 [01:04<00:32, 16.04s/it]Fetching 6 files:  83%|████████▎ | 5/6 [01:04<00:12, 12.86s/it]Fetching 6 files: 100%|██████████| 6/6 [01:04<00:00, 10.75s/it]Fetching 6 files: 100%|██████████| 6/6 [01:04<00:00, 10.75s/it]
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       146G  139G  7.0G  96% /
+W2V_OK 16:02:31
+--- asr progreso
+asr/main.jsonl lineas=29319
+asr/spot3.jsonl lineas=72
+w2v/main.jsonl lineas=17187
+w2v/spot3.jsonl lineas=72
+19,
+    "seconds_total": 8998.88375925896,
+    "seconds_mean": 0.3069301053671326
+  },
+  "errors": []
+}
+=== 8 ASR determinismo 18:30:18
+exit=0
+{
+  "status": "passed",
+  "counts": {
+    "transcribed": 72,
+    "skipped": 0,
+    "errors": 0
+  },
+  "timing": {
+    "transcriptions": 72,
+    "seconds_total": 21.14345579399378,
+    "seconds_mean": 0.2936591082499136
+  },
+  "errors": []
+}
+ASR_OK 18:30:42
+/dev/root       291G  139G  153G  48% /
+0 %, 0 MiB
+19:56:55
+
+=== EXIT ===
+EXIT=0
+=== STDERR (tail) ===
+

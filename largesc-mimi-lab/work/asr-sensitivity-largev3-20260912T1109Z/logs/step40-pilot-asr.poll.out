@@ -1,0 +1,38 @@
+EXIT=0
+=== OUT (tail) ===
+=========== p1_validation reps=1 root=/root/voiceexp-phase1/phase1-20260902T1630Z manifest=corpus/asr_jobs_validation.jsonl  11:16:10Z
+{
+  "status": "passed",
+  "counts": {
+    "transcribed": 85,
+    "skipped": 0,
+    "errors": 0
+  },
+  "timing": {
+    "transcriptions": 85,
+    "seconds_total": 46.542260383999746,
+    "seconds_mean": 0.5475560045176441
+  },
+  "errors": []
+}
+--- p1_validation rc=0 rows=85 11:17:01Z
+=========== p1_campaign reps=1 root=/root/voiceexp-phase1/phase1-20260902T1630Z manifest=variants/asr_jobs_campaign.jsonl  11:17:01Z
+{
+  "status": "passed",
+  "counts": {
+    "transcribed": 800,
+    "skipped": 0,
+    "errors": 0
+  },
+  "timing": {
+    "transcriptions": 800,
+    "seconds_total": 460.65469642600146,
+    "seconds_mean": 0.5758183705325018
+  },
+  "errors": []
+}
+--- p1_campaign rc=0 rows=800 11:24:47Z
+=== ASR_RUN_DONE PILOT
+
+=== ERR (tail) ===
+

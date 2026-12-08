@@ -1,0 +1,83 @@
+{
+  "kind": "e03-plan",
+  "protocol_id": "e03-fleurs-enus-test-v1",
+  "protocol_sha256": "fbb2b4bacfee1570dd26f5d71cfe6c62b1d39627c32261c7cd24c48ddecfe9e9",
+  "created_utc": "2026-11-10T23:17:47Z",
+  "n_samples": 347,
+  "seeds": [
+    201,
+    202,
+    203
+  ],
+  "conditions": {
+    "clean": {
+      "model": "none",
+      "loss": 0.0
+    },
+    "iid05": {
+      "model": "iid",
+      "loss": 0.05
+    },
+    "iid10": {
+      "model": "iid",
+      "loss": 0.1
+    },
+    "ge05": {
+      "model": "gilbert",
+      "loss": 0.05,
+      "mean_burst_slots": 2.0
+    },
+    "ge10": {
+      "model": "gilbert",
+      "loss": 0.1,
+      "mean_burst_slots": 2.0
+    }
+  },
+  "realizations": 4511,
+  "realized_loss_base_by_condition": {
+    "iid05": {
+      "mean": 0.050875359875688454,
+      "min": 0.0,
+      "max": 0.19047619047619047
+    },
+    "iid10": {
+      "mean": 0.09948902179172078,
+      "min": 0.0,
+      "max": 0.2549019607843137
+    },
+    "ge05": {
+      "mean": 0.05014063365610394,
+      "min": 0.0,
+      "max": 0.34285714285714286
+    },
+    "ge10": {
+      "mean": 0.09974127268838379,
+      "min": 0.0,
+      "max": 0.4166666666666667
+    }
+  },
+  "burst_length_base_by_condition": {
+    "iid05": {
+      "mean": 1.055519268451992,
+      "max": 4
+    },
+    "iid10": {
+      "mean": 1.11566307610807,
+      "max": 5
+    },
+    "ge05": {
+      "mean": 1.968408262454435,
+      "max": 11
+    },
+    "ge10": {
+      "mean": 1.950794621026895,
+      "max": 11
+    }
+  },
+  "mask_streams": {
+    "1": "base",
+    "2": "tier2",
+    "3": "tier3"
+  },
+  "masks_sha256": "1e53af4c7152e8aeb217ab52f74f79ea4d5fcc2f594cac25647db44109d45892"
+}

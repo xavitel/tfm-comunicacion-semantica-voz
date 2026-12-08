@@ -1,0 +1,392 @@
+{
+  "inventory": "utc=2026-09-02T16:52:40Z\nos=Ubuntu 22.04.5 LTS\nkernel=6.8.0-1061-aws\nnproc=8\nmem_gb=30\ndisk=146G total, 54G free\nffmpeg=ffmpeg version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2000-2021 the FFmpeg developers\nlibopus=1.3.1-0.1build2\naws_cli=aws-cli/2.36.15 Python/3.14.6 Linux/6.8.0-1061-aws exe/x86_64.ubuntu.22\nwhich_aws=/usr/local/bin/aws\nbase_python=Python 3.11.15\nvenv_mimi=3.11.15 2.7.1+cu126 0.2.13\n",
+  "nvidia_smi": "Wed Sep  2 16:52:43 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 595.91.07              Driver Version: 595.91.07      CUDA Version: 13.2     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA L4                      On  |   00000000:31:00.0 Off |                    0 |\n| N/A   55C    P0             29W /   72W |       0MiB /  23034MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n",
+  "pip_freeze_aux": [
+    "anyio==4.14.2",
+    "boto3==1.43.86",
+    "botocore==1.43.86",
+    "certifi==2026.7.22",
+    "cffi==2.1.1",
+    "click==8.5.0",
+    "cloudpickle==3.1.2",
+    "contourpy==1.3.3",
+    "cycler==0.12.1",
+    "filelock==3.32.5",
+    "fonttools==4.64.0",
+    "fsspec==2026.7.0",
+    "h11==0.16.0",
+    "hf-xet==1.6.0",
+    "httpcore==1.0.9",
+    "httpx==0.28.1",
+    "huggingface_hub==1.29.0",
+    "idna==3.19",
+    "iniconfig==2.3.0",
+    "jmespath==1.1.0",
+    "joblib==1.6.0",
+    "kiwisolver==1.5.1",
+    "matplotlib==3.11.1",
+    "narwhals==2.25.0",
+    "numpy==2.2.6",
+    "packaging==26.3",
+    "pandas==3.0.5",
+    "pillow==12.3.0",
+    "pluggy==1.6.0",
+    "pyarrow==24.0.0",
+    "pycparser==3.0",
+    "Pygments==2.21.0",
+    "pyparsing==3.3.2",
+    "pytest==9.1.1",
+    "python-dateutil==2.9.0.post0",
+    "PyYAML==6.0.3",
+    "s3transfer==0.19.2",
+    "scikit-learn==1.9.0",
+    "scipy==1.17.1",
+    "six==1.17.0",
+    "soundfile==0.14.0",
+    "soxr==1.1.0",
+    "threadpoolctl==3.6.0",
+    "tqdm==4.70.0",
+    "typing_extensions==4.16.0",
+    "urllib3==2.7.0"
+  ],
+  "pip_freeze_asr": [
+    "av==18.1.0",
+    "certifi==2026.7.22",
+    "cffi==2.1.1",
+    "charset-normalizer==3.5.1",
+    "ctranslate2==4.8.1",
+    "faster-whisper==1.2.1",
+    "filelock==3.32.5",
+    "flatbuffers==25.12.19",
+    "fsspec==2026.7.0",
+    "hf-xet==1.6.0",
+    "huggingface_hub==0.36.2",
+    "idna==3.19",
+    "numpy==2.2.6",
+    "nvidia-cublas-cu12==12.6.4.1",
+    "nvidia-cudnn-cu12==9.5.1.17",
+    "onnxruntime==1.29.0",
+    "packaging==26.3",
+    "protobuf==7.36.1",
+    "pycparser==3.0",
+    "PyYAML==6.0.3",
+    "requests==2.34.2",
+    "soundfile==0.14.0",
+    "tokenizers==0.22.2",
+    "tqdm==4.70.0",
+    "typing_extensions==4.16.0",
+    "urllib3==2.7.0"
+  ],
+  "corpus_process": {
+    "python": "3.11.15",
+    "executable": "/root/voiceexp-phase1/envs/venv-aux/bin/python",
+    "platform": "Linux-6.8.0-1061-aws-x86_64-with-glibc2.35",
+    "sys_path": [
+      "/root/voiceexp-phase1/phase1-20260902T1630Z/code/src",
+      "/root/voiceexp-phase1/phase1-20260902T1630Z/code/scripts",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python311.zip",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11",
+      "/root/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/lib/python3.11/lib-dynload",
+      "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages"
+    ],
+    "env": {
+      "PYTHONPATH": null,
+      "HF_HUB_OFFLINE": "0",
+      "TRANSFORMERS_OFFLINE": "0",
+      "LD_LIBRARY_PATH": null,
+      "CUDA_VISIBLE_DEVICES": null,
+      "VIRTUAL_ENV": null
+    },
+    "modules": {
+      "numpy": {
+        "version": "2.2.6",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/numpy"
+      },
+      "soundfile": {
+        "version": "0.14.0",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages"
+      },
+      "soxr": {
+        "version": "1.1.0",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/soxr"
+      },
+      "scipy": {
+        "version": "1.17.1",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/scipy"
+      },
+      "pyarrow": {
+        "version": "24.0.0",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/pyarrow"
+      },
+      "huggingface_hub": {
+        "version": "1.29.0",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/huggingface_hub"
+      }
+    },
+    "utc": "2026-09-02T17:07:43Z",
+    "shadowing_check": {
+      "forbidden_path_fragments": [
+        "/opt/largesc-web/site-packages"
+      ],
+      "modules_loaded_from_forbidden_paths": [],
+      "ok": true
+    }
+  },
+  "receiver_process": {
+    "python": "3.11.15",
+    "executable": "/root/voiceexp-phase1/envs/venv-aux/bin/python",
+    "platform": "Linux-6.8.0-1061-aws-x86_64-with-glibc2.35",
+    "sys_path": [
+      "/root/voiceexp-phase1/phase1-20260902T1630Z/code/src",
+      "/root/voiceexp-phase1/phase1-20260902T1630Z/code/scripts",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python311.zip",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11",
+      "/root/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/lib/python3.11/lib-dynload",
+      "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages"
+    ],
+    "env": {
+      "PYTHONPATH": null,
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "LD_LIBRARY_PATH": null,
+      "CUDA_VISIBLE_DEVICES": null,
+      "VIRTUAL_ENV": null
+    },
+    "modules": {
+      "numpy": {
+        "version": "2.2.6",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/numpy"
+      },
+      "scipy": {
+        "version": "1.17.1",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/scipy"
+      },
+      "sklearn": {
+        "version": "1.9.0",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/sklearn"
+      },
+      "joblib": {
+        "version": "1.6.0",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/joblib"
+      }
+    },
+    "utc": "2026-09-02T17:14:18Z",
+    "shadowing_check": {
+      "forbidden_path_fragments": [
+        "/opt/largesc-web/site-packages"
+      ],
+      "modules_loaded_from_forbidden_paths": [],
+      "ok": true
+    }
+  },
+  "asr_validation_process": {
+    "python": "3.11.15",
+    "executable": "/root/voiceexp-phase1/envs/venv-asr/bin/python",
+    "platform": "Linux-6.8.0-1061-aws-x86_64-with-glibc2.35",
+    "sys_path": [
+      "/root/voiceexp-phase1/phase1-20260902T1630Z/code/src",
+      "/root/voiceexp-phase1/phase1-20260902T1630Z/code/scripts",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python311.zip",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11",
+      "/root/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/lib/python3.11/lib-dynload",
+      "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages"
+    ],
+    "env": {
+      "PYTHONPATH": null,
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "LD_LIBRARY_PATH": "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/nvidia/cublas/lib:/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/nvidia/cudnn/lib",
+      "CUDA_VISIBLE_DEVICES": null,
+      "VIRTUAL_ENV": null
+    },
+    "modules": {
+      "faster_whisper": {
+        "version": "1.2.1",
+        "location": "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/faster_whisper"
+      },
+      "ctranslate2": {
+        "version": "4.8.1",
+        "location": "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/ctranslate2"
+      },
+      "numpy": {
+        "version": "2.2.6",
+        "location": "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/numpy"
+      },
+      "huggingface_hub": {
+        "version": "0.36.2",
+        "location": "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/huggingface_hub"
+      },
+      "tokenizers": {
+        "version": "0.22.2",
+        "location": "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/tokenizers"
+      },
+      "av": {
+        "version": "18.1.0",
+        "location": "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/av"
+      },
+      "onnxruntime": {
+        "version": "1.29.0",
+        "location": "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/onnxruntime"
+      }
+    },
+    "utc": "2026-09-02T17:14:19Z",
+    "shadowing_check": {
+      "forbidden_path_fragments": [
+        "/opt/largesc-web/site-packages"
+      ],
+      "modules_loaded_from_forbidden_paths": [],
+      "ok": true
+    },
+    "ctranslate2_cuda_device_count": 1
+  },
+  "asr_campaign_process": {
+    "python": "3.11.15",
+    "executable": "/root/voiceexp-phase1/envs/venv-asr/bin/python",
+    "platform": "Linux-6.8.0-1061-aws-x86_64-with-glibc2.35",
+    "sys_path": [
+      "/root/voiceexp-phase1/phase1-20260902T1630Z/code/src",
+      "/root/voiceexp-phase1/phase1-20260902T1630Z/code/scripts",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python311.zip",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11",
+      "/root/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/lib/python3.11/lib-dynload",
+      "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages"
+    ],
+    "env": {
+      "PYTHONPATH": null,
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "LD_LIBRARY_PATH": "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/nvidia/cublas/lib:/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/nvidia/cudnn/lib",
+      "CUDA_VISIBLE_DEVICES": null,
+      "VIRTUAL_ENV": null
+    },
+    "modules": {
+      "faster_whisper": {
+        "version": "1.2.1",
+        "location": "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/faster_whisper"
+      },
+      "ctranslate2": {
+        "version": "4.8.1",
+        "location": "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/ctranslate2"
+      },
+      "numpy": {
+        "version": "2.2.6",
+        "location": "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/numpy"
+      },
+      "huggingface_hub": {
+        "version": "0.36.2",
+        "location": "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/huggingface_hub"
+      },
+      "tokenizers": {
+        "version": "0.22.2",
+        "location": "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/tokenizers"
+      },
+      "av": {
+        "version": "18.1.0",
+        "location": "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/av"
+      },
+      "onnxruntime": {
+        "version": "1.29.0",
+        "location": "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/onnxruntime"
+      }
+    },
+    "utc": "2026-09-02T17:17:22Z",
+    "shadowing_check": {
+      "forbidden_path_fragments": [
+        "/opt/largesc-web/site-packages"
+      ],
+      "modules_loaded_from_forbidden_paths": [],
+      "ok": true
+    },
+    "ctranslate2_cuda_device_count": 1
+  },
+  "asr_model": {
+    "name": "large-v3-turbo",
+    "snapshot_dir": "/root/.cache/huggingface/hub/models--mobiuslabsgmbh--faster-whisper-large-v3-turbo/snapshots/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+    "snapshot_revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+    "model_bin_size_bytes": 1617884929,
+    "model_bin_sha256": "e76620f83d5f5b69efd3d87e3dc180c1bd21df9fbebacfd4335e5e1efcc018da",
+    "local_files_only": true
+  },
+  "generation_process": {
+    "python": "3.11.15",
+    "executable": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/bin/python",
+    "platform": "Linux-6.8.0-1061-aws-x86_64-with-glibc2.35",
+    "sys_path": [
+      "/root/voiceexp-phase1/phase1-20260902T1630Z/code/src",
+      "/root/voiceexp-phase1/phase1-20260902T1630Z/code/scripts",
+      "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/nvidia_cutlass_dsl/dsl_packages",
+      "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/nvidia_cutlass_dsl/dsl_packages",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python311.zip",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11",
+      "/root/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/lib/python3.11/lib-dynload",
+      "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages",
+      "/opt/semantic-voice-communication/experiments/network_robustness/largesc/src"
+    ],
+    "env": {
+      "PYTHONPATH": null,
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "LD_LIBRARY_PATH": null,
+      "CUDA_VISIBLE_DEVICES": null,
+      "VIRTUAL_ENV": null
+    },
+    "modules": {
+      "torch": {
+        "version": "2.7.1+cu126",
+        "location": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/torch"
+      },
+      "moshi": {
+        "version": "0.2.13",
+        "location": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/moshi"
+      },
+      "numpy": {
+        "version": "2.2.6",
+        "location": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/numpy"
+      },
+      "soundfile": {
+        "version": "0.14.0",
+        "location": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages"
+      },
+      "huggingface_hub": {
+        "version": "0.36.2",
+        "location": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/huggingface_hub"
+      }
+    },
+    "utc": "2026-09-02T17:15:31Z",
+    "shadowing_check": {
+      "forbidden_path_fragments": [
+        "/opt/largesc-web/site-packages"
+      ],
+      "modules_loaded_from_forbidden_paths": [],
+      "ok": true
+    }
+  },
+  "generation_runtime": {
+    "python": "3.11.15",
+    "platform": "Linux-6.8.0-1061-aws-x86_64-with-glibc2.35",
+    "torch": "2.7.1+cu126",
+    "cuda_available": true,
+    "cuda_version": "12.6",
+    "cuda_device_name": "NVIDIA L4",
+    "moshi": "0.2.13"
+  },
+  "mimi_model": {
+    "frame_rate": 12.5,
+    "sample_rate": 24000,
+    "frame_size": 1920,
+    "cardinality": 2048,
+    "bits_per_token": 11.0,
+    "num_codebooks_active": 8,
+    "total_codebooks": 32,
+    "quantizer_class": "SplitResidualVectorQuantizer",
+    "n_q_semantic": 1,
+    "rvq_rest_n_q": 7,
+    "is_streaming": false
+  },
+  "mimi_checkpoint": {
+    "path": "/root/.cache/huggingface/hub/models--kyutai--moshiko-pytorch-bf16/snapshots/2bfc9ae6e89079a5cc7ed2a68436010d91a3d289/tokenizer-e351c8d8-checkpoint125.safetensors",
+    "size_bytes": 384644900,
+    "sha256": "09b782f0629851a271227fb9d36db65c041790365f11bbe5d3d59369cf863f50"
+  },
+  "libopus": "libopus 1.3.1"
+}

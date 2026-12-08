@@ -1,0 +1,45 @@
+{
+  "per_audio_mean": {
+    "mimi_decodes": 1.8857142857142857,
+    "asr_calls_3_reps": 5.657142857142857,
+    "asr_calls_1_rep": 1.8857142857142857,
+    "classifier_calls_3_reps": 5.657142857142857,
+    "feedback_messages": 1.8857142857142857,
+    "round_trips_extra": 0.8857142857142857
+  },
+  "distribution_messages": {
+    "1": 22,
+    "2": 34,
+    "3": 14
+  },
+  "fixed_k8_reference": {
+    "mimi_decodes": 1,
+    "asr_calls_3_reps": 3,
+    "feedback_messages": 0,
+    "round_trips_extra": 0
+  },
+  "processing": {
+    "mimi_decode_seconds": 0.02,
+    "asr_seconds_per_call": 0.28,
+    "classifier_seconds": 0.002,
+    "note": "tiempos medidos en L4 (Fase 1/2A): decodificación MIMI ≈0,02 s por llamada, ASR faster-whisper ≈0,28 s por transcripción"
+  },
+  "latency_added_seconds_mean_by_rtt": {
+    "20": {
+      "adaptive_mean": 0.5872,
+      "adaptive_max": 0.9460000000000002,
+      "fixed_k8": 0.30200000000000005
+    },
+    "50": {
+      "adaptive_mean": 0.6137714285714289,
+      "adaptive_max": 1.0060000000000002,
+      "fixed_k8": 0.30200000000000005
+    },
+    "100": {
+      "adaptive_mean": 0.658057142857143,
+      "adaptive_max": 1.106,
+      "fixed_k8": 0.30200000000000005
+    }
+  },
+  "note": "Latencia añadida por enunciado (esquema por enunciado, no streaming) = rondas extra × RTT + procesamiento por etapa (decodificación + ASR con 1 repetición + clasificador). No incluye la latencia de codificación ni la del primer envío, comunes a todas las políticas."
+}

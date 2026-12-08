@@ -1,0 +1,27 @@
+checkpoint=/root/.cache/huggingface/hub/models--kyutai--moshiko-pytorch-bf16/snapshots/2bfc9ae6e89079a5cc7ed2a68436010d91a3d289/tokenizer-e351c8d8-checkpoint125.safetensors
+=== smoke run A (cache HF local, seed 0, 1.5 s, cuda:0) ===
+exit=0
+{"status": "passed", "exit_code": 0, "errors": []}
+metrics: {"encode_seconds": 2.862592265999865, "decode_seconds": 0.036931539999841334, "rtf": 1.9330158706664708, "token_count": 152, "frames": 19, "codes_shape": [1, 8, 19], "codes_dtype": "torch.int64", "codes_min_index": 8, "codes_max_index": 2044, "bits_per_token": 11.0, "raw_token_rate_bps": 1100.0, "raw_token_rate_label": "tasa te\u00f3rica bruta de tokens MIMI = frame_rate \u00d7 bits_por_token \u00d7 K; no es bitrate efectivo de transmisi\u00f3n", "logical_bits_total": 1672.0, "energy_correlation": 0.42269909409060663, "si_sdr_db": 9.176613802444617, "rms_input_dbfs": -22.732684957159456, "rms_output_dbfs": -23.223298161386865}
+validation: {"finite": true, "non_empty": true, "not_silent": true, "duration_coherent": true}
+sha256: {"input.wav": "a5f2f888219e7f219832805eebd89841c67c47d26faf2e9af868a24ea584bce8", "mimi.wav": "6b6be5696a9f68f372a3a6351b445978f7eef20ee897ec9838af30acd5917f3a", "tokens.npy": "249aa053740b90f365d6dcccd7ce7afcc7e6193abe2154ebe9e08afaf40943f9"}
+=== smoke run B (cache HF local, seed 0, 1.5 s, cuda:0) ===
+exit=0
+{"status": "passed", "exit_code": 0, "errors": []}
+metrics: {"encode_seconds": 2.329220790999898, "decode_seconds": 0.036701301999983116, "rtf": 1.577281395333254, "token_count": 152, "frames": 19, "codes_shape": [1, 8, 19], "codes_dtype": "torch.int64", "codes_min_index": 8, "codes_max_index": 2044, "bits_per_token": 11.0, "raw_token_rate_bps": 1100.0, "raw_token_rate_label": "tasa te\u00f3rica bruta de tokens MIMI = frame_rate \u00d7 bits_por_token \u00d7 K; no es bitrate efectivo de transmisi\u00f3n", "logical_bits_total": 1672.0, "energy_correlation": 0.42269909409060663, "si_sdr_db": 9.176613802444617, "rms_input_dbfs": -22.732684957159456, "rms_output_dbfs": -23.223298161386865}
+validation: {"finite": true, "non_empty": true, "not_silent": true, "duration_coherent": true}
+sha256: {"input.wav": "a5f2f888219e7f219832805eebd89841c67c47d26faf2e9af868a24ea584bce8", "mimi.wav": "6b6be5696a9f68f372a3a6351b445978f7eef20ee897ec9838af30acd5917f3a", "tokens.npy": "249aa053740b90f365d6dcccd7ce7afcc7e6193abe2154ebe9e08afaf40943f9"}
+=== smoke run C (checkpoint explícito) ===
+exit=0
+{"status": "passed", "exit_code": 0, "errors": []}
+preflight: {"ready": true, "reason": "Checkpoint local encontrado: /root/.cache/huggingface/hub/models--kyutai--moshiko-pytorch-bf16/snapshots/2bfc9ae6e89079a5cc7ed2a68436010d91a3d289/tokenizer-e351c8d8-checkpoint125.safetensors", "source": "explicit_checkpoint", "repo": null, "filename": null}
+=== stderr sizes ===
+0 /root/voiceexp-phase0/phase0d-20260901T2015Z/smoke/stderr-A.log
+0 /root/voiceexp-phase0/phase0d-20260901T2015Z/smoke/stderr-B.log
+0 /root/voiceexp-phase0/phase0d-20260901T2015Z/smoke/stderr-C.log
+0 total
+
+=== EXIT ===
+EXIT=0
+=== STDERR (tail) ===
+

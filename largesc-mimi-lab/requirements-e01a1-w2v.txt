@@ -1,0 +1,16 @@
+# E01 · Anexo 01 · entorno aislado del segundo receptor ASR (wav2vec2 XLS-R 1B + CTC voraz). Python 3.11, GPU L4.
+# venv propio en la VM: /root/voiceexp-phase1/envs/venv-w2v (no se toca el venv MIMI ni venv-asr/venv-aux).
+# El lock real se guarda con `pip freeze` en el run ($R/environment/pip-freeze-w2v.txt), como el entorno auxiliar.
+# torch 2.6.0 (CUDA 12.4; vale con el driver de la L4) y no 2.5.1: el modelo solo se publica como pytorch_model.bin
+# (pickle) y torch <= 2.5.1 tiene CVE-2025-32434 en torch.load incluso con weights_only=True. transformers 4.49.0 se
+# publicó después de torch 2.6.0; las versiones recientes de transformers exigen torch >= 2.6 para cargar .bin.
+# Sin pyctcdecode ni kenlm: la decodificación es CTC voraz, sin el modelo de lenguaje del repositorio.
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+transformers==4.49.0
+tokenizers==0.21.0
+safetensors==0.5.2
+huggingface_hub==0.28.1
+numpy==2.2.6
+soundfile==0.14.0
+soxr==1.1.0

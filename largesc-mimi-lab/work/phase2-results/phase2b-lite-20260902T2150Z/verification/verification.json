@@ -1,0 +1,76 @@
+{
+  "kind": "phase2b-lite-verification",
+  "created_utc": "2026-09-02T22:32:25Z",
+  "all_passed": true,
+  "gates": [
+    {
+      "name": "masks_hash_consistent",
+      "passed": true,
+      "details": {
+        "masks_sha256": "48e1c066f173efce183acfca0e35366da69c92bb7ed5ca4493b9ea548e881104"
+      }
+    },
+    {
+      "name": "gate_G0_clean_bit_exact",
+      "passed": true,
+      "details": {
+        "samples": 100
+      }
+    },
+    {
+      "name": "remote_sha256sums_non_wav_verified",
+      "passed": true,
+      "details": {
+        "ok": 75,
+        "bad": 0,
+        "missing": 0,
+        "wav_entries_listed_not_checked_locally": 9000
+      }
+    },
+    {
+      "name": "asr_coverage_complete",
+      "passed": true,
+      "details": {
+        "jobs": 8400,
+        "asr_rows": 8400
+      }
+    },
+    {
+      "name": "jobs_match_plan",
+      "passed": true,
+      "details": {
+        "expected": 8400,
+        "jobs": 8400
+      }
+    },
+    {
+      "name": "policy_frozen_hash_intact",
+      "passed": true,
+      "details": {
+        "sha256": "a67abb6ba0480fc70ee6c56e08a1dd5bacbcb8c40a065a3c1bcc40c5a77ae25e"
+      }
+    },
+    {
+      "name": "evaluation_used_same_inputs",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "evaluation_no_missing_rows",
+      "passed": true,
+      "details": {
+        "rows": 10010,
+        "missing": 0
+      }
+    },
+    {
+      "name": "asr_determinism_spot",
+      "passed": true,
+      "details": {
+        "jobs": 10,
+        "identical_3_reps": 10,
+        "lossy_vs_spot_identical": 10
+      }
+    }
+  ]
+}

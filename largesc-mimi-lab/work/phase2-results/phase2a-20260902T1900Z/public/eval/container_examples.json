@@ -1,0 +1,312 @@
+{
+  "kind": "phase2a-token-packing",
+  "spec": {
+    "name": "MIMI-LAYERED-v1",
+    "version": 1,
+    "from_mimi": [
+      "frame_rate 12.5 Hz (frame_size 1920 @ 24 kHz)",
+      "cardinalidad 2048 → 11 bits por índice",
+      "8 codebooks residuales; el prefijo de K capas es decodificable"
+    ],
+    "experimental_convention": [
+      "cabecera de 32 bytes big-endian",
+      "índices empaquetados a 11 bits MSB-first, orden frame-mayor (frame t: capas first..last), relleno a byte",
+      "CRC32 (zlib) del payload",
+      "mensajes de feedback de 16 bytes (accept/request) con CRC32",
+      "etapas K=2 (capas 1-2), K=4 (capas 3-4), K=8 (capas 5-8): nunca se retransmiten capas anteriores"
+    ],
+    "not_included": [
+      "FEC",
+      "pérdidas",
+      "cifrado",
+      "cabeceras de transporte RTP/UDP/IP"
+    ],
+    "header_layout": ">4sBBIHBBIIBBII = magic, version, flags, sample_rate, frame_size, bits, total_codebooks, n_frames, segment_id, layer_first, layer_last, payload_len, crc32"
+  },
+  "header_bytes": 32,
+  "feedback_bytes": 16,
+  "rows": [
+    {
+      "sample_id": "minds-60265d40c7abb7f83213812a",
+      "codes_file": "work\\phase1-results\\phase1-20260902T1630Z\\run\\variants\\minds-60265d40c7abb7f83213812a\\mimi_codes8.npy",
+      "codes_sha256": "53f28e82d793d0d0a008c674fb9a4187ea5fdc47d1d4adec062b6a07f272454a",
+      "shape": [
+        8,
+        44
+      ],
+      "dtype": "int64",
+      "duration_seconds": 3.498625,
+      "incremental": {
+        "2": {
+          "final_k": 2,
+          "n_frames": 44,
+          "messages": 1,
+          "feedback_messages": 1,
+          "raw_token_bits": 968,
+          "payload_bytes": 121,
+          "header_bytes": 32,
+          "feedback_bytes": 16,
+          "duration_seconds": 3.498625,
+          "total_bytes": 169,
+          "total_bits": 1352,
+          "effective_bps": 386.4375290292615,
+          "raw_token_bps": 276.68012433456,
+          "overhead_bytes": 48,
+          "overhead_fraction": 0.28402366863905326,
+          "message_bytes": [
+            153
+          ],
+          "message_sha256": [
+            "37bab1a7881f3e61f5ae15d88c1c18ad98199be57941611e073c7bbb98147f17"
+          ]
+        },
+        "4": {
+          "final_k": 4,
+          "n_frames": 44,
+          "messages": 2,
+          "feedback_messages": 2,
+          "raw_token_bits": 1936,
+          "payload_bytes": 242,
+          "header_bytes": 64,
+          "feedback_bytes": 32,
+          "duration_seconds": 3.498625,
+          "total_bytes": 338,
+          "total_bits": 2704,
+          "effective_bps": 772.875058058523,
+          "raw_token_bps": 553.36024866912,
+          "overhead_bytes": 96,
+          "overhead_fraction": 0.28402366863905326,
+          "message_bytes": [
+            153,
+            153
+          ],
+          "message_sha256": [
+            "37bab1a7881f3e61f5ae15d88c1c18ad98199be57941611e073c7bbb98147f17",
+            "5163352fa2f06e3e67ade12c1272b70fa92a6bfbcc5f57113211bfbcade8eb59"
+          ]
+        },
+        "8": {
+          "final_k": 8,
+          "n_frames": 44,
+          "messages": 3,
+          "feedback_messages": 3,
+          "raw_token_bits": 3872,
+          "payload_bytes": 484,
+          "header_bytes": 96,
+          "feedback_bytes": 48,
+          "duration_seconds": 3.498625,
+          "total_bytes": 628,
+          "total_bits": 5024,
+          "effective_bps": 1435.9927114223444,
+          "raw_token_bps": 1106.72049733824,
+          "overhead_bytes": 144,
+          "overhead_fraction": 0.22929936305732485,
+          "message_bytes": [
+            153,
+            153,
+            274
+          ],
+          "message_sha256": [
+            "37bab1a7881f3e61f5ae15d88c1c18ad98199be57941611e073c7bbb98147f17",
+            "5163352fa2f06e3e67ade12c1272b70fa92a6bfbcc5f57113211bfbcade8eb59",
+            "7e769f3d1dcb3408179830a5b3f7d5985461602b19470e2022d229ea1bc2a3d5"
+          ]
+        }
+      },
+      "fixed": {
+        "2": {
+          "final_k": 2,
+          "n_frames": 44,
+          "messages": 1,
+          "feedback_messages": 0,
+          "raw_token_bits": 968,
+          "payload_bytes": 121,
+          "header_bytes": 32,
+          "feedback_bytes": 0,
+          "duration_seconds": 3.498625,
+          "total_bytes": 153,
+          "total_bits": 1224,
+          "effective_bps": 349.851727464361,
+          "raw_token_bps": 276.68012433456,
+          "overhead_bytes": 32,
+          "overhead_fraction": 0.20915032679738563
+        },
+        "4": {
+          "final_k": 4,
+          "n_frames": 44,
+          "messages": 1,
+          "feedback_messages": 0,
+          "raw_token_bits": 1936,
+          "payload_bytes": 242,
+          "header_bytes": 32,
+          "feedback_bytes": 0,
+          "duration_seconds": 3.498625,
+          "total_bytes": 274,
+          "total_bits": 2192,
+          "effective_bps": 626.531851798921,
+          "raw_token_bps": 553.36024866912,
+          "overhead_bytes": 32,
+          "overhead_fraction": 0.11678832116788321
+        },
+        "8": {
+          "final_k": 8,
+          "n_frames": 44,
+          "messages": 1,
+          "feedback_messages": 0,
+          "raw_token_bits": 3872,
+          "payload_bytes": 484,
+          "header_bytes": 32,
+          "feedback_bytes": 0,
+          "duration_seconds": 3.498625,
+          "total_bytes": 516,
+          "total_bits": 4128,
+          "effective_bps": 1179.892100468041,
+          "raw_token_bps": 1106.72049733824,
+          "overhead_bytes": 32,
+          "overhead_fraction": 0.06201550387596899
+        }
+      }
+    },
+    {
+      "sample_id": "fleurs-01526",
+      "codes_file": "work\\phase1-results\\phase1-20260902T1630Z\\run\\variants\\fleurs-01526\\mimi_codes8.npy",
+      "codes_sha256": "a44c428e742bec3e31cb446f515b1924078417049f4eefdeb3dc677617443b49",
+      "shape": [
+        8,
+        165
+      ],
+      "dtype": "int64",
+      "duration_seconds": 13.2,
+      "incremental": {
+        "2": {
+          "final_k": 2,
+          "n_frames": 165,
+          "messages": 1,
+          "feedback_messages": 1,
+          "raw_token_bits": 3630,
+          "payload_bytes": 454,
+          "header_bytes": 32,
+          "feedback_bytes": 16,
+          "duration_seconds": 13.2,
+          "total_bytes": 502,
+          "total_bits": 4016,
+          "effective_bps": 304.24242424242425,
+          "raw_token_bps": 275.0,
+          "overhead_bytes": 48,
+          "overhead_fraction": 0.09561752988047809,
+          "message_bytes": [
+            486
+          ],
+          "message_sha256": [
+            "974db265bf2613faf303dccf82cdbb245fe1cdbd9f69dc68c5516cb65ee02468"
+          ]
+        },
+        "4": {
+          "final_k": 4,
+          "n_frames": 165,
+          "messages": 2,
+          "feedback_messages": 2,
+          "raw_token_bits": 7260,
+          "payload_bytes": 908,
+          "header_bytes": 64,
+          "feedback_bytes": 32,
+          "duration_seconds": 13.2,
+          "total_bytes": 1004,
+          "total_bits": 8032,
+          "effective_bps": 608.4848484848485,
+          "raw_token_bps": 550.0,
+          "overhead_bytes": 96,
+          "overhead_fraction": 0.09561752988047809,
+          "message_bytes": [
+            486,
+            486
+          ],
+          "message_sha256": [
+            "974db265bf2613faf303dccf82cdbb245fe1cdbd9f69dc68c5516cb65ee02468",
+            "0ec1bc4fb422cf69c374d06972b5edee80e3d42b7f2e87c8303f1cd49f00b4e3"
+          ]
+        },
+        "8": {
+          "final_k": 8,
+          "n_frames": 165,
+          "messages": 3,
+          "feedback_messages": 3,
+          "raw_token_bits": 14520,
+          "payload_bytes": 1816,
+          "header_bytes": 96,
+          "feedback_bytes": 48,
+          "duration_seconds": 13.2,
+          "total_bytes": 1960,
+          "total_bits": 15680,
+          "effective_bps": 1187.878787878788,
+          "raw_token_bps": 1100.0,
+          "overhead_bytes": 144,
+          "overhead_fraction": 0.07346938775510205,
+          "message_bytes": [
+            486,
+            486,
+            940
+          ],
+          "message_sha256": [
+            "974db265bf2613faf303dccf82cdbb245fe1cdbd9f69dc68c5516cb65ee02468",
+            "0ec1bc4fb422cf69c374d06972b5edee80e3d42b7f2e87c8303f1cd49f00b4e3",
+            "79182e6f8c6741ec9ce2b4dc09072aac91637509c20be68b62953638cbcad664"
+          ]
+        }
+      },
+      "fixed": {
+        "2": {
+          "final_k": 2,
+          "n_frames": 165,
+          "messages": 1,
+          "feedback_messages": 0,
+          "raw_token_bits": 3630,
+          "payload_bytes": 454,
+          "header_bytes": 32,
+          "feedback_bytes": 0,
+          "duration_seconds": 13.2,
+          "total_bytes": 486,
+          "total_bits": 3888,
+          "effective_bps": 294.54545454545456,
+          "raw_token_bps": 275.0,
+          "overhead_bytes": 32,
+          "overhead_fraction": 0.06584362139917696
+        },
+        "4": {
+          "final_k": 4,
+          "n_frames": 165,
+          "messages": 1,
+          "feedback_messages": 0,
+          "raw_token_bits": 7260,
+          "payload_bytes": 908,
+          "header_bytes": 32,
+          "feedback_bytes": 0,
+          "duration_seconds": 13.2,
+          "total_bytes": 940,
+          "total_bits": 7520,
+          "effective_bps": 569.6969696969697,
+          "raw_token_bps": 550.0,
+          "overhead_bytes": 32,
+          "overhead_fraction": 0.03404255319148936
+        },
+        "8": {
+          "final_k": 8,
+          "n_frames": 165,
+          "messages": 1,
+          "feedback_messages": 0,
+          "raw_token_bits": 14520,
+          "payload_bytes": 1815,
+          "header_bytes": 32,
+          "feedback_bytes": 0,
+          "duration_seconds": 13.2,
+          "total_bytes": 1847,
+          "total_bits": 14776,
+          "effective_bps": 1119.3939393939395,
+          "raw_token_bps": 1100.0,
+          "overhead_bytes": 32,
+          "overhead_fraction": 0.017325392528424473
+        }
+      }
+    }
+  ]
+}

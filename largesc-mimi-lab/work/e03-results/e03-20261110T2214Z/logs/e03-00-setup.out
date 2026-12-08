@@ -1,0 +1,34 @@
+utc=2026-11-10T22:19:37Z RUN_ID=e03-20261110T2214Z R=/root/voiceexp-e03/e03-20261110T2214Z
+libres_GB=153 (mínimo 60)
+pkg.tgz 66396da41992c1ce65cdd46c89e90c2a973aad0d2ecfbf1a122fd0bd89d3c6ce
+=== hashes congelados de E01 y del anexo 01 (no deben cambiar)
+E01 OK
+=== hashes de E03
+E03 OK (28 ficheros de código)
+=== guiones remotos a /root/voiceexp-e03/e03-20261110T2214Z/driver (el encadenador los ejecuta desde ahí)
+e03-00-setup.sh
+e03-10-w2v-env.sh
+e03-20-generate.sh
+e03-30-asr.sh
+e03-35-es-clean.sh
+e03-40-w2v-asr.sh
+e03-50-package.sh
+e03-90-chain.sh
+=== entorno
+ok /root/voiceexp-phase1/envs/venv-aux/bin/python
+ok /opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/bin/python
+ok /root/voiceexp-phase1/envs/venv-asr/bin/python
+ok venv-w2v (se comprueba en A0)
+name, memory.total [MiB], memory.used [MiB], driver_version
+NVIDIA L4, 23034 MiB, 0 MiB, 595.91.07
+=== run de E01 (solo lectura; paso condicional de capas en limpio)
+E01 SHA256SUMS bc2176e5d0fab2cdc1f84baa8baae6c78d7a12ccfdedd74661ecd4f1e9ee9f9c
+WAV mimi_k2=337 mimi_k4=337
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       291G  139G  153G  48% /
+SETUP_OK 22:19:37
+
+=== EXIT ===
+EXIT=0
+=== STDERR (tail) ===
+

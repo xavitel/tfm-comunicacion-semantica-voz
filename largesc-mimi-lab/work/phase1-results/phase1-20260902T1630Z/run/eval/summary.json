@@ -1,0 +1,4839 @@
+{
+  "kind": "phase1-campaign-summary",
+  "title": "Benchmark de preservación lingüística y semántica en canal limpio (Fase 1)",
+  "scope_note": "Evaluación orientada a tarea de cuánta información lingüística y de intención queda disponible en distintos puntos de la representación jerárquica de MIMI, con Opus CBR como control clásico y canal limpio. No constituye por sí sola un sistema completo de comunicación semántica.",
+  "created_utc": "2026-09-02T17:28:30Z",
+  "asr_files": [
+    "asr/campaign.jsonl"
+  ],
+  "model_sha256": "323d814753966d678ea09a75e130a51807996b860a352bf73800d7cdaf2ddc1b",
+  "counts": {
+    "eval_samples": 100,
+    "fleurs": 30,
+    "minds14": 70,
+    "pairs": 800,
+    "pairs_reps_complete": 800,
+    "long_rows": 2400
+  },
+  "gates": {
+    "gate1": {
+      "name": "gate1_reference_text_to_classifier",
+      "value": 0.9882352941176471,
+      "threshold": 0.8,
+      "passed": true,
+      "description": "Accuracy de intención sobre texto de referencia del dataset (validación, no evaluación) → clasificador"
+    },
+    "gate2": {
+      "name": "gate2_validation_original_audio_asr_to_classifier",
+      "value": 1.0,
+      "threshold": 0.75,
+      "passed": true,
+      "description": "Accuracy de intención sobre audio original canónico de validación → ASR (3 rep., voto mayoritario; inestable ⇒ incorrecto) → clasificador"
+    },
+    "both_passed": true
+  },
+  "aggregates": {
+    "fleurs": {
+      "n": 30,
+      "conditions": {
+        "original": {
+          "condition": "original",
+          "family": "reference",
+          "rate_kind": null,
+          "nominal_bps": null,
+          "label": "referencia canónica sin códec",
+          "n": 30,
+          "wer": {
+            "n": 30,
+            "mean": 0.030521223965621246,
+            "median": 0.0,
+            "std": 0.05702800624915008,
+            "min": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p75": 0.04908906882591093,
+            "p90": 0.10153846153846156,
+            "max": 0.20833333333333334,
+            "mean_ci95": {
+              "estimate": 0.030521223965621246,
+              "ci_low": 0.010900831029704119,
+              "ci_high": 0.053037370683221695,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.05702800624915008,
+              "median": 0.0
+            },
+            "median_ci95": {
+              "estimate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.05702800624915008,
+              "median": 0.0
+            }
+          },
+          "wer_clipped_at_1": {
+            "n": 30,
+            "mean": 0.030521223965621246,
+            "median": 0.0,
+            "std": 0.05702800624915008,
+            "min": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p75": 0.04908906882591093,
+            "p90": 0.10153846153846156,
+            "max": 0.20833333333333334,
+            "mean_ci95": {
+              "estimate": 0.030521223965621246,
+              "ci_low": 0.010900831029704119,
+              "ci_high": 0.053037370683221695,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.05702800624915008,
+              "median": 0.0
+            },
+            "note": "WER acotado a 1 por audio (las alucinaciones del ASR generan inserciones con WER > 1); métrica secundaria"
+          },
+          "cer": {
+            "n": 30,
+            "mean": 0.013778106934405007,
+            "median": 0.0,
+            "std": 0.03547858470397902,
+            "min": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p75": 0.0057692307692307696,
+            "p90": 0.04404372605811456,
+            "max": 0.14634146341463414,
+            "mean_ci95": {
+              "estimate": 0.013778106934405007,
+              "ci_low": 0.0026308605095012863,
+              "ci_high": 0.02820628862583799,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.03547858470397902,
+              "median": 0.0
+            },
+            "median_ci95": {
+              "estimate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.03547858470397902,
+              "median": 0.0
+            }
+          },
+          "wer_paired_delta_vs_original": {
+            "estimate": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n": 30,
+            "n_boot": 2000,
+            "std": 0.0,
+            "median": 0.0,
+            "direction": "condición − original"
+          },
+          "cer_paired_delta_vs_original": {
+            "estimate": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n": 30,
+            "n_boot": 2000,
+            "std": 0.0,
+            "median": 0.0,
+            "direction": "condición − original"
+          },
+          "fraction_wer_ge_1": 0.0,
+          "fraction_identical_asr_outputs": 1.0,
+          "wer_rep_range_mean": 0.0,
+          "n_empty_transcripts": 0,
+          "reps_complete_all": true,
+          "payload_bps_measured_mean": null,
+          "si_sdr_db_diagnostic_mean": 229.31558914844055,
+          "encode_seconds_mean": null,
+          "decode_seconds_mean": null,
+          "rtf_file_level_mean": null,
+          "by_gender": {
+            "female": {
+              "n": 15,
+              "wer_mean": 0.04238239830345093
+            },
+            "male": {
+              "n": 15,
+              "wer_mean": 0.018660049627791563
+            }
+          }
+        },
+        "mimi_k1": {
+          "condition": "mimi_k1",
+          "family": "mimi",
+          "codebooks": 1,
+          "rate_kind": "tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión",
+          "nominal_bps": 137.5,
+          "label": "MIMI K=1",
+          "n": 30,
+          "wer": {
+            "n": 30,
+            "mean": 1.7313704901015563,
+            "median": 1.0,
+            "std": 2.732975140493167,
+            "min": 0.25,
+            "p10": 0.7666666666666667,
+            "p25": 0.9616666666666667,
+            "p75": 1.0241935483870968,
+            "p90": 2.313043478260874,
+            "max": 14.733333333333333,
+            "mean_ci95": {
+              "estimate": 1.7313704901015563,
+              "ci_low": 0.966765144517967,
+              "ci_high": 2.8438036081470863,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 2.732975140493167,
+              "median": 1.0
+            },
+            "median_ci95": {
+              "estimate": 1.0,
+              "ci_low": 0.9833333333333334,
+              "ci_high": 1.0,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 2.732975140493167,
+              "median": 1.0
+            }
+          },
+          "wer_clipped_at_1": {
+            "n": 30,
+            "mean": 0.9268270248270247,
+            "median": 1.0,
+            "std": 0.16663224311455027,
+            "min": 0.25,
+            "p10": 0.7666666666666667,
+            "p25": 0.9616666666666667,
+            "p75": 1.0,
+            "p90": 1.0,
+            "max": 1.0,
+            "mean_ci95": {
+              "estimate": 0.9268270248270247,
+              "ci_low": 0.8612559320309321,
+              "ci_high": 0.9792386243386243,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.16663224311455027,
+              "median": 1.0
+            },
+            "note": "WER acotado a 1 por audio (las alucinaciones del ASR generan inserciones con WER > 1); métrica secundaria"
+          },
+          "cer": {
+            "n": 30,
+            "mean": 1.1941793442386808,
+            "median": 0.877373417721519,
+            "std": 1.4573127229476321,
+            "min": 0.1,
+            "p10": 0.48848484848484847,
+            "p25": 0.6907107670654469,
+            "p75": 0.9427539663746152,
+            "p90": 1.3959014606496642,
+            "max": 7.75,
+            "mean_ci95": {
+              "estimate": 1.1941793442386808,
+              "ci_low": 0.7811925350356463,
+              "ci_high": 1.7760239673789704,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 1.4573127229476321,
+              "median": 0.877373417721519
+            },
+            "median_ci95": {
+              "estimate": 0.877373417721519,
+              "ci_low": 0.7643288084464555,
+              "ci_high": 0.9381818181818182,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 1.4573127229476321,
+              "median": 0.877373417721519
+            }
+          },
+          "wer_paired_delta_vs_original": {
+            "estimate": 1.700849266135935,
+            "ci_low": 0.9318914370897605,
+            "ci_high": 2.8197977160129053,
+            "n": 30,
+            "n_boot": 2000,
+            "std": 2.74259956906492,
+            "median": 0.9838709677419355,
+            "direction": "condición − original"
+          },
+          "cer_paired_delta_vs_original": {
+            "estimate": 1.1804012373042758,
+            "ci_low": 0.7613373176822364,
+            "ci_high": 1.7686072821486105,
+            "n": 30,
+            "n_boot": 2000,
+            "std": 1.4610665959922526,
+            "median": 0.8658255116171718,
+            "direction": "condición − original"
+          },
+          "fraction_wer_ge_1": 0.6666666666666666,
+          "fraction_identical_asr_outputs": 1.0,
+          "wer_rep_range_mean": 0.0,
+          "n_empty_transcripts": 0,
+          "reps_complete_all": true,
+          "payload_bps_measured_mean": null,
+          "si_sdr_db_diagnostic_mean": -45.84733294040345,
+          "encode_seconds_mean": 0.06358971940020032,
+          "decode_seconds_mean": 0.02621726649958873,
+          "rtf_file_level_mean": 0.008174235999392961,
+          "by_gender": {
+            "female": {
+              "n": 15,
+              "wer_mean": 1.8225142450142449
+            },
+            "male": {
+              "n": 15,
+              "wer_mean": 1.640226735188867
+            }
+          }
+        },
+        "mimi_k2": {
+          "condition": "mimi_k2",
+          "family": "mimi",
+          "codebooks": 2,
+          "rate_kind": "tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión",
+          "nominal_bps": 275.0,
+          "label": "MIMI K=2",
+          "n": 30,
+          "wer": {
+            "n": 30,
+            "mean": 0.39967831013030247,
+            "median": 0.375,
+            "std": 0.2365941402025639,
+            "min": 0.045454545454545456,
+            "p10": 0.147,
+            "p25": 0.2134502923976608,
+            "p75": 0.519047619047619,
+            "p90": 0.6503529411764707,
+            "max": 1.0,
+            "mean_ci95": {
+              "estimate": 0.39967831013030247,
+              "ci_low": 0.31886028539294137,
+              "ci_high": 0.4841164874531957,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.2365941402025639,
+              "median": 0.375
+            },
+            "median_ci95": {
+              "estimate": 0.375,
+              "ci_low": 0.2866666666666666,
+              "ci_high": 0.47017543859649125,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.2365941402025639,
+              "median": 0.375
+            }
+          },
+          "wer_clipped_at_1": {
+            "n": 30,
+            "mean": 0.39967831013030247,
+            "median": 0.375,
+            "std": 0.2365941402025639,
+            "min": 0.045454545454545456,
+            "p10": 0.147,
+            "p25": 0.2134502923976608,
+            "p75": 0.519047619047619,
+            "p90": 0.6503529411764707,
+            "max": 1.0,
+            "mean_ci95": {
+              "estimate": 0.39967831013030247,
+              "ci_low": 0.31886028539294137,
+              "ci_high": 0.4841164874531957,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.2365941402025639,
+              "median": 0.375
+            },
+            "note": "WER acotado a 1 por audio (las alucinaciones del ASR generan inserciones con WER > 1); métrica secundaria"
+          },
+          "cer": {
+            "n": 30,
+            "mean": 0.23362087758199435,
+            "median": 0.19090909090909092,
+            "std": 0.22418531441635378,
+            "min": 0.01639344262295082,
+            "p10": 0.05032374100719424,
+            "p25": 0.0788370253164557,
+            "p75": 0.30040123456790124,
+            "p90": 0.3907766990291264,
+            "max": 0.9402985074626866,
+            "mean_ci95": {
+              "estimate": 0.23362087758199435,
+              "ci_low": 0.16037123787451812,
+              "ci_high": 0.3211290621739866,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.22418531441635378,
+              "median": 0.19090909090909092
+            },
+            "median_ci95": {
+              "estimate": 0.19090909090909092,
+              "ci_low": 0.10204081632653061,
+              "ci_high": 0.24431818181818182,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.22418531441635378,
+              "median": 0.19090909090909092
+            }
+          },
+          "wer_paired_delta_vs_original": {
+            "estimate": 0.36915708616468124,
+            "ci_low": 0.2849040674987719,
+            "ci_high": 0.4550296900041295,
+            "n": 30,
+            "n_boot": 2000,
+            "std": 0.2412224108170481,
+            "median": 0.34523809523809523,
+            "direction": "condición − original"
+          },
+          "cer_paired_delta_vs_original": {
+            "estimate": 0.2198427706475893,
+            "ci_low": 0.14757814977880987,
+            "ci_high": 0.3064208519017314,
+            "n": 30,
+            "n_boot": 2000,
+            "std": 0.22417597783876658,
+            "median": 0.17352092352092352,
+            "direction": "condición − original"
+          },
+          "fraction_wer_ge_1": 0.06666666666666667,
+          "fraction_identical_asr_outputs": 1.0,
+          "wer_rep_range_mean": 0.0,
+          "n_empty_transcripts": 0,
+          "reps_complete_all": true,
+          "payload_bps_measured_mean": null,
+          "si_sdr_db_diagnostic_mean": -25.475829903223943,
+          "encode_seconds_mean": 0.06358971940020032,
+          "decode_seconds_mean": 0.021567121466857013,
+          "rtf_file_level_mean": 0.0077040231716243345,
+          "by_gender": {
+            "female": {
+              "n": 15,
+              "wer_mean": 0.41887483666431036
+            },
+            "male": {
+              "n": 15,
+              "wer_mean": 0.38048178359629464
+            }
+          }
+        },
+        "mimi_k4": {
+          "condition": "mimi_k4",
+          "family": "mimi",
+          "codebooks": 4,
+          "rate_kind": "tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión",
+          "nominal_bps": 550.0,
+          "label": "MIMI K=4",
+          "n": 30,
+          "wer": {
+            "n": 30,
+            "mean": 0.126540457627875,
+            "median": 0.1105476673427992,
+            "std": 0.11255266689256087,
+            "min": 0.0,
+            "p10": 0.0,
+            "p25": 0.042735042735042736,
+            "p75": 0.16666666666666666,
+            "p90": 0.2883928571428572,
+            "max": 0.43333333333333335,
+            "mean_ci95": {
+              "estimate": 0.126540457627875,
+              "ci_low": 0.08831827209000666,
+              "ci_high": 0.1680257359357477,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.11255266689256087,
+              "median": 0.1105476673427992
+            },
+            "median_ci95": {
+              "estimate": 0.1105476673427992,
+              "ci_low": 0.06458333333333333,
+              "ci_high": 0.16333333333333333,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.11255266689256087,
+              "median": 0.1105476673427992
+            }
+          },
+          "wer_clipped_at_1": {
+            "n": 30,
+            "mean": 0.126540457627875,
+            "median": 0.1105476673427992,
+            "std": 0.11255266689256087,
+            "min": 0.0,
+            "p10": 0.0,
+            "p25": 0.042735042735042736,
+            "p75": 0.16666666666666666,
+            "p90": 0.2883928571428572,
+            "max": 0.43333333333333335,
+            "mean_ci95": {
+              "estimate": 0.126540457627875,
+              "ci_low": 0.08831827209000666,
+              "ci_high": 0.1680257359357477,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.11255266689256087,
+              "median": 0.1105476673427992
+            },
+            "note": "WER acotado a 1 por audio (las alucinaciones del ASR generan inserciones con WER > 1); métrica secundaria"
+          },
+          "cer": {
+            "n": 30,
+            "mean": 0.05818425414845326,
+            "median": 0.0469991173874669,
+            "std": 0.056918270744941823,
+            "min": 0.0,
+            "p10": 0.0,
+            "p25": 0.014717425431711145,
+            "p75": 0.08158460013218771,
+            "p90": 0.14761640798226164,
+            "max": 0.18705035971223022,
+            "mean_ci95": {
+              "estimate": 0.05818425414845326,
+              "ci_low": 0.03842984095786,
+              "ci_high": 0.07888209554481045,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.056918270744941823,
+              "median": 0.0469991173874669
+            },
+            "median_ci95": {
+              "estimate": 0.0469991173874669,
+              "ci_low": 0.0231370459188205,
+              "ci_high": 0.057522935779816514,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.056918270744941823,
+              "median": 0.0469991173874669
+            }
+          },
+          "wer_paired_delta_vs_original": {
+            "estimate": 0.09601923366225379,
+            "ci_low": 0.06460945575520809,
+            "ci_high": 0.13104055015947147,
+            "n": 30,
+            "n_boot": 2000,
+            "std": 0.0945775864424068,
+            "median": 0.07738095238095238,
+            "direction": "condición − original"
+          },
+          "cer_paired_delta_vs_original": {
+            "estimate": 0.044406147214048244,
+            "ci_low": 0.028883396939633918,
+            "ci_high": 0.06104561580861619,
+            "n": 30,
+            "n_boot": 2000,
+            "std": 0.04492514977438247,
+            "median": 0.033712121212121214,
+            "direction": "condición − original"
+          },
+          "fraction_wer_ge_1": 0.0,
+          "fraction_identical_asr_outputs": 1.0,
+          "wer_rep_range_mean": 0.0,
+          "n_empty_transcripts": 0,
+          "reps_complete_all": true,
+          "payload_bps_measured_mean": null,
+          "si_sdr_db_diagnostic_mean": -2.726965229624968,
+          "encode_seconds_mean": 0.06358971940020032,
+          "decode_seconds_mean": 0.021633191466510954,
+          "rtf_file_level_mean": 0.0077106557491852575,
+          "by_gender": {
+            "female": {
+              "n": 15,
+              "wer_mean": 0.12297511942248786
+            },
+            "male": {
+              "n": 15,
+              "wer_mean": 0.13010579583326218
+            }
+          }
+        },
+        "mimi_k8": {
+          "condition": "mimi_k8",
+          "family": "mimi",
+          "codebooks": 8,
+          "rate_kind": "tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión",
+          "nominal_bps": 1100.0,
+          "label": "MIMI K=8",
+          "n": 30,
+          "wer": {
+            "n": 30,
+            "mean": 0.05270686215931965,
+            "median": 0.02982456140350877,
+            "std": 0.06389900287826725,
+            "min": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p75": 0.08173076923076923,
+            "p90": 0.154251012145749,
+            "max": 0.20833333333333334,
+            "mean_ci95": {
+              "estimate": 0.05270686215931965,
+              "ci_low": 0.030343142226100635,
+              "ci_high": 0.07713723343107716,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.06389900287826725,
+              "median": 0.02982456140350877
+            },
+            "median_ci95": {
+              "estimate": 0.02982456140350877,
+              "ci_low": 0.0,
+              "ci_high": 0.067816091954023,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.06389900287826725,
+              "median": 0.02982456140350877
+            }
+          },
+          "wer_clipped_at_1": {
+            "n": 30,
+            "mean": 0.05270686215931965,
+            "median": 0.02982456140350877,
+            "std": 0.06389900287826725,
+            "min": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p75": 0.08173076923076923,
+            "p90": 0.154251012145749,
+            "max": 0.20833333333333334,
+            "mean_ci95": {
+              "estimate": 0.05270686215931965,
+              "ci_low": 0.030343142226100635,
+              "ci_high": 0.07713723343107716,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.06389900287826725,
+              "median": 0.02982456140350877
+            },
+            "note": "WER acotado a 1 por audio (las alucinaciones del ASR generan inserciones con WER > 1); métrica secundaria"
+          },
+          "cer": {
+            "n": 30,
+            "mean": 0.023864319246029893,
+            "median": 0.0056179775280898875,
+            "std": 0.038112504058599554,
+            "min": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p75": 0.02846346775790377,
+            "p90": 0.06713414078863494,
+            "max": 0.14634146341463414,
+            "mean_ci95": {
+              "estimate": 0.023864319246029893,
+              "ci_low": 0.011144658323039038,
+              "ci_high": 0.038228668699139795,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.038112504058599554,
+              "median": 0.0056179775280898875
+            },
+            "median_ci95": {
+              "estimate": 0.0056179775280898875,
+              "ci_low": 0.0,
+              "ci_high": 0.01987179487179487,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.038112504058599554,
+              "median": 0.0056179775280898875
+            }
+          },
+          "wer_paired_delta_vs_original": {
+            "estimate": 0.0221856381936984,
+            "ci_low": 0.010106865721997302,
+            "ci_high": 0.03699031786067388,
+            "n": 30,
+            "n_boot": 2000,
+            "std": 0.03796963445631285,
+            "median": 0.0,
+            "direction": "condición − original"
+          },
+          "cer_paired_delta_vs_original": {
+            "estimate": 0.010086212311624885,
+            "ci_low": 0.0038210056961662463,
+            "ci_high": 0.018138870480594916,
+            "n": 30,
+            "n_boot": 2000,
+            "std": 0.019992586242622783,
+            "median": 0.0,
+            "direction": "condición − original"
+          },
+          "fraction_wer_ge_1": 0.0,
+          "fraction_identical_asr_outputs": 1.0,
+          "wer_rep_range_mean": 0.0,
+          "n_empty_transcripts": 0,
+          "reps_complete_all": true,
+          "payload_bps_measured_mean": null,
+          "si_sdr_db_diagnostic_mean": 3.9601652331142136,
+          "encode_seconds_mean": 0.06358971940020032,
+          "decode_seconds_mean": 0.021792472266497498,
+          "rtf_file_level_mean": 0.007727898704859894,
+          "by_gender": {
+            "female": {
+              "n": 15,
+              "wer_mean": 0.058630711393869286
+            },
+            "male": {
+              "n": 15,
+              "wer_mean": 0.046783012924770016
+            }
+          }
+        },
+        "opus_6k": {
+          "condition": "opus_6k",
+          "family": "opus",
+          "bitrate_requested_bps": 6000,
+          "rate_kind": "bitrate CBR solicitado a libopus (payload; sin cabeceras RTP/UDP/IP)",
+          "nominal_bps": 6000.0,
+          "label": "Opus CBR 6 kbit/s",
+          "n": 30,
+          "wer": {
+            "n": 30,
+            "mean": 0.05380353643872319,
+            "median": 0.035897435897435895,
+            "std": 0.061126094882719736,
+            "min": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p75": 0.10238486842105263,
+            "p90": 0.12133333333333335,
+            "max": 0.20833333333333334,
+            "mean_ci95": {
+              "estimate": 0.05380353643872319,
+              "ci_low": 0.0333663705964852,
+              "ci_high": 0.0753933466893887,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.061126094882719736,
+              "median": 0.035897435897435895
+            },
+            "median_ci95": {
+              "estimate": 0.035897435897435895,
+              "ci_low": 0.0,
+              "ci_high": 0.07738095238095238,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.061126094882719736,
+              "median": 0.035897435897435895
+            }
+          },
+          "wer_clipped_at_1": {
+            "n": 30,
+            "mean": 0.05380353643872319,
+            "median": 0.035897435897435895,
+            "std": 0.061126094882719736,
+            "min": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p75": 0.10238486842105263,
+            "p90": 0.12133333333333335,
+            "max": 0.20833333333333334,
+            "mean_ci95": {
+              "estimate": 0.05380353643872319,
+              "ci_low": 0.0333663705964852,
+              "ci_high": 0.0753933466893887,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.061126094882719736,
+              "median": 0.035897435897435895
+            },
+            "note": "WER acotado a 1 por audio (las alucinaciones del ASR generan inserciones con WER > 1); métrica secundaria"
+          },
+          "cer": {
+            "n": 30,
+            "mean": 0.023223874497214695,
+            "median": 0.007010710808179162,
+            "std": 0.037033760590774824,
+            "min": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p75": 0.02893955747436589,
+            "p90": 0.05920596855848657,
+            "max": 0.14634146341463414,
+            "mean_ci95": {
+              "estimate": 0.023223874497214695,
+              "ci_low": 0.011280712635220376,
+              "ci_high": 0.03717847263071761,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.037033760590774824,
+              "median": 0.007010710808179162
+            },
+            "median_ci95": {
+              "estimate": 0.007010710808179162,
+              "ci_low": 0.0,
+              "ci_high": 0.01879964695498676,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.037033760590774824,
+              "median": 0.007010710808179162
+            }
+          },
+          "wer_paired_delta_vs_original": {
+            "estimate": 0.023282312473101942,
+            "ci_low": 0.011091194684944685,
+            "ci_high": 0.037914293546365906,
+            "n": 30,
+            "n_boot": 2000,
+            "std": 0.03915989368138373,
+            "median": 0.0,
+            "direction": "condición − original"
+          },
+          "cer_paired_delta_vs_original": {
+            "estimate": 0.009445767562809688,
+            "ci_low": 0.003773574319252792,
+            "ci_high": 0.016657027072966724,
+            "n": 30,
+            "n_boot": 2000,
+            "std": 0.018240076090124173,
+            "median": 0.0,
+            "direction": "condición − original"
+          },
+          "fraction_wer_ge_1": 0.0,
+          "fraction_identical_asr_outputs": 1.0,
+          "wer_rep_range_mean": 0.0,
+          "n_empty_transcripts": 0,
+          "reps_complete_all": true,
+          "payload_bps_measured_mean": 6000.0,
+          "si_sdr_db_diagnostic_mean": -25.53911979767374,
+          "encode_seconds_mean": 0.1867376889999529,
+          "decode_seconds_mean": 0.00896746436671189,
+          "rtf_file_level_mean": 0.017982830801693894,
+          "by_gender": {
+            "female": {
+              "n": 15,
+              "wer_mean": 0.053298577640682895
+            },
+            "male": {
+              "n": 15,
+              "wer_mean": 0.05430849523676348
+            }
+          }
+        },
+        "opus_12k": {
+          "condition": "opus_12k",
+          "family": "opus",
+          "bitrate_requested_bps": 12000,
+          "rate_kind": "bitrate CBR solicitado a libopus (payload; sin cabeceras RTP/UDP/IP)",
+          "nominal_bps": 12000.0,
+          "label": "Opus CBR 12 kbit/s",
+          "n": 30,
+          "wer": {
+            "n": 30,
+            "mean": 0.0320767795211768,
+            "median": 0.0,
+            "std": 0.05639662978667624,
+            "min": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p75": 0.060032894736842105,
+            "p90": 0.08653846153846158,
+            "max": 0.20833333333333334,
+            "mean_ci95": {
+              "estimate": 0.0320767795211768,
+              "ci_low": 0.012460832408253887,
+              "ci_high": 0.05419127827581774,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.05639662978667624,
+              "median": 0.0
+            },
+            "median_ci95": {
+              "estimate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.019230769230769232,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.05639662978667624,
+              "median": 0.0
+            }
+          },
+          "wer_clipped_at_1": {
+            "n": 30,
+            "mean": 0.0320767795211768,
+            "median": 0.0,
+            "std": 0.05639662978667624,
+            "min": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p75": 0.060032894736842105,
+            "p90": 0.08653846153846158,
+            "max": 0.20833333333333334,
+            "mean_ci95": {
+              "estimate": 0.0320767795211768,
+              "ci_low": 0.012460832408253887,
+              "ci_high": 0.05419127827581774,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.05639662978667624,
+              "median": 0.0
+            },
+            "note": "WER acotado a 1 por audio (las alucinaciones del ASR generan inserciones con WER > 1); métrica secundaria"
+          },
+          "cer": {
+            "n": 30,
+            "mean": 0.014580685650652788,
+            "median": 0.0,
+            "std": 0.03531682315660605,
+            "min": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p75": 0.009204630321135176,
+            "p90": 0.03776324395029433,
+            "max": 0.14634146341463414,
+            "mean_ci95": {
+              "estimate": 0.014580685650652788,
+              "ci_low": 0.003532734121326354,
+              "ci_high": 0.029564732891748276,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.03531682315660605,
+              "median": 0.0
+            },
+            "median_ci95": {
+              "estimate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.03531682315660605,
+              "median": 0.0
+            }
+          },
+          "wer_paired_delta_vs_original": {
+            "estimate": 0.0015555555555555555,
+            "ci_low": -0.003333333333333334,
+            "ci_high": 0.008,
+            "n": 30,
+            "n_boot": 2000,
+            "std": 0.016015637313875584,
+            "median": 0.0,
+            "direction": "condición − original"
+          },
+          "cer_paired_delta_vs_original": {
+            "estimate": 0.0008025787162477806,
+            "ci_low": -0.0017082437945747306,
+            "ci_high": 0.0038761717898408545,
+            "n": 30,
+            "n_boot": 2000,
+            "std": 0.007733130396995629,
+            "median": 0.0,
+            "direction": "condición − original"
+          },
+          "fraction_wer_ge_1": 0.0,
+          "fraction_identical_asr_outputs": 1.0,
+          "wer_rep_range_mean": 0.0,
+          "n_empty_transcripts": 0,
+          "reps_complete_all": true,
+          "payload_bps_measured_mean": 12000.0,
+          "si_sdr_db_diagnostic_mean": -25.67981336484122,
+          "encode_seconds_mean": 0.32386275016639654,
+          "decode_seconds_mean": 0.012207173766789007,
+          "rtf_file_level_mean": 0.030658977389616874,
+          "by_gender": {
+            "female": {
+              "n": 15,
+              "wer_mean": 0.04238239830345093
+            },
+            "male": {
+              "n": 15,
+              "wer_mean": 0.021771160738902673
+            }
+          }
+        },
+        "opus_24k": {
+          "condition": "opus_24k",
+          "family": "opus",
+          "bitrate_requested_bps": 24000,
+          "rate_kind": "bitrate CBR solicitado a libopus (payload; sin cabeceras RTP/UDP/IP)",
+          "nominal_bps": 24000.0,
+          "label": "Opus CBR 24 kbit/s",
+          "n": 30,
+          "wer": {
+            "n": 30,
+            "mean": 0.03406508361474406,
+            "median": 0.0,
+            "std": 0.05709628525324158,
+            "min": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p75": 0.060032894736842105,
+            "p90": 0.10153846153846156,
+            "max": 0.20833333333333334,
+            "mean_ci95": {
+              "estimate": 0.03406508361474406,
+              "ci_low": 0.014088593109635129,
+              "ci_high": 0.05625285370166523,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.05709628525324158,
+              "median": 0.0
+            },
+            "median_ci95": {
+              "estimate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.032388663967611336,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.05709628525324158,
+              "median": 0.0
+            }
+          },
+          "wer_clipped_at_1": {
+            "n": 30,
+            "mean": 0.03406508361474406,
+            "median": 0.0,
+            "std": 0.05709628525324158,
+            "min": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p75": 0.060032894736842105,
+            "p90": 0.10153846153846156,
+            "max": 0.20833333333333334,
+            "mean_ci95": {
+              "estimate": 0.03406508361474406,
+              "ci_low": 0.014088593109635129,
+              "ci_high": 0.05625285370166523,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.05709628525324158,
+              "median": 0.0
+            },
+            "note": "WER acotado a 1 por audio (las alucinaciones del ASR generan inserciones con WER > 1); métrica secundaria"
+          },
+          "cer": {
+            "n": 30,
+            "mean": 0.01654089772322441,
+            "median": 0.0,
+            "std": 0.035975037406432,
+            "min": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p75": 0.012042569081404032,
+            "p90": 0.05051854620199944,
+            "max": 0.14634146341463414,
+            "mean_ci95": {
+              "estimate": 0.01654089772322441,
+              "ci_low": 0.0048688923375897804,
+              "ci_high": 0.03127127330877864,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.035975037406432,
+              "median": 0.0
+            },
+            "median_ci95": {
+              "estimate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.0038461538461538464,
+              "n": 30,
+              "n_boot": 2000,
+              "std": 0.035975037406432,
+              "median": 0.0
+            }
+          },
+          "wer_paired_delta_vs_original": {
+            "estimate": 0.003543859649122807,
+            "ci_low": 0.0,
+            "ci_high": 0.009754385964912283,
+            "n": 30,
+            "n_boot": 2000,
+            "std": 0.015217676358991034,
+            "median": 0.0,
+            "direction": "condición − original"
+          },
+          "cer_paired_delta_vs_original": {
+            "estimate": 0.002762790788819404,
+            "ci_low": 0.0,
+            "ci_high": 0.006695375058482324,
+            "n": 30,
+            "n_boot": 2000,
+            "std": 0.009633996414511832,
+            "median": 0.0,
+            "direction": "condición − original"
+          },
+          "fraction_wer_ge_1": 0.0,
+          "fraction_identical_asr_outputs": 1.0,
+          "wer_rep_range_mean": 0.0,
+          "n_empty_transcripts": 0,
+          "reps_complete_all": true,
+          "payload_bps_measured_mean": 24000.0,
+          "si_sdr_db_diagnostic_mean": -25.353621078318874,
+          "encode_seconds_mean": 0.33594663773340777,
+          "decode_seconds_mean": 0.013767433433228386,
+          "rtf_file_level_mean": 0.03185077309289938,
+          "by_gender": {
+            "female": {
+              "n": 15,
+              "wer_mean": 0.04238239830345093
+            },
+            "male": {
+              "n": 15,
+              "wer_mean": 0.02574776892603718
+            }
+          }
+        }
+      },
+      "metric_note": "WER/CER frente a la transcripción humana normalizada de FLEURS; valor por audio = mediana de 3 repeticiones ASR; IC bootstrap remuestreando audios (2000)."
+    },
+    "minds14": {
+      "n": 70,
+      "conditions": {
+        "original": {
+          "condition": "original",
+          "family": "reference",
+          "rate_kind": null,
+          "nominal_bps": null,
+          "label": "referencia canónica sin códec",
+          "n": 70,
+          "intent_accuracy": 0.9857142857142858,
+          "intent_accuracy_ci95": {
+            "estimate": 0.9857142857142858,
+            "ci_low": 0.9571428571428572,
+            "ci_high": 1.0,
+            "n": 70,
+            "n_boot": 2000,
+            "std": 0.11952286093343938,
+            "median": 1.0
+          },
+          "intent_accuracy_paired_delta_vs_original": {
+            "estimate": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n": 70,
+            "n_boot": 2000,
+            "std": 0.0,
+            "median": 0.0,
+            "direction": "condición − original"
+          },
+          "macro_f1": 0.9855699855699855,
+          "macro_f1_ci95": {
+            "estimate": 0.9855699855699855,
+            "ci_low": 0.9428205128205129,
+            "ci_high": 1.0,
+            "n": 70,
+            "n_boot": 2000
+          },
+          "per_class_accuracy": {
+            "abroad": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "address": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "app_error": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "atm_limit": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "balance": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "business_loan": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "card_issues": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "cash_deposit": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "direct_debit": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "freeze": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "high_value_payment": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "joint_account": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "latest_transactions": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "pay_bill": {
+              "n": 5,
+              "correct": 4,
+              "accuracy": 0.8
+            }
+          },
+          "paired_change_vs_original": {
+            "both_correct": 69,
+            "original_only": 0,
+            "condition_only": 0,
+            "neither": 1,
+            "n": 70
+          },
+          "unstable": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "unanimous_percent": 100.0,
+          "empty_transcripts": {
+            "pairs_with_any_empty": 0,
+            "total_empty_reps": 0
+          },
+          "fraction_identical_asr_outputs": 1.0,
+          "wer_vs_dataset_text": {
+            "n": 70,
+            "mean": 0.3933117908902348,
+            "median": 0.08411764705882353,
+            "std": 1.1385462318398167,
+            "min": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p75": 0.23922413793103448,
+            "p90": 0.9000000000000001,
+            "max": 8.5,
+            "mean_ci95": {
+              "estimate": 0.3933117908902348,
+              "ci_low": 0.18367578694780046,
+              "ci_high": 0.6916414917829856,
+              "n": 70,
+              "n_boot": 2000,
+              "std": 1.1385462318398167,
+              "median": 0.08411764705882353
+            },
+            "note": "auxiliar: referencia = texto del dataset (Google ASR 1-best), no verdad terreno humana"
+          },
+          "reps_complete_all": true,
+          "payload_bps_measured_mean": null,
+          "si_sdr_db_diagnostic_mean": 230.61580950544362,
+          "encode_seconds_mean": null,
+          "decode_seconds_mean": null,
+          "rtf_file_level_mean": null,
+          "confusion": {
+            "rows_truth": [
+              "abroad",
+              "address",
+              "app_error",
+              "atm_limit",
+              "balance",
+              "business_loan",
+              "card_issues",
+              "cash_deposit",
+              "direct_debit",
+              "freeze",
+              "high_value_payment",
+              "joint_account",
+              "latest_transactions",
+              "pay_bill"
+            ],
+            "cols_pred": [
+              "abroad",
+              "address",
+              "app_error",
+              "atm_limit",
+              "balance",
+              "business_loan",
+              "card_issues",
+              "cash_deposit",
+              "direct_debit",
+              "freeze",
+              "high_value_payment",
+              "joint_account",
+              "latest_transactions",
+              "pay_bill",
+              "<unstable>",
+              "<empty>"
+            ],
+            "matrix": [
+              [
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                4,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "mimi_k1": {
+          "condition": "mimi_k1",
+          "family": "mimi",
+          "codebooks": 1,
+          "rate_kind": "tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión",
+          "nominal_bps": 137.5,
+          "label": "MIMI K=1",
+          "n": 70,
+          "intent_accuracy": 0.18571428571428572,
+          "intent_accuracy_ci95": {
+            "estimate": 0.18571428571428572,
+            "ci_low": 0.1,
+            "ci_high": 0.2714285714285714,
+            "n": 70,
+            "n_boot": 2000,
+            "std": 0.3916837360273247,
+            "median": 0.0
+          },
+          "intent_accuracy_paired_delta_vs_original": {
+            "estimate": -0.8,
+            "ci_low": -0.8857142857142857,
+            "ci_high": -0.7,
+            "n": 70,
+            "n_boot": 2000,
+            "std": 0.4028881241482679,
+            "median": -1.0,
+            "direction": "condición − original"
+          },
+          "macro_f1": 0.17719336219336218,
+          "macro_f1_ci95": {
+            "estimate": 0.17719336219336218,
+            "ci_low": 0.08834678762098117,
+            "ci_high": 0.2413832281707344,
+            "n": 70,
+            "n_boot": 2000
+          },
+          "per_class_accuracy": {
+            "abroad": {
+              "n": 5,
+              "correct": 0,
+              "accuracy": 0.0
+            },
+            "address": {
+              "n": 5,
+              "correct": 3,
+              "accuracy": 0.6
+            },
+            "app_error": {
+              "n": 5,
+              "correct": 0,
+              "accuracy": 0.0
+            },
+            "atm_limit": {
+              "n": 5,
+              "correct": 0,
+              "accuracy": 0.0
+            },
+            "balance": {
+              "n": 5,
+              "correct": 3,
+              "accuracy": 0.6
+            },
+            "business_loan": {
+              "n": 5,
+              "correct": 0,
+              "accuracy": 0.0
+            },
+            "card_issues": {
+              "n": 5,
+              "correct": 1,
+              "accuracy": 0.2
+            },
+            "cash_deposit": {
+              "n": 5,
+              "correct": 1,
+              "accuracy": 0.2
+            },
+            "direct_debit": {
+              "n": 5,
+              "correct": 0,
+              "accuracy": 0.0
+            },
+            "freeze": {
+              "n": 5,
+              "correct": 0,
+              "accuracy": 0.0
+            },
+            "high_value_payment": {
+              "n": 5,
+              "correct": 2,
+              "accuracy": 0.4
+            },
+            "joint_account": {
+              "n": 5,
+              "correct": 2,
+              "accuracy": 0.4
+            },
+            "latest_transactions": {
+              "n": 5,
+              "correct": 0,
+              "accuracy": 0.0
+            },
+            "pay_bill": {
+              "n": 5,
+              "correct": 1,
+              "accuracy": 0.2
+            }
+          },
+          "paired_change_vs_original": {
+            "both_correct": 13,
+            "original_only": 56,
+            "condition_only": 0,
+            "neither": 1,
+            "n": 70
+          },
+          "unstable": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "unanimous_percent": 100.0,
+          "empty_transcripts": {
+            "pairs_with_any_empty": 0,
+            "total_empty_reps": 0
+          },
+          "fraction_identical_asr_outputs": 1.0,
+          "wer_vs_dataset_text": {
+            "n": 70,
+            "mean": 1.4097696366381025,
+            "median": 1.0,
+            "std": 1.6665140008884916,
+            "min": 0.5,
+            "p10": 0.8934984520123839,
+            "p25": 0.9601293103448276,
+            "p75": 1.125,
+            "p90": 1.896428571428572,
+            "max": 13.5,
+            "mean_ci95": {
+              "estimate": 1.4097696366381025,
+              "ci_low": 1.1033864933104394,
+              "ci_high": 1.8398368405497003,
+              "n": 70,
+              "n_boot": 2000,
+              "std": 1.6665140008884916,
+              "median": 1.0
+            },
+            "note": "auxiliar: referencia = texto del dataset (Google ASR 1-best), no verdad terreno humana"
+          },
+          "reps_complete_all": true,
+          "payload_bps_measured_mean": null,
+          "si_sdr_db_diagnostic_mean": -46.092379640882804,
+          "encode_seconds_mean": 0.034003316199882,
+          "decode_seconds_mean": 0.02225134404294035,
+          "rtf_file_level_mean": 0.007328670885928769,
+          "confusion": {
+            "rows_truth": [
+              "abroad",
+              "address",
+              "app_error",
+              "atm_limit",
+              "balance",
+              "business_loan",
+              "card_issues",
+              "cash_deposit",
+              "direct_debit",
+              "freeze",
+              "high_value_payment",
+              "joint_account",
+              "latest_transactions",
+              "pay_bill"
+            ],
+            "cols_pred": [
+              "abroad",
+              "address",
+              "app_error",
+              "atm_limit",
+              "balance",
+              "business_loan",
+              "card_issues",
+              "cash_deposit",
+              "direct_debit",
+              "freeze",
+              "high_value_payment",
+              "joint_account",
+              "latest_transactions",
+              "pay_bill",
+              "<unstable>",
+              "<empty>"
+            ],
+            "matrix": [
+              [
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                3,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                3,
+                0,
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                1,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                1,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                0,
+                0,
+                1,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "mimi_k2": {
+          "condition": "mimi_k2",
+          "family": "mimi",
+          "codebooks": 2,
+          "rate_kind": "tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión",
+          "nominal_bps": 275.0,
+          "label": "MIMI K=2",
+          "n": 70,
+          "intent_accuracy": 0.6,
+          "intent_accuracy_ci95": {
+            "estimate": 0.6,
+            "ci_low": 0.4857142857142857,
+            "ci_high": 0.7142857142857143,
+            "n": 70,
+            "n_boot": 2000,
+            "std": 0.493435163795169,
+            "median": 1.0
+          },
+          "intent_accuracy_paired_delta_vs_original": {
+            "estimate": -0.38571428571428573,
+            "ci_low": -0.5,
+            "ci_high": -0.2714285714285714,
+            "n": 70,
+            "n_boot": 2000,
+            "std": 0.49027815656773194,
+            "median": 0.0,
+            "direction": "condición − original"
+          },
+          "macro_f1": 0.585645143838421,
+          "macro_f1_ci95": {
+            "estimate": 0.585645143838421,
+            "ci_low": 0.45019829542662365,
+            "ci_high": 0.6718867812276424,
+            "n": 70,
+            "n_boot": 2000
+          },
+          "per_class_accuracy": {
+            "abroad": {
+              "n": 5,
+              "correct": 3,
+              "accuracy": 0.6
+            },
+            "address": {
+              "n": 5,
+              "correct": 3,
+              "accuracy": 0.6
+            },
+            "app_error": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "atm_limit": {
+              "n": 5,
+              "correct": 4,
+              "accuracy": 0.8
+            },
+            "balance": {
+              "n": 5,
+              "correct": 2,
+              "accuracy": 0.4
+            },
+            "business_loan": {
+              "n": 5,
+              "correct": 2,
+              "accuracy": 0.4
+            },
+            "card_issues": {
+              "n": 5,
+              "correct": 4,
+              "accuracy": 0.8
+            },
+            "cash_deposit": {
+              "n": 5,
+              "correct": 2,
+              "accuracy": 0.4
+            },
+            "direct_debit": {
+              "n": 5,
+              "correct": 1,
+              "accuracy": 0.2
+            },
+            "freeze": {
+              "n": 5,
+              "correct": 4,
+              "accuracy": 0.8
+            },
+            "high_value_payment": {
+              "n": 5,
+              "correct": 4,
+              "accuracy": 0.8
+            },
+            "joint_account": {
+              "n": 5,
+              "correct": 4,
+              "accuracy": 0.8
+            },
+            "latest_transactions": {
+              "n": 5,
+              "correct": 4,
+              "accuracy": 0.8
+            },
+            "pay_bill": {
+              "n": 5,
+              "correct": 0,
+              "accuracy": 0.0
+            }
+          },
+          "paired_change_vs_original": {
+            "both_correct": 42,
+            "original_only": 27,
+            "condition_only": 0,
+            "neither": 1,
+            "n": 70
+          },
+          "unstable": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "unanimous_percent": 100.0,
+          "empty_transcripts": {
+            "pairs_with_any_empty": 0,
+            "total_empty_reps": 0
+          },
+          "fraction_identical_asr_outputs": 1.0,
+          "wer_vs_dataset_text": {
+            "n": 70,
+            "mean": 1.024825171884294,
+            "median": 0.875,
+            "std": 1.262976259580949,
+            "min": 0.125,
+            "p10": 0.38078431372549015,
+            "p25": 0.543336439888164,
+            "p75": 1.0,
+            "p90": 1.2904761904761906,
+            "max": 10.0,
+            "mean_ci95": {
+              "estimate": 1.024825171884294,
+              "ci_low": 0.7855667902608063,
+              "ci_high": 1.3599743724302549,
+              "n": 70,
+              "n_boot": 2000,
+              "std": 1.262976259580949,
+              "median": 0.875
+            },
+            "note": "auxiliar: referencia = texto del dataset (Google ASR 1-best), no verdad terreno humana"
+          },
+          "reps_complete_all": true,
+          "payload_bps_measured_mean": null,
+          "si_sdr_db_diagnostic_mean": -25.588606912820644,
+          "encode_seconds_mean": 0.034003316199882,
+          "decode_seconds_mean": 0.018807128399982633,
+          "rtf_file_level_mean": 0.006812275883881857,
+          "confusion": {
+            "rows_truth": [
+              "abroad",
+              "address",
+              "app_error",
+              "atm_limit",
+              "balance",
+              "business_loan",
+              "card_issues",
+              "cash_deposit",
+              "direct_debit",
+              "freeze",
+              "high_value_payment",
+              "joint_account",
+              "latest_transactions",
+              "pay_bill"
+            ],
+            "cols_pred": [
+              "abroad",
+              "address",
+              "app_error",
+              "atm_limit",
+              "balance",
+              "business_loan",
+              "card_issues",
+              "cash_deposit",
+              "direct_debit",
+              "freeze",
+              "high_value_payment",
+              "joint_account",
+              "latest_transactions",
+              "pay_bill",
+              "<unstable>",
+              "<empty>"
+            ],
+            "matrix": [
+              [
+                3,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                1,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                1,
+                0,
+                0,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                3,
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                2,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "mimi_k4": {
+          "condition": "mimi_k4",
+          "family": "mimi",
+          "codebooks": 4,
+          "rate_kind": "tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión",
+          "nominal_bps": 550.0,
+          "label": "MIMI K=4",
+          "n": 70,
+          "intent_accuracy": 0.8142857142857143,
+          "intent_accuracy_ci95": {
+            "estimate": 0.8142857142857143,
+            "ci_low": 0.7142857142857143,
+            "ci_high": 0.9,
+            "n": 70,
+            "n_boot": 2000,
+            "std": 0.39168373602732465,
+            "median": 1.0
+          },
+          "intent_accuracy_paired_delta_vs_original": {
+            "estimate": -0.17142857142857143,
+            "ci_low": -0.2714285714285714,
+            "ci_high": -0.08571428571428572,
+            "n": 70,
+            "n_boot": 2000,
+            "std": 0.3796042398103419,
+            "median": 0.0,
+            "direction": "condición − original"
+          },
+          "macro_f1": 0.8168446632732349,
+          "macro_f1_ci95": {
+            "estimate": 0.8168446632732349,
+            "ci_low": 0.6906053671468589,
+            "ci_high": 0.8999292658880506,
+            "n": 70,
+            "n_boot": 2000
+          },
+          "per_class_accuracy": {
+            "abroad": {
+              "n": 5,
+              "correct": 3,
+              "accuracy": 0.6
+            },
+            "address": {
+              "n": 5,
+              "correct": 4,
+              "accuracy": 0.8
+            },
+            "app_error": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "atm_limit": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "balance": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "business_loan": {
+              "n": 5,
+              "correct": 4,
+              "accuracy": 0.8
+            },
+            "card_issues": {
+              "n": 5,
+              "correct": 4,
+              "accuracy": 0.8
+            },
+            "cash_deposit": {
+              "n": 5,
+              "correct": 4,
+              "accuracy": 0.8
+            },
+            "direct_debit": {
+              "n": 5,
+              "correct": 4,
+              "accuracy": 0.8
+            },
+            "freeze": {
+              "n": 5,
+              "correct": 4,
+              "accuracy": 0.8
+            },
+            "high_value_payment": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "joint_account": {
+              "n": 5,
+              "correct": 4,
+              "accuracy": 0.8
+            },
+            "latest_transactions": {
+              "n": 5,
+              "correct": 4,
+              "accuracy": 0.8
+            },
+            "pay_bill": {
+              "n": 5,
+              "correct": 2,
+              "accuracy": 0.4
+            }
+          },
+          "paired_change_vs_original": {
+            "both_correct": 57,
+            "original_only": 12,
+            "condition_only": 0,
+            "neither": 1,
+            "n": 70
+          },
+          "unstable": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "unanimous_percent": 100.0,
+          "empty_transcripts": {
+            "pairs_with_any_empty": 0,
+            "total_empty_reps": 0
+          },
+          "fraction_identical_asr_outputs": 1.0,
+          "wer_vs_dataset_text": {
+            "n": 70,
+            "mean": 0.8667684346805304,
+            "median": 0.3798076923076923,
+            "std": 1.8905444699286569,
+            "min": 0.0,
+            "p10": 0.09015151515151515,
+            "p25": 0.16328828828828829,
+            "p75": 0.75,
+            "p90": 1.6291666666666667,
+            "max": 12.941176470588236,
+            "mean_ci95": {
+              "estimate": 0.8667684346805304,
+              "ci_low": 0.5030560960400392,
+              "ci_high": 1.3666930100797903,
+              "n": 70,
+              "n_boot": 2000,
+              "std": 1.8905444699286569,
+              "median": 0.3798076923076923
+            },
+            "note": "auxiliar: referencia = texto del dataset (Google ASR 1-best), no verdad terreno humana"
+          },
+          "reps_complete_all": true,
+          "payload_bps_measured_mean": null,
+          "si_sdr_db_diagnostic_mean": -3.897252666679253,
+          "encode_seconds_mean": 0.034003316199882,
+          "decode_seconds_mean": 0.01892744371426878,
+          "rtf_file_level_mean": 0.00682677861604566,
+          "confusion": {
+            "rows_truth": [
+              "abroad",
+              "address",
+              "app_error",
+              "atm_limit",
+              "balance",
+              "business_loan",
+              "card_issues",
+              "cash_deposit",
+              "direct_debit",
+              "freeze",
+              "high_value_payment",
+              "joint_account",
+              "latest_transactions",
+              "pay_bill"
+            ],
+            "cols_pred": [
+              "abroad",
+              "address",
+              "app_error",
+              "atm_limit",
+              "balance",
+              "business_loan",
+              "card_issues",
+              "cash_deposit",
+              "direct_debit",
+              "freeze",
+              "high_value_payment",
+              "joint_account",
+              "latest_transactions",
+              "pay_bill",
+              "<unstable>",
+              "<empty>"
+            ],
+            "matrix": [
+              [
+                3,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                4,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                4,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                4,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                1,
+                0,
+                0,
+                2,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "mimi_k8": {
+          "condition": "mimi_k8",
+          "family": "mimi",
+          "codebooks": 8,
+          "rate_kind": "tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión",
+          "nominal_bps": 1100.0,
+          "label": "MIMI K=8",
+          "n": 70,
+          "intent_accuracy": 0.9714285714285714,
+          "intent_accuracy_ci95": {
+            "estimate": 0.9714285714285714,
+            "ci_low": 0.9285714285714286,
+            "ci_high": 1.0,
+            "n": 70,
+            "n_boot": 2000,
+            "std": 0.1678015193509294,
+            "median": 1.0
+          },
+          "intent_accuracy_paired_delta_vs_original": {
+            "estimate": -0.014285714285714285,
+            "ci_low": -0.04285714285714286,
+            "ci_high": 0.0,
+            "n": 70,
+            "n_boot": 2000,
+            "std": 0.11952286093343938,
+            "median": 0.0,
+            "direction": "condición − original"
+          },
+          "macro_f1": 0.9702380952380952,
+          "macro_f1_ci95": {
+            "estimate": 0.9702380952380952,
+            "ci_low": 0.9142857142857144,
+            "ci_high": 1.0,
+            "n": 70,
+            "n_boot": 2000
+          },
+          "per_class_accuracy": {
+            "abroad": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "address": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "app_error": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "atm_limit": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "balance": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "business_loan": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "card_issues": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "cash_deposit": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "direct_debit": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "freeze": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "high_value_payment": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "joint_account": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "latest_transactions": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "pay_bill": {
+              "n": 5,
+              "correct": 3,
+              "accuracy": 0.6
+            }
+          },
+          "paired_change_vs_original": {
+            "both_correct": 68,
+            "original_only": 1,
+            "condition_only": 0,
+            "neither": 1,
+            "n": 70
+          },
+          "unstable": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "unanimous_percent": 100.0,
+          "empty_transcripts": {
+            "pairs_with_any_empty": 0,
+            "total_empty_reps": 0
+          },
+          "fraction_identical_asr_outputs": 1.0,
+          "wer_vs_dataset_text": {
+            "n": 70,
+            "mean": 0.47051679203338576,
+            "median": 0.158004158004158,
+            "std": 1.1409105073035029,
+            "min": 0.0,
+            "p10": 0.0,
+            "p25": 0.035416666666666666,
+            "p75": 0.38636363636363635,
+            "p90": 1.0166666666666668,
+            "max": 8.5,
+            "mean_ci95": {
+              "estimate": 0.47051679203338576,
+              "ci_low": 0.2509488885063209,
+              "ci_high": 0.7762834326821988,
+              "n": 70,
+              "n_boot": 2000,
+              "std": 1.1409105073035029,
+              "median": 0.158004158004158
+            },
+            "note": "auxiliar: referencia = texto del dataset (Google ASR 1-best), no verdad terreno humana"
+          },
+          "reps_complete_all": true,
+          "payload_bps_measured_mean": null,
+          "si_sdr_db_diagnostic_mean": 2.4870928093853553,
+          "encode_seconds_mean": 0.034003316199882,
+          "decode_seconds_mean": 0.019075934642933133,
+          "rtf_file_level_mean": 0.006845007059961835,
+          "confusion": {
+            "rows_truth": [
+              "abroad",
+              "address",
+              "app_error",
+              "atm_limit",
+              "balance",
+              "business_loan",
+              "card_issues",
+              "cash_deposit",
+              "direct_debit",
+              "freeze",
+              "high_value_payment",
+              "joint_account",
+              "latest_transactions",
+              "pay_bill"
+            ],
+            "cols_pred": [
+              "abroad",
+              "address",
+              "app_error",
+              "atm_limit",
+              "balance",
+              "business_loan",
+              "card_issues",
+              "cash_deposit",
+              "direct_debit",
+              "freeze",
+              "high_value_payment",
+              "joint_account",
+              "latest_transactions",
+              "pay_bill",
+              "<unstable>",
+              "<empty>"
+            ],
+            "matrix": [
+              [
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                3,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "opus_6k": {
+          "condition": "opus_6k",
+          "family": "opus",
+          "bitrate_requested_bps": 6000,
+          "rate_kind": "bitrate CBR solicitado a libopus (payload; sin cabeceras RTP/UDP/IP)",
+          "nominal_bps": 6000.0,
+          "label": "Opus CBR 6 kbit/s",
+          "n": 70,
+          "intent_accuracy": 0.9714285714285714,
+          "intent_accuracy_ci95": {
+            "estimate": 0.9714285714285714,
+            "ci_low": 0.9285714285714286,
+            "ci_high": 1.0,
+            "n": 70,
+            "n_boot": 2000,
+            "std": 0.1678015193509294,
+            "median": 1.0
+          },
+          "intent_accuracy_paired_delta_vs_original": {
+            "estimate": -0.014285714285714285,
+            "ci_low": -0.04285714285714286,
+            "ci_high": 0.0,
+            "n": 70,
+            "n_boot": 2000,
+            "std": 0.11952286093343938,
+            "median": 0.0,
+            "direction": "condición − original"
+          },
+          "macro_f1": 0.9711399711399711,
+          "macro_f1_ci95": {
+            "estimate": 0.9711399711399711,
+            "ci_low": 0.9116474089635855,
+            "ci_high": 1.0,
+            "n": 70,
+            "n_boot": 2000
+          },
+          "per_class_accuracy": {
+            "abroad": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "address": {
+              "n": 5,
+              "correct": 4,
+              "accuracy": 0.8
+            },
+            "app_error": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "atm_limit": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "balance": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "business_loan": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "card_issues": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "cash_deposit": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "direct_debit": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "freeze": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "high_value_payment": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "joint_account": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "latest_transactions": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "pay_bill": {
+              "n": 5,
+              "correct": 4,
+              "accuracy": 0.8
+            }
+          },
+          "paired_change_vs_original": {
+            "both_correct": 68,
+            "original_only": 1,
+            "condition_only": 0,
+            "neither": 1,
+            "n": 70
+          },
+          "unstable": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "unanimous_percent": 100.0,
+          "empty_transcripts": {
+            "pairs_with_any_empty": 0,
+            "total_empty_reps": 0
+          },
+          "fraction_identical_asr_outputs": 1.0,
+          "wer_vs_dataset_text": {
+            "n": 70,
+            "mean": 0.43325393697126147,
+            "median": 0.11764705882352941,
+            "std": 1.1511735199938316,
+            "min": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p75": 0.2598684210526316,
+            "p90": 1.1452380952380952,
+            "max": 8.5,
+            "mean_ci95": {
+              "estimate": 0.43325393697126147,
+              "ci_low": 0.22141114948922724,
+              "ci_high": 0.7313582001722921,
+              "n": 70,
+              "n_boot": 2000,
+              "std": 1.1511735199938316,
+              "median": 0.11764705882352941
+            },
+            "note": "auxiliar: referencia = texto del dataset (Google ASR 1-best), no verdad terreno humana"
+          },
+          "reps_complete_all": true,
+          "payload_bps_measured_mean": 6000.0,
+          "si_sdr_db_diagnostic_mean": -23.18616688754406,
+          "encode_seconds_mean": 0.1627625472572098,
+          "decode_seconds_mean": 0.007528676071498402,
+          "rtf_file_level_mean": 0.01915946095250439,
+          "confusion": {
+            "rows_truth": [
+              "abroad",
+              "address",
+              "app_error",
+              "atm_limit",
+              "balance",
+              "business_loan",
+              "card_issues",
+              "cash_deposit",
+              "direct_debit",
+              "freeze",
+              "high_value_payment",
+              "joint_account",
+              "latest_transactions",
+              "pay_bill"
+            ],
+            "cols_pred": [
+              "abroad",
+              "address",
+              "app_error",
+              "atm_limit",
+              "balance",
+              "business_loan",
+              "card_issues",
+              "cash_deposit",
+              "direct_debit",
+              "freeze",
+              "high_value_payment",
+              "joint_account",
+              "latest_transactions",
+              "pay_bill",
+              "<unstable>",
+              "<empty>"
+            ],
+            "matrix": [
+              [
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                4,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "opus_12k": {
+          "condition": "opus_12k",
+          "family": "opus",
+          "bitrate_requested_bps": 12000,
+          "rate_kind": "bitrate CBR solicitado a libopus (payload; sin cabeceras RTP/UDP/IP)",
+          "nominal_bps": 12000.0,
+          "label": "Opus CBR 12 kbit/s",
+          "n": 70,
+          "intent_accuracy": 0.9857142857142858,
+          "intent_accuracy_ci95": {
+            "estimate": 0.9857142857142858,
+            "ci_low": 0.9571428571428572,
+            "ci_high": 1.0,
+            "n": 70,
+            "n_boot": 2000,
+            "std": 0.11952286093343938,
+            "median": 1.0
+          },
+          "intent_accuracy_paired_delta_vs_original": {
+            "estimate": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n": 70,
+            "n_boot": 2000,
+            "std": 0.0,
+            "median": 0.0,
+            "direction": "condición − original"
+          },
+          "macro_f1": 0.9855699855699855,
+          "macro_f1_ci95": {
+            "estimate": 0.9855699855699855,
+            "ci_low": 0.9428205128205129,
+            "ci_high": 1.0,
+            "n": 70,
+            "n_boot": 2000
+          },
+          "per_class_accuracy": {
+            "abroad": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "address": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "app_error": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "atm_limit": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "balance": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "business_loan": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "card_issues": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "cash_deposit": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "direct_debit": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "freeze": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "high_value_payment": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "joint_account": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "latest_transactions": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "pay_bill": {
+              "n": 5,
+              "correct": 4,
+              "accuracy": 0.8
+            }
+          },
+          "paired_change_vs_original": {
+            "both_correct": 69,
+            "original_only": 0,
+            "condition_only": 0,
+            "neither": 1,
+            "n": 70
+          },
+          "unstable": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "unanimous_percent": 100.0,
+          "empty_transcripts": {
+            "pairs_with_any_empty": 0,
+            "total_empty_reps": 0
+          },
+          "fraction_identical_asr_outputs": 1.0,
+          "wer_vs_dataset_text": {
+            "n": 70,
+            "mean": 0.4027899436898162,
+            "median": 0.10882352941176471,
+            "std": 1.1386132218601255,
+            "min": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p75": 0.25,
+            "p90": 0.9000000000000001,
+            "max": 8.5,
+            "mean_ci95": {
+              "estimate": 0.4027899436898162,
+              "ci_low": 0.19191860514856504,
+              "ci_high": 0.7001924412896987,
+              "n": 70,
+              "n_boot": 2000,
+              "std": 1.1386132218601255,
+              "median": 0.10882352941176471
+            },
+            "note": "auxiliar: referencia = texto del dataset (Google ASR 1-best), no verdad terreno humana"
+          },
+          "reps_complete_all": true,
+          "payload_bps_measured_mean": 12000.0,
+          "si_sdr_db_diagnostic_mean": -21.067083289531364,
+          "encode_seconds_mean": 0.2954329643571587,
+          "decode_seconds_mean": 0.010229281028607927,
+          "rtf_file_level_mean": 0.03396667321713884,
+          "confusion": {
+            "rows_truth": [
+              "abroad",
+              "address",
+              "app_error",
+              "atm_limit",
+              "balance",
+              "business_loan",
+              "card_issues",
+              "cash_deposit",
+              "direct_debit",
+              "freeze",
+              "high_value_payment",
+              "joint_account",
+              "latest_transactions",
+              "pay_bill"
+            ],
+            "cols_pred": [
+              "abroad",
+              "address",
+              "app_error",
+              "atm_limit",
+              "balance",
+              "business_loan",
+              "card_issues",
+              "cash_deposit",
+              "direct_debit",
+              "freeze",
+              "high_value_payment",
+              "joint_account",
+              "latest_transactions",
+              "pay_bill",
+              "<unstable>",
+              "<empty>"
+            ],
+            "matrix": [
+              [
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                4,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "opus_24k": {
+          "condition": "opus_24k",
+          "family": "opus",
+          "bitrate_requested_bps": 24000,
+          "rate_kind": "bitrate CBR solicitado a libopus (payload; sin cabeceras RTP/UDP/IP)",
+          "nominal_bps": 24000.0,
+          "label": "Opus CBR 24 kbit/s",
+          "n": 70,
+          "intent_accuracy": 0.9857142857142858,
+          "intent_accuracy_ci95": {
+            "estimate": 0.9857142857142858,
+            "ci_low": 0.9571428571428572,
+            "ci_high": 1.0,
+            "n": 70,
+            "n_boot": 2000,
+            "std": 0.11952286093343938,
+            "median": 1.0
+          },
+          "intent_accuracy_paired_delta_vs_original": {
+            "estimate": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n": 70,
+            "n_boot": 2000,
+            "std": 0.0,
+            "median": 0.0,
+            "direction": "condición − original"
+          },
+          "macro_f1": 0.9855699855699855,
+          "macro_f1_ci95": {
+            "estimate": 0.9855699855699855,
+            "ci_low": 0.9428205128205129,
+            "ci_high": 1.0,
+            "n": 70,
+            "n_boot": 2000
+          },
+          "per_class_accuracy": {
+            "abroad": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "address": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "app_error": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "atm_limit": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "balance": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "business_loan": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "card_issues": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "cash_deposit": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "direct_debit": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "freeze": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "high_value_payment": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "joint_account": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "latest_transactions": {
+              "n": 5,
+              "correct": 5,
+              "accuracy": 1.0
+            },
+            "pay_bill": {
+              "n": 5,
+              "correct": 4,
+              "accuracy": 0.8
+            }
+          },
+          "paired_change_vs_original": {
+            "both_correct": 69,
+            "original_only": 0,
+            "condition_only": 0,
+            "neither": 1,
+            "n": 70
+          },
+          "unstable": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "unanimous_percent": 100.0,
+          "empty_transcripts": {
+            "pairs_with_any_empty": 0,
+            "total_empty_reps": 0
+          },
+          "fraction_identical_asr_outputs": 1.0,
+          "wer_vs_dataset_text": {
+            "n": 70,
+            "mean": 0.3937516504260669,
+            "median": 0.08,
+            "std": 1.1381928512409123,
+            "min": 0.0,
+            "p10": 0.0,
+            "p25": 0.0,
+            "p75": 0.2163582842724979,
+            "p90": 0.9000000000000001,
+            "max": 8.5,
+            "mean_ci95": {
+              "estimate": 0.3937516504260669,
+              "ci_low": 0.18347131533928693,
+              "ci_high": 0.6921855247155735,
+              "n": 70,
+              "n_boot": 2000,
+              "std": 1.1381928512409123,
+              "median": 0.08
+            },
+            "note": "auxiliar: referencia = texto del dataset (Google ASR 1-best), no verdad terreno humana"
+          },
+          "reps_complete_all": true,
+          "payload_bps_measured_mean": 24000.0,
+          "si_sdr_db_diagnostic_mean": -20.498925061182213,
+          "encode_seconds_mean": 0.29162072044270776,
+          "decode_seconds_mean": 0.013720297157228093,
+          "rtf_file_level_mean": 0.0338058567152885,
+          "confusion": {
+            "rows_truth": [
+              "abroad",
+              "address",
+              "app_error",
+              "atm_limit",
+              "balance",
+              "business_loan",
+              "card_issues",
+              "cash_deposit",
+              "direct_debit",
+              "freeze",
+              "high_value_payment",
+              "joint_account",
+              "latest_transactions",
+              "pay_bill"
+            ],
+            "cols_pred": [
+              "abroad",
+              "address",
+              "app_error",
+              "atm_limit",
+              "balance",
+              "business_loan",
+              "card_issues",
+              "cash_deposit",
+              "direct_debit",
+              "freeze",
+              "high_value_payment",
+              "joint_account",
+              "latest_transactions",
+              "pay_bill",
+              "<unstable>",
+              "<empty>"
+            ],
+            "matrix": [
+              [
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                4,
+                0,
+                0
+              ]
+            ]
+          }
+        }
+      },
+      "ceiling_reference_text": {
+        "label": "techo diagnóstico: texto de referencia del dataset → clasificador (muestras selladas, calculado únicamente al final)",
+        "n": 70,
+        "accuracy": 0.9857142857142858,
+        "accuracy_ci95": {
+          "estimate": 0.9857142857142858,
+          "ci_low": 0.9571428571428572,
+          "ci_high": 1.0,
+          "n": 70,
+          "n_boot": 2000,
+          "std": 0.11952286093343938,
+          "median": 1.0
+        },
+        "macro_f1": 0.9855699855699855,
+        "chance_level": 0.07142857142857142
+      },
+      "chance_level": 0.07142857142857142,
+      "metric_note": "Accuracy con voto mayoritario de 3 repeticiones ASR (inestable o vacío ⇒ incorrecto); IC bootstrap remuestreando audios (2000), nunca las repeticiones."
+    }
+  },
+  "rate_table": [
+    {
+      "condition": "original",
+      "family": "reference",
+      "rate_kind": null,
+      "nominal_bps": null,
+      "label": "referencia canónica sin códec",
+      "payload_bps_measured_mean": null,
+      "comparable_as_transport_bitrate": false
+    },
+    {
+      "condition": "mimi_k1",
+      "family": "mimi",
+      "codebooks": 1,
+      "rate_kind": "tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión",
+      "nominal_bps": 137.5,
+      "label": "MIMI K=1",
+      "payload_bps_measured_mean": null,
+      "comparable_as_transport_bitrate": false
+    },
+    {
+      "condition": "mimi_k2",
+      "family": "mimi",
+      "codebooks": 2,
+      "rate_kind": "tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión",
+      "nominal_bps": 275.0,
+      "label": "MIMI K=2",
+      "payload_bps_measured_mean": null,
+      "comparable_as_transport_bitrate": false
+    },
+    {
+      "condition": "mimi_k4",
+      "family": "mimi",
+      "codebooks": 4,
+      "rate_kind": "tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión",
+      "nominal_bps": 550.0,
+      "label": "MIMI K=4",
+      "payload_bps_measured_mean": null,
+      "comparable_as_transport_bitrate": false
+    },
+    {
+      "condition": "mimi_k8",
+      "family": "mimi",
+      "codebooks": 8,
+      "rate_kind": "tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión",
+      "nominal_bps": 1100.0,
+      "label": "MIMI K=8",
+      "payload_bps_measured_mean": null,
+      "comparable_as_transport_bitrate": false
+    },
+    {
+      "condition": "opus_6k",
+      "family": "opus",
+      "bitrate_requested_bps": 6000,
+      "rate_kind": "bitrate CBR solicitado a libopus (payload; sin cabeceras RTP/UDP/IP)",
+      "nominal_bps": 6000.0,
+      "label": "Opus CBR 6 kbit/s",
+      "payload_bps_measured_mean": 6000.0,
+      "comparable_as_transport_bitrate": true
+    },
+    {
+      "condition": "opus_12k",
+      "family": "opus",
+      "bitrate_requested_bps": 12000,
+      "rate_kind": "bitrate CBR solicitado a libopus (payload; sin cabeceras RTP/UDP/IP)",
+      "nominal_bps": 12000.0,
+      "label": "Opus CBR 12 kbit/s",
+      "payload_bps_measured_mean": 12000.0,
+      "comparable_as_transport_bitrate": true
+    },
+    {
+      "condition": "opus_24k",
+      "family": "opus",
+      "bitrate_requested_bps": 24000,
+      "rate_kind": "bitrate CBR solicitado a libopus (payload; sin cabeceras RTP/UDP/IP)",
+      "nominal_bps": 24000.0,
+      "label": "Opus CBR 24 kbit/s",
+      "payload_bps_measured_mean": 24000.0,
+      "comparable_as_transport_bitrate": true
+    }
+  ],
+  "bootstrap": {
+    "n_boot": 2000,
+    "seed": 20260902,
+    "unit": "audio original (no las repeticiones ASR)"
+  },
+  "text_normalization": {
+    "name": "phase1-es-v1",
+    "steps": [
+      "unicodedata.normalize('NFC')",
+      "str.lower()",
+      "sustituir por espacio todo carácter que no sea letra, dígito o espacio (regex [^\\w\\s]); el guion bajo también se sustituye",
+      "colapsar espacios y recortar"
+    ],
+    "keeps": [
+      "tildes, diéresis y ñ",
+      "dígitos tal cual: no se convierten a palabras ni al revés",
+      "palabras negativas y cantidades: nunca se eliminan"
+    ],
+    "removes": [
+      "puntuación, incluidas ¿ y ¡",
+      "mayúsculas"
+    ],
+    "caveat": "Si el ASR escribe una cifra con dígitos y la referencia con palabras (o al revés), cuenta como error de palabra; se documenta y no se corrige."
+  },
+  "figures": [
+    "eval/fig_rate_wer.png",
+    "eval/fig_rate_cer.png",
+    "eval/fig_wer_distribution.png",
+    "eval/fig_rate_intent.png",
+    "eval/fig_confusions_minds14.png"
+  ],
+  "status": "complete",
+  "gallery": {
+    "dir": "gallery",
+    "index": "gallery/GALLERY.md",
+    "slots": {
+      "fleurs_representative": {
+        "sample_id": "fleurs-01526",
+        "folder": "01_fleurs_representativo",
+        "files": {
+          "original": "gallery/01_fleurs_representativo/fleurs-01526__original.wav",
+          "mimi_k1": "gallery/01_fleurs_representativo/fleurs-01526__mimi_k1.wav",
+          "mimi_k2": "gallery/01_fleurs_representativo/fleurs-01526__mimi_k2.wav",
+          "mimi_k4": "gallery/01_fleurs_representativo/fleurs-01526__mimi_k4.wav",
+          "mimi_k8": "gallery/01_fleurs_representativo/fleurs-01526__mimi_k8.wav",
+          "opus_6k": "gallery/01_fleurs_representativo/fleurs-01526__opus_6k.wav",
+          "opus_12k": "gallery/01_fleurs_representativo/fleurs-01526__opus_12k.wav",
+          "opus_24k": "gallery/01_fleurs_representativo/fleurs-01526__opus_24k.wav"
+        }
+      },
+      "minds_preserved": {
+        "sample_id": "minds-60265d40c7abb7f83213812a",
+        "folder": "02_minds_intencion_conservada",
+        "files": {
+          "original": "gallery/02_minds_intencion_conservada/minds-60265d40c7abb7f83213812a__original.wav",
+          "mimi_k1": "gallery/02_minds_intencion_conservada/minds-60265d40c7abb7f83213812a__mimi_k1.wav",
+          "mimi_k2": "gallery/02_minds_intencion_conservada/minds-60265d40c7abb7f83213812a__mimi_k2.wav",
+          "mimi_k4": "gallery/02_minds_intencion_conservada/minds-60265d40c7abb7f83213812a__mimi_k4.wav",
+          "mimi_k8": "gallery/02_minds_intencion_conservada/minds-60265d40c7abb7f83213812a__mimi_k8.wav",
+          "opus_6k": "gallery/02_minds_intencion_conservada/minds-60265d40c7abb7f83213812a__opus_6k.wav",
+          "opus_12k": "gallery/02_minds_intencion_conservada/minds-60265d40c7abb7f83213812a__opus_12k.wav",
+          "opus_24k": "gallery/02_minds_intencion_conservada/minds-60265d40c7abb7f83213812a__opus_24k.wav"
+        }
+      },
+      "minds_intent_changes": {
+        "sample_id": "minds-60265d3bcfa37e1cf217af39",
+        "folder": "03_minds_intencion_cambia",
+        "files": {
+          "original": "gallery/03_minds_intencion_cambia/minds-60265d3bcfa37e1cf217af39__original.wav",
+          "mimi_k1": "gallery/03_minds_intencion_cambia/minds-60265d3bcfa37e1cf217af39__mimi_k1.wav",
+          "mimi_k2": "gallery/03_minds_intencion_cambia/minds-60265d3bcfa37e1cf217af39__mimi_k2.wav",
+          "mimi_k4": "gallery/03_minds_intencion_cambia/minds-60265d3bcfa37e1cf217af39__mimi_k4.wav",
+          "mimi_k8": "gallery/03_minds_intencion_cambia/minds-60265d3bcfa37e1cf217af39__mimi_k8.wav",
+          "opus_6k": "gallery/03_minds_intencion_cambia/minds-60265d3bcfa37e1cf217af39__opus_6k.wav",
+          "opus_12k": "gallery/03_minds_intencion_cambia/minds-60265d3bcfa37e1cf217af39__opus_12k.wav",
+          "opus_24k": "gallery/03_minds_intencion_cambia/minds-60265d3bcfa37e1cf217af39__opus_24k.wav"
+        }
+      },
+      "clearly_degraded": {
+        "sample_id": "fleurs-01587",
+        "folder": "04_claramente_degradado",
+        "files": {
+          "original": "gallery/04_claramente_degradado/fleurs-01587__original.wav",
+          "mimi_k1": "gallery/04_claramente_degradado/fleurs-01587__mimi_k1.wav",
+          "mimi_k2": "gallery/04_claramente_degradado/fleurs-01587__mimi_k2.wav",
+          "mimi_k4": "gallery/04_claramente_degradado/fleurs-01587__mimi_k4.wav",
+          "mimi_k8": "gallery/04_claramente_degradado/fleurs-01587__mimi_k8.wav",
+          "opus_6k": "gallery/04_claramente_degradado/fleurs-01587__opus_6k.wav",
+          "opus_12k": "gallery/04_claramente_degradado/fleurs-01587__opus_12k.wav",
+          "opus_24k": "gallery/04_claramente_degradado/fleurs-01587__opus_24k.wav"
+        }
+      }
+    }
+  }
+}

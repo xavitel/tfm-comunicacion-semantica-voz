@@ -1,0 +1,117 @@
+{
+  "kind": "e03-amendment",
+  "amendment_id": "e03-fleurs-enus-test-v1-amendment-01",
+  "parent_protocol_id": "e03-fleurs-enus-test-v1",
+  "parent_protocol_sha256": "fbb2b4bacfee1570dd26f5d71cfe6c62b1d39627c32261c7cd24c48ddecfe9e9",
+  "status": "FROZEN · congelado antes de cualquier transcripción y de generar máscaras del run nuevo",
+  "frozen_utc": "2026-11-10T23:05:08Z",
+  "approved_by": "Javier Espejo Garrido (11/11/2026): anexo de gestion/EXPERIMENTOS.md del TFM aprobado tal cual («Sí, apruébalo») después de escuchar cuatro grabaciones originales y las copias amplificadas de las tres de nivel bajo; redactado por Claude por delegación suya",
+  "title": "igualación de nivel del inglés",
+  "motivation": {
+    "stopped_run": "e03-20261110T2214Z, detenido en el paso 2 (phase1-generate-variants.py) sin transcripciones ni máscaras; se conserva como intento documentado",
+    "cause": "las grabaciones de FLEURS en_us test son WAV en coma flotante con ganancia muy baja: RMS mediana de las 412 de mujeres −61,9 dBFS y parte de las de hombres entre −45 y −55, frente a entre −32,9 y −17,9 dBFS (mediana −24,2) en los 337 audios de E01. El banco convierte a PCM16 sin normalizar (p1.to_canonical solo reescala si el pico supera 1,0): 245 grabaciones se rechazaban por silencio y 71 de las 249 seleccionadas no superaron las puertas de la generación",
+    "listening": "Javier escuchó cuatro originales y las copias amplificadas de las tres de nivel bajo (11/11/2026): el habla se entiende y no hay ruido apreciable; el defecto es de ganancia y no de contenido"
+  },
+  "change": {
+    "single_change": "antes del control de calidad y de la conversión canónica, cada grabación inglesa se multiplica por la ganancia que lleva su RMS a level.target_rms_dbfs; las muestras que superen la escala completa se limitan a ±1 antes de p1.to_canonical (que reescala todo el audio si el pico supera 1,0)",
+    "measure": "p1.rms_dbfs sobre la señal mono (media de canales, float32) que devuelve p1.decode_audio_bytes, la misma medida que el QC de fase 1, de modo que el QC ve la RMS objetivo",
+    "source_file": "se guarda con los bytes originales; el canónico sale de la señal igualada",
+    "manifest_fields": [
+      "level_rms_original_dbfs",
+      "level_gain_db",
+      "level_clipped_fraction",
+      "level_target_rms_dbfs",
+      "level_fullscale_fraction",
+      "level_rms_after_dbfs"
+    ],
+    "script": "scripts/e03-level-prepare-corpus.py (sustituye a scripts/e03-prepare-corpus.py en el paso 1; reutiliza su comprobación del protocolo, la lectura del shard verificado, el rango de test, las frases compartidas y la regla de selección sin cambios)",
+    "edge_cases": "señal vacía, no finita o nula: sin ganancia (el QC la rechaza como antes); el remuestreo de 16 a 24 kHz puede volver a superar 1,0 en grabaciones limitadas y entonces p1.to_canonical reescala ese audio, como ya hacía (queda en peak_scaled)"
+  },
+  "level": {
+    "target_rms_dbfs": -24.2,
+    "target_source": "mediana de la RMS de los 337 audios de E01",
+    "full_scale_limit": 1.0
+  },
+  "unchanged": [
+    "umbrales del control de calidad (phase1.QC_THRESHOLDS) y política de proporción de habla",
+    "regla, semilla 20261110 y etiqueta fleurs-e03 de la selección",
+    "brazos, condiciones y semillas de las máscaras (201-203)",
+    "receptores, configuración de Whisper (language en), segundo receptor y normalización phase1-es-v1",
+    "análisis A y B, familia primaria, criterios, bootstrap y Holm",
+    "puertas de validez y evaluador congelado (scripts/e03-evaluate.py)",
+    "todo el código listado en el code_sha256 del protocolo"
+  ],
+  "expected_effect": {
+    "source": "SIMULACIÓN local sobre el shard fijado (11/11/2026), sin transcribir nada; no son resultados del run",
+    "coordinator_simulation": {
+      "gain_db_median_female": 37.7,
+      "gain_db_median_male": 2.9,
+      "recordings_with_samples_at_or_above_0999": 9,
+      "max_fraction": 0.00012,
+      "recordings_duration_1_5_to_20_s": 637,
+      "sentences_with_eligible_recording": 347
+    },
+    "dry_run_of_script": {
+      "pool_rows": 647,
+      "pool_qc_ok": 637,
+      "gain_db_median_female": 37.73,
+      "gain_db_median_male": 2.93,
+      "recordings_with_clipped_samples": 9,
+      "clipped_fraction_max": 0.000123,
+      "sentences_with_eligible_recording": 347,
+      "selected": 347,
+      "selected_by_gender": {
+        "female": 227,
+        "male": 120
+      },
+      "shared_with_e01": 337,
+      "only_english": 10,
+      "selected_below_sensitivity_threshold": 263,
+      "selected_at_or_above_sensitivity_threshold": {
+        "n": 84,
+        "male": 84,
+        "female": 0,
+        "paired_with_e01": 84
+      },
+      "selected_rescaled_by_to_canonical": 3,
+      "speech_ratio_policy": "no aplicada (59 % del pool la incumpliría por sí sola), como prevé la política de fase 1"
+    }
+  },
+  "new_run": {
+    "rule": "la selección se rehace con la regla enmendada en un run con identificador nuevo",
+    "exception": "excepción expresa a la regla del protocolo de no regenerar la selección, admisible porque el run detenido no transcribió nada ni generó máscaras; el run e03-20261110T2214Z se conserva como intento documentado y no se analiza"
+  },
+  "sensitivity": {
+    "role": "descriptiva, sin Holm ni veredicto; no sustituye al análisis B",
+    "subset": "frases cuya grabación inglesa tenía una RMS original de al menos min_original_rms_dbfs (ya estaba en el rango del español antes de la ganancia)",
+    "min_original_rms_dbfs": -32.9,
+    "threshold_source": "mínimo de la RMS de los 337 audios de E01",
+    "contrasts": "familia primaria del análisis B (L1, L2@iid10, L2@ge10, L3@iid10, L3@ge10), en WER y CER, con Whisper y con el segundo receptor si está",
+    "statistic": "media de español − inglés de eval/lang_by_sentence.csv en el subconjunto, n e IC del 95 %",
+    "bootstrap": {
+      "n_boot": 2000,
+      "seed": 20261111,
+      "label": "e03-level-sens",
+      "generator": "np.random.default_rng(int(stable_key(20261111, 'e03-level-sens', receptor, id_contraste)[:16], 16)); WER y CER comparten remuestreo",
+      "unit": "frase"
+    },
+    "script": "scripts/e03-level-sensitivity.py, una sola vez, después de scripts/e03-evaluate.py; salida eval/level_sensitivity.json y eval/LEVEL_SENSITIVITY.md (no modifica SUMMARY.md)",
+    "expected_size_note": "según la prueba en seco, solo 84 de las 347 frases seleccionadas superan el umbral, todas con grabación de hombre y todas emparejadas con E01: el subconjunto será pequeño, sus IC anchos y la sensibilidad confunde nivel original con sexo del hablante inglés"
+  },
+  "new_limits": [
+    "el inglés se iguala de nivel y el español no, aunque ambos quedan en el mismo rango",
+    "todas las grabaciones inglesas quedan con la misma RMS, mientras que las de español varían unos 15 dB",
+    "las grabaciones de muy baja ganancia pueden tener peor relación entre señal y ruido que las demás",
+    "el anexo se decide después de ver el fallo de la generación, pero antes de cualquier transcripción",
+    "el subconjunto de la sensibilidad es pequeño (84 frases en la prueba en seco) y solo tiene grabaciones inglesas de hombres: no separa el efecto del nivel original del del sexo del hablante"
+  ],
+  "cost_estimate": "con unos 347 audios, como E01: unas 5 h de VM y unos 5 USD; estimación",
+  "execution": "RUNBOOK.md de este anexo: diferencias respecto a work/e03-prep/RUNBOOK.md",
+  "code_sha256": {
+    "src/largesc_mimi_lab/e03_level.py": "76fcdacf240ac85e7adc115080c81d8c522569218848c53f681c6270f6bb0f24",
+    "scripts/e03-level-prepare-corpus.py": "ca22d37cee1642aeb8241bdf5c41ed08620ec8abc51ab3d567fbcf708501e49e",
+    "scripts/e03-level-sensitivity.py": "227fd7280413dbb7d0b8ab05d2524dbbb671ccf428d56476f7f9b9b4016cc59e",
+    "tests/test_e03_level.py": "a74469f2419138499c369e0b6b7ce499dcb110de0b64369b9f5b717984d17d82",
+    "tests/test_e03_level_scripts.py": "6da075f7ba300db8758485e9582d28e41eb54d9f7b6ca245f38688fd71940104"
+  }
+}

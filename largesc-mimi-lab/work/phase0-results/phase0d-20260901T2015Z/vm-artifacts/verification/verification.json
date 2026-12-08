@@ -1,0 +1,338 @@
+{
+  "kind": "phase0-verification",
+  "created_utc": "2026-09-01T20:31:40Z",
+  "runs": {
+    "run-A": {
+      "gates": {
+        "report_json_valid": true,
+        "status_passed": true,
+        "exit_code_zero": true,
+        "errors_empty": true,
+        "download_not_attempted": true,
+        "private_audio_not_used": true,
+        "mimi_runner_not_used": true,
+        "input_wav_exists": true,
+        "mimi_wav_exists": true,
+        "tokens_npy_exists": true,
+        "input_sample_rate_ok": true,
+        "output_sample_rate_ok": true,
+        "mono": true,
+        "reconstruction_finite": true,
+        "reconstruction_non_empty": true,
+        "reconstruction_not_silent": true,
+        "reconstruction_duration_coherent": true,
+        "input_duration_in_bounds": true,
+        "tokens_integer_dtype": true,
+        "tokens_shape_2d": true,
+        "tokens_codebooks_match_config": true,
+        "tokens_in_range": true,
+        "token_count_matches_report": true,
+        "frames_match_report": true,
+        "sha256_match_report": true
+      },
+      "diagnostics": {
+        "subtype_in": "PCM_16",
+        "subtype_out": "PCM_16",
+        "reconstruction": {
+          "input_samples": 36000,
+          "output_samples": 36480,
+          "length_delta_samples": 480,
+          "expected_padded_samples": 36480,
+          "matches_expected_padded_length": true,
+          "input_duration_seconds": 1.5,
+          "output_duration_seconds": 1.52,
+          "rms_input_dbfs": -22.732693732514527,
+          "rms_output_dbfs": -23.22329061669132,
+          "peak_abs_output": 0.197021484375,
+          "si_sdr_db": 9.176544440658404,
+          "silence_threshold_dbfs": -60.0,
+          "tone_peaks": {
+            "available": true,
+            "tolerance_hz": 10.0,
+            "median_db": -5.546970911804073,
+            "peaks_db_over_median": {
+              "110": 59.6304455638896,
+              "220": 59.694001286265845,
+              "440": 58.22685302443229
+            },
+            "prominence_threshold_db": 12.0,
+            "all_peaks_prominent": true
+          }
+        },
+        "tokens": {
+          "shape": [
+            8,
+            19
+          ],
+          "dtype": "int64",
+          "min": 8,
+          "max": 2044
+        },
+        "sha256": {
+          "input.wav": "a5f2f888219e7f219832805eebd89841c67c47d26faf2e9af868a24ea584bce8",
+          "mimi.wav": "6b6be5696a9f68f372a3a6351b445978f7eef20ee897ec9838af30acd5917f3a",
+          "tokens.npy": "249aa053740b90f365d6dcccd7ce7afcc7e6193abe2154ebe9e08afaf40943f9"
+        }
+      },
+      "ok": true
+    },
+    "run-B": {
+      "gates": {
+        "report_json_valid": true,
+        "status_passed": true,
+        "exit_code_zero": true,
+        "errors_empty": true,
+        "download_not_attempted": true,
+        "private_audio_not_used": true,
+        "mimi_runner_not_used": true,
+        "input_wav_exists": true,
+        "mimi_wav_exists": true,
+        "tokens_npy_exists": true,
+        "input_sample_rate_ok": true,
+        "output_sample_rate_ok": true,
+        "mono": true,
+        "reconstruction_finite": true,
+        "reconstruction_non_empty": true,
+        "reconstruction_not_silent": true,
+        "reconstruction_duration_coherent": true,
+        "input_duration_in_bounds": true,
+        "tokens_integer_dtype": true,
+        "tokens_shape_2d": true,
+        "tokens_codebooks_match_config": true,
+        "tokens_in_range": true,
+        "token_count_matches_report": true,
+        "frames_match_report": true,
+        "sha256_match_report": true
+      },
+      "diagnostics": {
+        "subtype_in": "PCM_16",
+        "subtype_out": "PCM_16",
+        "reconstruction": {
+          "input_samples": 36000,
+          "output_samples": 36480,
+          "length_delta_samples": 480,
+          "expected_padded_samples": 36480,
+          "matches_expected_padded_length": true,
+          "input_duration_seconds": 1.5,
+          "output_duration_seconds": 1.52,
+          "rms_input_dbfs": -22.732693732514527,
+          "rms_output_dbfs": -23.22329061669132,
+          "peak_abs_output": 0.197021484375,
+          "si_sdr_db": 9.176544440658404,
+          "silence_threshold_dbfs": -60.0,
+          "tone_peaks": {
+            "available": true,
+            "tolerance_hz": 10.0,
+            "median_db": -5.546970911804073,
+            "peaks_db_over_median": {
+              "110": 59.6304455638896,
+              "220": 59.694001286265845,
+              "440": 58.22685302443229
+            },
+            "prominence_threshold_db": 12.0,
+            "all_peaks_prominent": true
+          }
+        },
+        "tokens": {
+          "shape": [
+            8,
+            19
+          ],
+          "dtype": "int64",
+          "min": 8,
+          "max": 2044
+        },
+        "sha256": {
+          "input.wav": "a5f2f888219e7f219832805eebd89841c67c47d26faf2e9af868a24ea584bce8",
+          "mimi.wav": "6b6be5696a9f68f372a3a6351b445978f7eef20ee897ec9838af30acd5917f3a",
+          "tokens.npy": "249aa053740b90f365d6dcccd7ce7afcc7e6193abe2154ebe9e08afaf40943f9"
+        }
+      },
+      "ok": true
+    },
+    "run-C": {
+      "gates": {
+        "report_json_valid": true,
+        "status_passed": true,
+        "exit_code_zero": true,
+        "errors_empty": true,
+        "download_not_attempted": true,
+        "private_audio_not_used": true,
+        "mimi_runner_not_used": true,
+        "input_wav_exists": true,
+        "mimi_wav_exists": true,
+        "tokens_npy_exists": true,
+        "input_sample_rate_ok": true,
+        "output_sample_rate_ok": true,
+        "mono": true,
+        "reconstruction_finite": true,
+        "reconstruction_non_empty": true,
+        "reconstruction_not_silent": true,
+        "reconstruction_duration_coherent": true,
+        "input_duration_in_bounds": true,
+        "tokens_integer_dtype": true,
+        "tokens_shape_2d": true,
+        "tokens_codebooks_match_config": true,
+        "tokens_in_range": true,
+        "token_count_matches_report": true,
+        "frames_match_report": true,
+        "sha256_match_report": true
+      },
+      "diagnostics": {
+        "subtype_in": "PCM_16",
+        "subtype_out": "PCM_16",
+        "reconstruction": {
+          "input_samples": 36000,
+          "output_samples": 36480,
+          "length_delta_samples": 480,
+          "expected_padded_samples": 36480,
+          "matches_expected_padded_length": true,
+          "input_duration_seconds": 1.5,
+          "output_duration_seconds": 1.52,
+          "rms_input_dbfs": -22.732693732514527,
+          "rms_output_dbfs": -23.22329061669132,
+          "peak_abs_output": 0.197021484375,
+          "si_sdr_db": 9.176544440658404,
+          "silence_threshold_dbfs": -60.0,
+          "tone_peaks": {
+            "available": true,
+            "tolerance_hz": 10.0,
+            "median_db": -5.546970911804073,
+            "peaks_db_over_median": {
+              "110": 59.6304455638896,
+              "220": 59.694001286265845,
+              "440": 58.22685302443229
+            },
+            "prominence_threshold_db": 12.0,
+            "all_peaks_prominent": true
+          }
+        },
+        "tokens": {
+          "shape": [
+            8,
+            19
+          ],
+          "dtype": "int64",
+          "min": 8,
+          "max": 2044
+        },
+        "sha256": {
+          "input.wav": "a5f2f888219e7f219832805eebd89841c67c47d26faf2e9af868a24ea584bce8",
+          "mimi.wav": "6b6be5696a9f68f372a3a6351b445978f7eef20ee897ec9838af30acd5917f3a",
+          "tokens.npy": "249aa053740b90f365d6dcccd7ce7afcc7e6193abe2154ebe9e08afaf40943f9"
+        }
+      },
+      "ok": true
+    }
+  },
+  "repeatability": {
+    "gates": {
+      "input_wav_identical": true,
+      "tokens_npy_identical": true
+    },
+    "diagnostics": {
+      "mimi_wav_identical": true,
+      "sha256": {
+        "run-A": {
+          "input.wav": "a5f2f888219e7f219832805eebd89841c67c47d26faf2e9af868a24ea584bce8",
+          "mimi.wav": "6b6be5696a9f68f372a3a6351b445978f7eef20ee897ec9838af30acd5917f3a",
+          "tokens.npy": "249aa053740b90f365d6dcccd7ce7afcc7e6193abe2154ebe9e08afaf40943f9"
+        },
+        "run-B": {
+          "input.wav": "a5f2f888219e7f219832805eebd89841c67c47d26faf2e9af868a24ea584bce8",
+          "mimi.wav": "6b6be5696a9f68f372a3a6351b445978f7eef20ee897ec9838af30acd5917f3a",
+          "tokens.npy": "249aa053740b90f365d6dcccd7ce7afcc7e6193abe2154ebe9e08afaf40943f9"
+        },
+        "run-C": {
+          "input.wav": "a5f2f888219e7f219832805eebd89841c67c47d26faf2e9af868a24ea584bce8",
+          "mimi.wav": "6b6be5696a9f68f372a3a6351b445978f7eef20ee897ec9838af30acd5917f3a",
+          "tokens.npy": "249aa053740b90f365d6dcccd7ce7afcc7e6193abe2154ebe9e08afaf40943f9"
+        }
+      },
+      "mimi_wav_vs_first": {
+        "run-B": {
+          "max_abs_diff": 0.0,
+          "length_equal": true
+        },
+        "run-C": {
+          "max_abs_diff": 0.0,
+          "length_equal": true
+        }
+      }
+    },
+    "ok": true
+  },
+  "probe": {
+    "gates": {
+      "probe_json_valid": true,
+      "status_passed": true,
+      "final_state_restored": true,
+      "no_tokens_fabricated_in_methods": true,
+      "all_arms_ok": true,
+      "all_arms_gates_ok": true,
+      "reference_encode_deterministic": true,
+      "wav_files_present": true
+    },
+    "diagnostics": {
+      "conclusions": {
+        "set_num_codebooks_affects": "solo encode (rvq_rest.n_q); decode deriva K de codes.shape[1]",
+        "decode_derives_K_from_tensor_shape": true,
+        "n_q_must_change_before_decode": false,
+        "reduction_requires_reencode": false,
+        "codebooks_are_hierarchical_residual": true,
+        "tokens_A_identical_to_prefix_for_all_K": true,
+        "audio_A_equivalent_to_B_for_all_K": true,
+        "audio_B_equivalent_to_Bprime_for_all_K": true,
+        "same_decoded_length_across_methods": true,
+        "order_independent": true,
+        "reference_encode_deterministic": true,
+        "all_methods_ok": true,
+        "valid_comparisons_K": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "reference_codebooks": 8,
+        "model_total_codebooks": 32,
+        "hierarchy_verified_up_to_codebooks": 8,
+        "recommended_method_for_phase1": "B",
+        "recommendation_reason": "Un único encode a K_ref=8 + truncado físico codes[:, :K] reproduce exactamente los tokens del método A y el mismo audio (dentro de tolerancia): permite comparar K=[1, 2, 4, 8] sobre la MISMA cadena de tokens sin re-codificar.",
+        "not_semantic_evidence": "Esta sonda valida el mecanismo de reducción de codebooks; no demuestra comunicación semántica orientada a tarea."
+      },
+      "order_independence": {
+        "8": {
+          "tokens_A_identical_across_orders": true,
+          "audio_A_sha256_identical_across_orders": true,
+          "audio_B_sha256_identical_across_orders": true,
+          "audio_A_max_abs_diff_across_orders": 0.0,
+          "audio_B_max_abs_diff_across_orders": 0.0
+        },
+        "4": {
+          "tokens_A_identical_across_orders": true,
+          "audio_A_sha256_identical_across_orders": true,
+          "audio_B_sha256_identical_across_orders": true,
+          "audio_A_max_abs_diff_across_orders": 0.0,
+          "audio_B_max_abs_diff_across_orders": 0.0
+        },
+        "2": {
+          "tokens_A_identical_across_orders": true,
+          "audio_A_sha256_identical_across_orders": true,
+          "audio_B_sha256_identical_across_orders": true,
+          "audio_A_max_abs_diff_across_orders": 0.0,
+          "audio_B_max_abs_diff_across_orders": 0.0
+        },
+        "1": {
+          "tokens_A_identical_across_orders": true,
+          "audio_A_sha256_identical_across_orders": true,
+          "audio_B_sha256_identical_across_orders": true,
+          "audio_A_max_abs_diff_across_orders": 0.0,
+          "audio_B_max_abs_diff_across_orders": 0.0
+        }
+      }
+    },
+    "ok": true
+  },
+  "gates_failed": [],
+  "ok": true
+}

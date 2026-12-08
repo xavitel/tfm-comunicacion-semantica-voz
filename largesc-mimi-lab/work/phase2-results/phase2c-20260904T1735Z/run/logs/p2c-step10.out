@@ -1,0 +1,33 @@
+utc=2026-09-04T17:38:11Z run_id=phase2c-20260904T1735Z R=/root/voiceexp-phase2/phase2c-20260904T1735Z
+=== inputs ===
+ok  /root/voiceexp-phase2/phase2b-lite-20260902T2150Z/plan/masks.jsonl
+ok  /root/voiceexp-phase2/phase2b-lite-20260902T2150Z/variants
+ok  /root/voiceexp-phase2/phase2a-20260902T1900Z/variants
+ok  /root/voiceexp-phase1/phase1-20260902T1630Z/variants
+ok  /root/voiceexp-phase2/phase2c-20260904T1735Z/code/scripts/phase2c-generate.py
+ok  /root/voiceexp-phase2/phase2c-20260904T1735Z/code/src/largesc_mimi_lab/phase2c.py
+masks sha256: 48e1c066f173efce183acfca0e35366da69c92bb7ed5ca4493b9ea548e881104
+2B-Lite wavs on disk: 9000
+/dev/root       146G  101G   45G  70% /
+NVIDIA L4, 0 MiB
+=== T6: WAV K=2/K=4 de validación (2A) ===
+files=170
+9cdf21972cee71704a0f2e37971305e4fdf494dfbe04b54ebea2942c560fd9d2  /root/voiceexp-phase2/phase2c-20260904T1735Z/stimuli/validation-k2k4.tgz
+uploaded validation-k2k4.tgz
+uploaded validation-k2k4.tgz.sha256
+uploaded SHA256SUMS.validation-k2k4
+=== smoke R4/R5 (17:38:17) ===
+exit=0
+{"status": "passed", "jobs": 54, "identity_gates": null, "opus_fec_smoke": {"per_sample": [{"sample_id": "minds-60265cc9dc3604f481bcb300", "n_frames": 184, "toc_first": {"config": 1, "mode": "SILK", "bandwidth": "NB", "frame_duration_ms": 20.0, "stereo": false, "frame_count_code": 0}, "inband_fec_get": 1, "fec_ctl_ok": true, "bytes_with_fec": 2760, "bytes_without_fec": 2760, "sizes_unique_with_fec": [15], "single_20ms": {"fec_frames": 1, "plc_frames_with_fec": 0, "plc_frames_without_fec": 1, "rms_diff_fec_vs_plc_in_gap": 0.0, "rms_err_fec_in_gap": 0.028327230364084244, "rms_err_plc_in_gap": 0.028327230364084244, "identical_after_gap": true}, "slot_160ms": {"fec_frames": 1, "plc_frames_with_fec": 7, "plc_frames_without_fec": 8, "rms_diff_fec_vs_plc_in_gap": 0.0, "rms_err_fec_in_gap": 0.03778218850493431, "rms_err_plc_in_gap": 0.03778218850493431, "identical_after_gap": true}}, {"sample_id": "minds-60265ddec7abb7f83213813c", "n_frames": 965, "toc_first": {"config": 1, "mode": "SILK", "bandwidth": "NB", "frame_duration_ms": 20.0, "stereo": false, "frame_count_code": 3}, "inband_fec_get": 1, "fec_ctl_ok": true, "bytes_with_fec": 14475, "bytes_without_fec": 14475, "sizes_unique_with_fec": [15], "single_20ms": {"fec_frames": 1, "plc_frames_with_fec": 0, "plc_frames_without_fec": 1, "rms_diff_fec_vs_plc_in_gap": 0.0, "rms_err_fec_in_gap": 0.07335968315601349, "rms_err_plc_in_gap": 0.07335968315601349, "identical_after_gap": true}, "slot_160ms": {"fec_frames": 1, "plc_frames_with_fec": 7, "plc_frames_without_fec": 8, "rms_diff_fec_vs_plc_in_gap": 0.0, "rms_err_fec_in_gap": 0.03147876262664795, "rms_err_plc_in_gap": 0.03147876262664795, "identical_after_gap": true}}, {"sample_id": "minds-60265e0ec7abb7f83213813f", "n_frames": 303, "toc_first": {"config": 1, "mode": "SILK", "bandwidth": "NB", "frame_duration_ms": 20.0, "stereo": false, "frame_count_code": 3}, "inband_fec_get": 1, "fec_ctl_ok": true, "bytes_with_fec": 4545, "bytes_without_fec": 4545, "sizes_unique_with_fec": [15], "single_20ms": {"fec_frames": 1, "plc_frames_with_fec": 0, "plc_frames_without_fec": 1, "rms_diff_fec_vs_plc_in_gap": 0.0, "rms_err_fec_in_gap": 0.041692040860652924, "rms_err_plc_in_gap": 0.041692040860652924, "identical_after_gap": true}, "slot_160ms": {"fec_frames": 1, "plc_frames_with_fec": 7, "plc_frames_without_fec": 8, "rms_diff_fec_vs_plc_in_gap": 0.0, "rms_err_fec_in_gap": 0.05518045276403427, "rms_err_plc_in_gap": 0.05518045276403427, "identical_after_gap": true}}], "fec_effective_single_20ms": false, "silk_mode_first_packet": true}, "elapsed_seconds": 21.5, "errors": []}
+=== diagnostic R2 + identidad (17:38:42) ===
+exit=0
+{"status": "passed", "jobs": 1200, "identity_gates": {"clean_protected_all_k8": true, "clean_repeat_wav_equals_phase1_k8": 100, "f8_a0_wav_equals_2b_lite": 3600, "f8_a0_kpf_equals_2b_rule": 3600, "expected_per_gate": 3600}, "opus_fec_smoke": null, "elapsed_seconds": 187.5, "errors": []}
+=== ASR diagnóstico + smoke (17:41:51) ===
+exit=0
+exit=0
+asr rows: diag=1200 smoke=54
+=== package step10 (17:48:00) ===
+772a3fbfa2305dde4bb0424df100d6582bcbbe75c8833228c0274203ad6e70db  /root/voiceexp-phase2/export/phase2c-20260904T1735Z-step10.tgz
+uploaded
+610M	/root/voiceexp-phase2/phase2c-20260904T1735Z
+DONE 17:48:01

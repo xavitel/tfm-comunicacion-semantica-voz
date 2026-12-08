@@ -1,0 +1,179 @@
+[chain] esperando step60-batch-asr 12:04:22Z
+[chain] lote terminado: EXIT=0 14:59:22Z
+[chain] === step65-spot-asr 14:59:22Z
+[chain] step65-spot-asr rc=0
+=========== p2b_spot reps=3 root=/root/voiceexp-phase2/phase2b-lite-20260902T2150Z manifest=variants/asr_jobs_spot.jsonl  14:59:22Z
+{
+  "status": "passed",
+  "counts": {
+    "transcribed": 30,
+    "skipped": 0,
+    "errors": 0
+  },
+  "timing": {
+    "transcriptions": 30,
+    "seconds_total": 16.76470184500431,
+    "seconds_mean": 0.558823394833477
+  },
+  "errors": []
+}
+--- p2b_spot rc=0 rows=30 14:59:44Z
+=========== p2c_spot reps=3 root=/root/voiceexp-phase2/phase2c-20260904T1735Z manifest=variants/asr_jobs_spot.jsonl  14:59:44Z
+{
+  "status": "passed",
+  "counts": {
+    "transcribed": 24,
+    "skipped": 0,
+    "errors": 0
+  },
+  "timing": {
+    "transcriptions": 24,
+    "seconds_total": 14.660056581997196,
+    "seconds_mean": 0.6108356909165499
+  },
+  "errors": []
+}
+--- p2c_spot rc=0 rows=24 15:00:03Z
+=== ASR_RUN_DONE SPOT
+[chain] === step70-rescore 15:00:03Z
+[chain] step70-rescore rc=0
+"long_rows": 2400
+  },
+  "gates": {
+    "gate1": {
+      "name": "gate1_reference_text_to_classifier",
+      "value": 0.9882352941176471,
+      "threshold": 0.8,
+      "passed": true,
+      "description": "Accuracy de intención sobre texto de referencia del dataset (validación, no evaluación) → clasificador"
+    },
+    "gate2": {
+      "name": "gate2_validation_original_audio_asr_to_classifier",
+      "value": 0.9882352941176471,
+      "threshold": 0.75,
+      "passed": true,
+      "description": "Accuracy de intención sobre audio original canónico de validación → ASR (3 rep., voto mayoritario; inestable ⇒ incorrecto) → clasificador"
+    },
+    "both_passed": true
+  },
+  "figures": [
+    "eval/fig_rate_wer.png",
+    "eval/fig_rate_cer.png",
+    "eval/fig_wer_distribution.png",
+    "eval/fig_rate_intent.png",
+    "eval/fig_confusions_minds14.png"
+  ],
+  "gallery_error": null,
+  "figures_error": null
+}
+{
+  "mode": "campaign",
+  "exit_code": 0,
+  "elapsed_seconds": 12.27536623999913
+}
+rc_campaign=0
+
+############ 2A · features large-v3 (validation y eval) 15:00:18Z
+rc_feat_val=2
+rc_feat_eval=2
+
+############ 2A · politica congelada aplicada al receptor large-v3 (contrafactual) 15:00:18Z
+rc_policy=2
+
+############ 2B-Lite · rescoring 15:00:18Z
+rows lossy=8400 spot=30
+rc_2b=2
+
+############ 2C · rescoring 15:00:18Z
+rows diag=1200 main=8400 spot=24
+rc_2c=2
+
+############ resumen de artefactos 15:00:18Z
+-- /root/voiceexp-asr-sensitivity/asr-sensitivity-largev3-20260912T1109Z/shadow/p1/eval
+SUMMARY.md
+aggregates_fleurs.csv
+aggregates_minds14.csv
+confusion_minds14_mimi_k1.csv
+confusion_minds14_mimi_k2.csv
+confusion_minds14_mimi_k4.csv
+confusion_minds14_mimi_k8.csv
+confusion_minds14_opus_12k.csv
+confusion_minds14_opus_24k.csv
+confusion_minds14_opus_6k.csv
+confusion_minds14_original.csv
+examples.json
+examples.md
+fig_confusions_minds14.png
+fig_rate_cer.png
+fig_rate_intent.png
+fig_rate_wer.png
+fig_wer_distribution.png
+long_table.csv
+long_table.parquet
+-- /root/voiceexp-asr-sensitivity/asr-sensitivity-largev3-20260912T1109Z/shadow/p1/receiver
+confusion_validation_asr.csv
+gates_report.json
+model.joblib
+receiver_report.json
+validation_asr_long.csv
+validation_asr_per_sample.csv
+-- /root/voiceexp-asr-sensitivity/asr-sensitivity-largev3-20260912T1109Z/shadow/p2a/eval
+-- /root/voiceexp-asr-sensitivity/asr-sensitivity-largev3-20260912T1109Z/shadow/p2b/eval
+-- /root/voiceexp-asr-sensitivity/asr-sensitivity-largev3-20260912T1109Z/shadow/p2c/eval
+=== RESCORE_70_DONE
+[chain] === step90-verify 15:00:18Z
+[chain] step90-verify rc=0
+=== A · integridad de los arboles historicos (sha256sum -c de sus propios sellos)
+phase1-20260902T1630Z: ok=1700 not_ok=2
+./logs/step90-package.out: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+phase2a-20260902T1900Z: ok=178 not_ok=2
+./logs/p2-step10-validation.out: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+phase2b-lite-20260902T2150Z: ok=9075 not_ok=3
+./logs/p2bl-step10.err: FAILED
+./logs/p2bl-step10.out: FAILED
+sha256sum: WARNING: 2 computed checksums did NOT match
+phase2c-20260904T1735Z: ok=9761 not_ok=2
+./logs/p2c-step20.out: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+=== B · cobertura y calidad del ASR large-v3
+{
+  "total": {
+    "rows": 22113,
+    "expected_rows": 22113,
+    "complete": true
+  },
+  "verdict": "OK",
+  "issues": []
+}
+  p1_validation    rows=   255/255    err=0 empty=0 det=85/85
+  p1_campaign      rows=  2400/2400   err=0 empty=0 det=800/800
+  p2a_validation   rows=  1020/1020   err=0 empty=0 det=340/340
+  p2a_private      rows=   384/384    err=0 empty=3 det=128/128
+  p2b_lossy        rows=  8400/8400   err=0 empty=2 det=0/0
+  p2c_diagnostic   rows=  1200/1200   err=0 empty=0 det=0/0
+  p2c_main         rows=  8400/8400   err=0 empty=0 det=0/0
+  p2b_spot         rows=    30/30     err=0 empty=0 det=10/10
+  p2c_spot         rows=    24/24     err=0 empty=0 det=8/8
+=== VERIFY_90_DONE
+[chain] === step95-package 15:00:54Z
+[chain] step95-package rc=0
+=== ASR nuevo
+=== metricas de los runs sombra (sin enlaces a WAV historicos)
+=== inventario y verificacion
+a72e49e3bdd61fa7f91f8d0bc7a62b1ecea5ae6d67571bd58364f1dd1aba57b7  asr-largev3.tgz
+06db2431df50350764937a6666b051f1dcb869d33e117a526261af8ca25ad5b3  inventory-verification.tgz
+cb975ba9589cc6ab7177d6a463c0fe0fc917feb84e36e8d01313daa6560b5710  metrics-shadow.tgz
+total 4072
+-rw-r--r-- 1 root root     260 Sep 12 15:00 SHA256SUMS
+-rw-r--r-- 1 root root 1255742 Sep 12 15:00 asr-largev3.tgz
+-rw-r--r-- 1 root root 1733551 Sep 12 15:00 inventory-verification.tgz
+-rw-r--r-- 1 root root 1167694 Sep 12 15:00 metrics-shadow.tgz
+                           PRE inventory/
+2026-09-12 15:00:58        260 SHA256SUMS
+2026-09-12 15:00:56    1255742 asr-largev3.tgz
+2026-09-12 15:00:57    1733551 inventory-verification.tgz
+2026-09-12 15:00:57    1167694 metrics-shadow.tgz
+=== PACKAGE_95_DONE
+[chain] === CHAIN_DONE 15:00:58Z

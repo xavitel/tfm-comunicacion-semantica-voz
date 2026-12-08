@@ -1,0 +1,101 @@
+{
+  "kind": "phase1-verification",
+  "created_utc": "2026-09-02T17:00:53Z",
+  "run_dir": "/root/voiceexp-phase1/phase1-20260902T1630Z/smoke",
+  "gates": {
+    "manifest_exists": true,
+    "count_fleurs_eval": true,
+    "count_minds14_eval": true,
+    "minds14_eval_balanced": true,
+    "count_minds14_validation": true,
+    "sample_ids_unique": true,
+    "corpus_files_valid": true,
+    "no_overlap_minds14": true,
+    "split_manifest_exists": true,
+    "fleurs_unique_sentences": true,
+    "variants_complete": true,
+    "generation_report_exists": true,
+    "truncation_checks_ok": true,
+    "asr_campaign_complete": true,
+    "asr_validation_complete": true,
+    "receiver_report_exists": true,
+    "receiver_model_hash_ok": true,
+    "eval_artifacts_present": true,
+    "eval_figures_present": true,
+    "eval_metrics_finite": true,
+    "eval_status_complete": true,
+    "gallery_index_present": true
+  },
+  "gates_failed": [],
+  "ok": true,
+  "diagnostics": {
+    "warnings": [],
+    "counts": {
+      "fleurs_eval": 2,
+      "minds14_eval": 2,
+      "minds14_validation": 2,
+      "variants_present": 4
+    },
+    "minds14_eval_per_class": {
+      "abroad": 1,
+      "address": 0,
+      "app_error": 0,
+      "atm_limit": 0,
+      "balance": 1,
+      "business_loan": 0,
+      "card_issues": 0,
+      "cash_deposit": 0,
+      "direct_debit": 0,
+      "freeze": 0,
+      "high_value_payment": 0,
+      "joint_account": 0,
+      "latest_transactions": 0,
+      "pay_bill": 0
+    },
+    "corpus_bad_files": [],
+    "overlap": {
+      "counts": {
+        "eval": 2,
+        "validation": 2,
+        "train": 482
+      },
+      "overlaps": []
+    },
+    "variant_problems": [],
+    "truncation_checks": {
+      "checked": 4,
+      "all_equal": 4,
+      "failures": [],
+      "ok": true
+    },
+    "asr_campaign_problems": [],
+    "asr_validation_problems": [],
+    "receiver_report_exists": true,
+    "gate1": {
+      "name": "gate1_reference_text_to_classifier",
+      "value": 1.0,
+      "threshold": 0.8,
+      "passed": true,
+      "description": "Accuracy de intención sobre texto de referencia del dataset (validación, no evaluación) → clasificador"
+    },
+    "gates_report": {
+      "gate1": {
+        "name": "gate1_reference_text_to_classifier",
+        "value": 1.0,
+        "threshold": 0.8,
+        "passed": true,
+        "description": "Accuracy de intención sobre texto de referencia del dataset (validación, no evaluación) → clasificador"
+      },
+      "gate2": {
+        "name": "gate2_validation_original_audio_asr_to_classifier",
+        "value": 1.0,
+        "threshold": 0.75,
+        "passed": true,
+        "description": "Accuracy de intención sobre audio original canónico de validación → ASR (3 rep., voto mayoritario; inestable ⇒ incorrecto) → clasificador"
+      },
+      "both_passed": true
+    },
+    "eval_missing": [],
+    "eval_non_finite": []
+  }
+}

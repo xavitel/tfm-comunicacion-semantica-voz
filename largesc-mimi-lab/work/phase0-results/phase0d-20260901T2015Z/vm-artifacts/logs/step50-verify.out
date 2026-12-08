@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "gates_failed": []
+}
+verify exit=0
+ok: True failed: []
+run-A gates_ok= True | recon diag: {"output_samples": 36480, "length_delta_samples": 480, "matches_expected_padded_length": true, "si_sdr_db": 9.176544440658404, "rms_output_dbfs": -23.22329061669132} | tones: {"110": 59.6304455638896, "220": 59.694001286265845, "440": 58.22685302443229}
+run-B gates_ok= True | recon diag: {"output_samples": 36480, "length_delta_samples": 480, "matches_expected_padded_length": true, "si_sdr_db": 9.176544440658404, "rms_output_dbfs": -23.22329061669132} | tones: {"110": 59.6304455638896, "220": 59.694001286265845, "440": 58.22685302443229}
+run-C gates_ok= True | recon diag: {"output_samples": 36480, "length_delta_samples": 480, "matches_expected_padded_length": true, "si_sdr_db": 9.176544440658404, "rms_output_dbfs": -23.22329061669132} | tones: {"110": 59.6304455638896, "220": 59.694001286265845, "440": 58.22685302443229}
+repeatability: {"input_wav_identical": true, "tokens_npy_identical": true} {"mimi_wav_identical": true, "mimi_wav_vs_first": {"run-B": {"max_abs_diff": 0.0, "length_equal": true}, "run-C": {"max_abs_diff": 0.0, "length_equal": true}}}
+probe gates: {"probe_json_valid": true, "status_passed": true, "final_state_restored": true, "no_tokens_fabricated_in_methods": true, "all_arms_ok": true, "all_arms_gates_ok": true, "reference_encode_deterministic": true, "wav_files_present": true}

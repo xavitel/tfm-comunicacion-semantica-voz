@@ -1,0 +1,87 @@
+{
+  "run_id": "phase2a-20260902T1900Z",
+  "title": "Fase 2A · Prueba de transmisión adaptativa guiada por éxito semántico (canal limpio)",
+  "container": {
+    "name": "MIMI-LAYERED-v1",
+    "version": 1,
+    "from_mimi": [
+      "frame_rate 12.5 Hz (frame_size 1920 @ 24 kHz)",
+      "cardinalidad 2048 → 11 bits por índice",
+      "8 codebooks residuales; el prefijo de K capas es decodificable"
+    ],
+    "experimental_convention": [
+      "cabecera de 32 bytes big-endian",
+      "índices empaquetados a 11 bits MSB-first, orden frame-mayor (frame t: capas first..last), relleno a byte",
+      "CRC32 (zlib) del payload",
+      "mensajes de feedback de 16 bytes (accept/request) con CRC32",
+      "etapas K=2 (capas 1-2), K=4 (capas 3-4), K=8 (capas 5-8): nunca se retransmiten capas anteriores"
+    ],
+    "not_included": [
+      "FEC",
+      "pérdidas",
+      "cifrado",
+      "cabeceras de transporte RTP/UDP/IP"
+    ],
+    "header_layout": ">4sBBIHBBIIBBII = magic, version, flags, sample_rate, frame_size, bits, total_codebooks, n_frames, segment_id, layer_first, layer_last, payload_len, crc32"
+  },
+  "header_bytes": 32,
+  "feedback_bytes": 16,
+  "stage_layers": {
+    "2": [
+      1,
+      2
+    ],
+    "4": [
+      3,
+      4
+    ],
+    "8": [
+      5,
+      8
+    ]
+  },
+  "calibration": {
+    "split": "validation MInDS-14 (85 audios, Fase 1)",
+    "grid_thresholds": [
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "grid_features": [
+      "p_max",
+      "margin"
+    ],
+    "guards": [
+      null,
+      "avg_logprob>=-1.0",
+      "avg_logprob>=-0.7",
+      "avg_logprob>=-0.5"
+    ],
+    "tolerance": 0.02,
+    "max_mean_k": 6.0,
+    "first_grid_note": "la primera rejilla (0.30-1.00) dio p_max 0.3/0.3 en el borde inferior; se amplio una vez a 0.15-1.00 antes de congelar (solo validacion)"
+  },
+  "a_priori_targets": {
+    "accuracy_drop_vs_k8_max_pp": 3.0,
+    "mean_k_max": 6.0,
+    "must_beat_budget_matched_baseline": true
+  },
+  "phase1_run": "phase1-20260902T1630Z",
+  "remote_root": "/root/voiceexp-phase2/phase2a-20260902T1900Z",
+  "private_snapshot": "voiceexp-whatsapp-pilot-v1"
+}

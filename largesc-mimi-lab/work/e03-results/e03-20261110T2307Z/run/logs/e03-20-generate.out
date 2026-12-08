@@ -1,0 +1,115 @@
+=== 1 corpus con igualación de nivel (anexo 01) 23:11:22
+exit=0
+{
+  "status": "passed",
+  "counts": {
+    "pool_rows": 647,
+    "pool_sentences": 350,
+    "pool_qc_ok": 637,
+    "sentences_with_eligible_recording": 347,
+    "sentences_without_eligible_recording": 3,
+    "selected": 347,
+    "by_gender": {
+      "female": 227,
+      "male": 120,
+      "other": 0,
+      "unknown": 0
+    },
+    "sentence_id_range_selected": {
+      "range": [
+        1660,
+        2009
+      ],
+      "n_sentences": 347,
+      "min": 1660,
+      "max": 2009,
+      "outside": [],
+      "n_outside": 0,
+      "ok": true
+    },
+    "shared_with_e01": {
+      "n_this": 347,
+      "n_other": 337,
+      "n_shared": 337,
+      "n_only_this": 10,
+      "n_only_other": 0
+    },
+    "selected_below_sensitivity_threshold": 263,
+    "selected_peak_scaled_by_to_canonical": 3
+  },
+  "level_pool": {
+    "n": 647,
+    "female": {
+      "n": 412,
+      "gain_db_median": 37.73049261068292,
+      "rms_original_dbfs_median": -61.93049261068292
+    },
+    "male": {
+      "n": 235,
+      "gain_db_median": 2.9276496153640146,
+      "rms_original_dbfs_median": -27.127649615364014
+    },
+    "n_with_clipped_samples": 9,
+    "clipped_fraction_max": 0.0001228932584269663,
+    "n_with_fullscale_samples": 9,
+    "fullscale_fraction_max": 0.0001228932584269663,
+    "n_below_sensitivity_threshold": 480
+  },
+  "errors": []
+}
+=== 2 variantes limpias 23:11:35
+exit=0
+}
+=== 3 máscaras 23:17:46
+exit=0
+{
+  "n_samples": 347,
+  "realizations": 4511,
+  "realized_loss_base_by_condition": {
+    "iid05": {
+      "mean": 0.050875359875688454,
+      "min": 0.0,
+      "max": 0.19047619047619047
+    },
+    "iid10": {
+      "mean": 0.09948902179172078,
+      "min": 0.0,
+      "max": 0.2549019607843137
+    },
+    "ge05": {
+      "mean": 0.05014063365610394,
+      "min": 0.0,
+      "max": 0.34285714285714286
+    },
+    "ge10": {
+      "mean": 0.09974127268838379,
+      "min": 0.0,
+      "max": 0.4166666666666667
+    }
+  },
+  "masks_sha256": "1e53af4c7152e8aeb217ab52f74f79ea4d5fcc2f594cac25647db44109d45892"
+}
+=== 4 ruta sin protección (2B-Lite, G0) 23:17:47
+exit=0
+{"status": "passed", "gate_G0_all_passed": true, "jobs": 29148, "elapsed_seconds": 959.0, "errors": []}
+=== 4b retirada de WAV no analizados de la ruta sin protección 23:33:48
+n=13186
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       291G  150G  142G  52% /
+=== 5 protección, diagnóstico 23:34:11
+exit=0
+{"status": "passed", "jobs": 4164, "identity_gates": {"clean_protected_all_k8": true, "clean_repeat_wav_equals_phase1_k8": 347, "f8_a0_wav_equals_2b_lite": 12492, "f8_a0_kpf_equals_2b_rule": 12492, "expected_per_gate": 12492}, "opus_fec_smoke": null, "elapsed_seconds": 590.6, "errors": []}
+=== 6 protección, principal 23:44:03
+exit=0
+{"status": "passed", "jobs": 12492, "identity_gates": {"ar_k8_identical_to_r8": 0, "ax_k8_identical_to_x8": 0, "expected": 4164}, "opus_fec_smoke": null, "elapsed_seconds": 502.2, "errors": []}
+=== 6b retirada de WAV no analizados de X8 (descartada en 2C) 23:52:27
+n=4164
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       291G  155G  136G  54% /
+=== 7 trabajos ASR 23:52:35
+exit=0
+{"kind": "e03-jobs", "protocol_id": "e03-fleurs-enus-test-v1", "language": "en", "n_samples": 347, "jobs": 30883, "expected": 30883, "jobs_per_sample": 89, "duplicates": 0, "missing": [], "unexpected": [], "missing_wav": [], "n_missing_wav": 0, "spot": {"n": 24, "seed": 20261110, "label": "e03-spot"}, "ok": true}
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       291G  155G  136G  54% /
+15G	/root/voiceexp-e03/e03-20261110T2307Z
+GENERATE_OK 23:52:35

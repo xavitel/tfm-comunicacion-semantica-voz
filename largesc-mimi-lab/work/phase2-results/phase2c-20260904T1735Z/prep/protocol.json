@@ -1,0 +1,300 @@
+{
+  "kind": "phase2c-protocol",
+  "status": "FROZEN (L3) · congelado antes de generar cualquier audio evaluado",
+  "created_utc": "2026-09-04T15:35:56Z",
+  "plan": {
+    "path": "C:\\Users\\Javier Espejo\\Documents\\Codex\\2026-09-03\\realtime-voice-chat\\outputs\\planes-voiceexp\\02_PLAN_2C_PROTECCION.md",
+    "version": "1.2",
+    "sha256": "e619be1ed074d146d410f4f22bb25e1e199fb1e1a15f4134ceb770f311534611"
+  },
+  "sources": {
+    "masks": {
+      "path": "work/phase2-results/phase2b-lite-20260902T2150Z/plan/masks.jsonl",
+      "sha256": "48e1c066f173efce183acfca0e35366da69c92bb7ed5ca4493b9ea548e881104"
+    },
+    "plan_2b": {
+      "path": "work/phase2-results/phase2b-lite-20260902T2150Z/plan/plan.json",
+      "sha256": "0f32d23d010d959aedaf3e2bca3f765489cbd194d7661603435093ddd8ea42e1"
+    },
+    "eval_2b": {
+      "path": "work/phase2-results/phase2b-lite-20260902T2150Z/eval/by_condition_arm.csv",
+      "sha256": "c4f1d3a5918937a9fd2057ba45d0590407e6ef8c5ff282eb4fc10bc18a674dfb"
+    },
+    "policy_2a": {
+      "path": "work/phase2-results/phase2a-20260902T1900Z/public/policy/policy.json",
+      "sha256": "a67abb6ba0480fc70ee6c56e08a1dd5bacbcb8c40a065a3c1bcc40c5a77ae25e"
+    },
+    "phase2": {
+      "path": "src/largesc_mimi_lab/phase2.py",
+      "sha256": "a7a491df84773909d0ae4277276065a08cfe163b2333d80accefd171aca9e5e7"
+    },
+    "phase2b": {
+      "path": "src/largesc_mimi_lab/phase2b.py",
+      "sha256": "8b9e2fb23dce20e13967b46dd5446ee0c148b21399dcb67fd833e82c2567bea1"
+    },
+    "phase2c": {
+      "path": "src/largesc_mimi_lab/phase2c.py",
+      "sha256": "af079010500340bcf224c2be13f5a6828cbb73070660815e5e86ee9b6ca5306d"
+    },
+    "mask_analysis_script": {
+      "path": "scripts/phase2c-mask-analysis.py",
+      "sha256": "218bb47dd65513387f2b6629aab4f868abd5014fd74721a1fc30f896546400ed"
+    }
+  },
+  "container": {
+    "name": "MIMI-LAYERED-v3",
+    "version": 3,
+    "base": "MIMI-LAYERED-v2 (Fase 2B-Lite): slot de 2 frames = 160 ms, un paquete por slot y franja, índices de 11 bits MSB-first en orden frame-mayor, relleno a byte",
+    "tiers": {
+      "1": "capas 1-2 (etapa K=2)",
+      "2": "capas 3-4 (etapa K=4)",
+      "3": "capas 5-8 (etapa K=8)"
+    },
+    "session_header": "29 bytes big-endian: magic MLV3, version, flags, sample_rate, frame_size, bits, total_codebooks, n_frames, segment_id, scheme, final_k, deadline_slots, crc32; viaja dentro del primer paquete portador (sin paquete de transporte adicional)",
+    "packet_header": "4 bytes: (version<<4 | tier<<2 | flags), slot uint16, CRC-8 (poly 0x07) de cabecera+cuerpo; flag 0x1 = paquete de un frame; tier 0 = cabecera de cierre",
+    "carrier": "el paquete del tier 1 del slot t es el portador: lleva su payload y, en los esquemas protegidos, un bloque de redundancia de 12 bytes; perder el portador pierde ambos",
+    "redundancy_block": "12 bytes = cabecera de 6 B [(version<<4|scheme<<2|flags), ref_slot uint16, unit_id, data_len, CRC-8] + 6 B de datos con relleno a cero; flags bit0 = válido, bit1 = cierre",
+    "reserved_field": "unit_id existe en repeat/xor/uniform (0 en repeat/xor) para igualar tamaños entre brazos (§6)",
+    "unit": "unidad de 6 bytes; un slot K=8 de 2 frames tiene 4 unidades (tier 1 ×1 de 6 B, tier 2 ×1 de 6 B, tier 3 ×2 de 6+5 B); data_len registra la longitud real",
+    "schemes": {
+      "none": "F8: sin bloque de redundancia; recepción idéntica a 2B-Lite",
+      "repeat": "R8/AR: copia de la unidad de tier 1 del slot t−1 en el portador de t",
+      "xor": "X8/AX (secundario): paridad de los bloques de tier 1 de t−1 y t−2; recupera solo si el otro operando es conocido",
+      "uniform": "U8: una unidad del slot t−1 elegida por ciclo determinista entre las 4 posiciones, fase inicial = sha256(sample_id) mod 4"
+    },
+    "closing_packet": "un paquete de cierre por audio protegido, en el índice de slot n_slots, con la última copia/paridad; disponible en n_slots×160 ms; su pérdida se sortea con la continuación determinista del generador base",
+    "start_rule": "sin dato previo (portador 0, y portador 1 en xor) se emite un bloque válido=0 del mismo tamaño; no hay recuperación posible en esos slots",
+    "reception_rule": "prefijo por slot sobre franjas utilizables antes del plazo: la franja t solo cuenta si todas las inferiores del mismo slot son utilizables; los tiers superiores se guardan en búfer aunque falte tier 1 y se reaplica el prefijo si tier 1 se recupera a tiempo; K ∈ {0, 2, 4, 8}",
+    "partial_units": "si faltan fragmentos para completar el payload de una franja, no se cuenta como recuperada",
+    "timing": "disponibilidad del paquete del slot s = s×160 ms; plazo = (s + deadline_slots)×160 ms; principal deadline_slots=2 (320 ms), sensibilidad 1 (160 ms); llegada exactamente en el plazo se admite",
+    "late_recovery": "una franja recuperada después de su plazo se registra (k_unlocked, unlock_ms) pero no se usa para decodificar",
+    "application_bytes": "cabecera de sesión + cabeceras de paquete + payloads + bloques de redundancia + paquetes de cierre + feedback",
+    "wire_bytes": "application_bytes + 40 B (IPv4+UDP+RTP) por paquete (incluido el cierre) y por feedback; sensibilidad separada a 4 B",
+    "not_included": [
+      "retransmisión",
+      "pérdida/retraso del feedback",
+      "cifrado",
+      "jitter",
+      "capa de enlace",
+      "conformidad RFC 2198/5109 (solo precedente de diseño)"
+    ]
+  },
+  "arms": {
+    "block_A_fixed_k8": {
+      "F8": "K=8 sin redundancia (esquema none); referencia histórica, recepción idéntica a 2B-Lite",
+      "R8": "K=8 con repetición diferida del tier 1 (esquema repeat)",
+      "U8": "K=8 con repetición distribuida por ciclo determinista entre las 4 unidades (esquema uniform); mismo presupuesto y calendario que R8",
+      "X8": "K=8 con paridad XOR del tier 1 de t−1 y t−2 (esquema xor); secundario",
+      "O6": "Opus 6 kbit/s histórico de 2B-Lite bajo la misma máscara base; no igualado en presupuesto"
+    },
+    "block_B_adaptive": {
+      "A0": "política 2A congelada sin protección (histórica)",
+      "AR": "política 2A con tier 1 protegido por repetición; decide con su propia confianza, no copia las decisiones de A0",
+      "AX": "política 2A con tier 1 protegido por XOR; secundario"
+    },
+    "sensitivities": {
+      "opus_fec": "Opus 6k con FEC en banda (LBRR); se incluye solo si el smoke R5 confirma SILK/LBRR, agrupamiento, decode_fec, estado del decoder y plazo",
+      "opus_budget_matched": "Opus al bitrate de payload que quepa en un presupuesto de red fijo derivado solo de longitudes de los brazos MIMI; si no hay configuración válida se registra «sin punto factible con este paqueteado»",
+      "deadline_160ms": "mismo protocolo con deadline_slots=1; no se elige retrospectivamente el plazo más favorable",
+      "rohc": "sensibilidad idealizada de 4 bytes de transporte"
+    },
+    "scope": {
+      "adaptive_policy_evaluation": "solo MInDS-14 (70 audios); FLEURS no tiene tarea de intención validada y se usa solo para WER en brazos fijos"
+    }
+  },
+  "budgets_bytes": {
+    "session_header": 29,
+    "packet_header": 4,
+    "redundancy_block": 12,
+    "redundancy_header": 6,
+    "redundancy_unit_data": 6,
+    "closing_packet_total": 16,
+    "feedback_message": 16,
+    "wire_overhead_per_packet": 40,
+    "wire_overhead_rohc_sensitivity": 4,
+    "protection_app_bytes_per_audio": "12 × n_slots + 16 (bloques de redundancia en portadores existentes + paquete de cierre)",
+    "protection_wire_bytes_per_audio": "protection_app_bytes + 40 (un único paquete de red adicional: el cierre)",
+    "measured_on_the_100_audios": {
+      "n_slots_mean": {
+        "minds14": 57.43,
+        "fleurs": 69.17,
+        "all": 60.95
+      },
+      "protection_app_bytes_mean": {
+        "minds14": 705.1,
+        "fleurs": 846.0,
+        "all": 747.4
+      },
+      "protection_wire_bytes_mean": {
+        "minds14": 745.1,
+        "fleurs": 886.0,
+        "all": 787.4
+      },
+      "relative_overhead_minds14": {
+        "k8_app": "+32.7 %",
+        "k8_wire": "+7.9 %",
+        "adaptive_iid10_app": "+53.0 %",
+        "adaptive_iid10_wire": "+12.1 %"
+      },
+      "note": "corrige la estimación previa de 2B-Lite (≈+17 % app / ≈+4 % wire), que contaba solo 6 bytes de payload sin señalización ni cierre"
+    },
+    "accounting_rule": "application_bytes = sesión + cabeceras + payloads + bloques de redundancia + cierres + feedback; wire_bytes = application + 40 B por paquete (incluido el cierre) y por feedback; se informan bytes enviados y recibidos; bitrate agregado = suma de bits / suma de duraciones de la misma población"
+  },
+  "timing": {
+    "slot_ms": 160.0,
+    "availability": "el paquete del slot s está disponible en s × 160 ms; el cierre en n_slots × 160 ms",
+    "deadline_main_ms": 320.0,
+    "deadline_sensitivity_ms": 160.0,
+    "inclusive_deadline": "una llegada en el instante exacto del plazo se admite (lectura declarada; con 160 ms la copia de repetición llega justo en el límite)",
+    "late_recovery": "se registra y no se usa",
+    "separated_phases": [
+      "disponibilidad de paquete",
+      "espera de recuperación",
+      "codificación/decodificación",
+      "ASR",
+      "rondas de feedback"
+    ],
+    "not_streaming": "el plazo pertenece al modelo temporal simulado sobre enunciado completo; no convierte el pipeline offline en streaming ni acredita tiempo real"
+  },
+  "loss_model": {
+    "conditions": [
+      "iid05",
+      "iid10",
+      "ge05",
+      "ge10"
+    ],
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "reuse": "matrices exactas de 2B-Lite (masks.jsonl), sin regenerar ni aumentar semillas",
+    "closing_packet_loss": "continuación determinista del mismo generador base a n_slots+1 franjas; el prefijo de n_slots coincide bit a bit con las máscaras congeladas (verificado 1300/1300 en el análisis de máscaras). Los cierres no son infalibles",
+    "carrier_loss": "el bloque de redundancia viaja en el paquete del tier 1: su pérdida elimina también la protección que transportaba",
+    "feedback": "perfecto (supuesto explícito); no es transporte real ni tiempo real demostrado"
+  },
+  "uniform_control": {
+    "cycle_length": 4,
+    "phase_rule": "sha256('phase2c-uniform|' + sample_id) mod 4, fijada antes de mirar resultados",
+    "unit_map_full_slot": {
+      "0": "tier 1 (6 B)",
+      "1": "tier 2 (6 B)",
+      "2": "tier 3 unidad 0 (6 B)",
+      "3": "tier 3 unidad 1 (5 B)"
+    },
+    "partial_tier": "tier 3 necesita sus dos unidades: una sola unidad repetida nunca lo reconstruye y no se cuenta como recuperado",
+    "last_odd_slot": "un último slot de un frame solo tiene 3 unidades; si el ciclo apunta a la unidad 3 se emite un bloque inválido del mismo tamaño",
+    "report": "proporciones por tier y por bytes útiles; no se llamará «uniforme» a una protección que privilegie sistemáticamente tier 1"
+  },
+  "metrics": {
+    "primary": [
+      "MInDS: accuracy del receptor por audio, condición, semilla y brazo",
+      "R8 − U8 con bytes idénticos",
+      "AR − A0 con bytes y espera añadida"
+    ],
+    "secondary": [
+      "WER/CER FLEURS en brazos fijos",
+      "fracción de slots base perdidos y recuperados antes del plazo",
+      "distribución y longitud de huecos residuales",
+      "recuperación tardía",
+      "K efectivo por frame y K solicitado",
+      "rondas y latencia",
+      "LSD de propagación solo como diagnóstico acústico"
+    ],
+    "statistics": "diferencias emparejadas por audio y semilla; bootstrap por audio conservando juntas sus tres semillas y los brazos; resultados por semilla por separado; no usar 210 filas audio×semilla como 210 observaciones independientes; familia primaria declarada y ajuste, resto descriptivo",
+    "framing": "estudio derivado de desarrollo, no confirmación independiente"
+  },
+  "reference_values_2b_lite": {
+    "source": "work/phase2-results/phase2b-lite-20260902T2150Z/eval/by_condition_arm.csv (denominador 210 filas = 70 MInDS × 3 semillas)",
+    "accuracy_exact": {
+      "iid05": {
+        "A0_adaptive": 0.8904761904761905,
+        "F8_k8": 0.9238095238095237,
+        "O6": 0.9380952380952382
+      },
+      "iid10": {
+        "A0_adaptive": 0.7714285714285714,
+        "F8_k8": 0.8142857142857144,
+        "O6": 0.919047619047619
+      },
+      "ge05": {
+        "A0_adaptive": 0.8952380952380953,
+        "F8_k8": 0.9142857142857143,
+        "O6": 0.9476190476190477
+      },
+      "ge10": {
+        "A0_adaptive": 0.8380952380952381,
+        "F8_k8": 0.8714285714285714,
+        "O6": 0.9238095238095237
+      }
+    },
+    "gap_A0_to_O6": {
+      "iid05": 0.04761904761904767,
+      "iid10": 0.14761904761904762,
+      "ge05": 0.05238095238095242,
+      "ge10": 0.08571428571428563
+    },
+    "half_gap_target_accuracy": {
+      "iid05": 0.9142857142857143,
+      "iid10": 0.8452380952380952,
+      "ge05": 0.9214285714285715,
+      "ge10": 0.880952380952381
+    },
+    "wire_bytes_per_audio_mean": {
+      "O6": 12122.65,
+      "F8_k8": 9467.97,
+      "A0_iid10": 6155.647619047619
+    },
+    "note": "las cifras redondeadas del informe 2B-Lite (0,845 / 0,881) coinciden con estas medias exactas; la incertidumbre principal se recalcula en L2 (addendum estadístico), no aquí"
+  },
+  "scientific_gates": {
+    "validity": "todas las puertas técnicas superadas y datos completos; un fallo técnico invalida las conclusiones del brazo afectado",
+    "uep_specific_value": {
+      "criterion": "R8 supera a U8 en la media por audio de IID10 y GE10, al mismo tráfico y plazo",
+      "reporting": "intervalo (bootstrap por audio) y tamaño de efecto; si el intervalo incluye cero, evidencia INCONCLUSA aunque la media favorezca a UEP",
+      "precondition": "igualdad exacta de bytes y calendario R8/U8 por audio (verificada en L8)"
+    },
+    "engineering_gates_to_continue": [
+      "AR recupera ≥ 50 % de la brecha A0→O6 en IID10 (accuracy ≥ 0,8452380952380952) y en GE10 (≥ 0,880952380952381)",
+      "AR mantiene ≥ 20 % menos wire_bytes que O6 sobre los mismos MInDS (≤ 9698,12 bytes por audio de media)",
+      "la espera de protección no supera 320 ms",
+      "en iid05 y ge05, AR no empeora más de 2 puntos de accuracy respecto a A0 (≥ 0,8704761904761905 y ≥ 0,8752380952380953)"
+    ],
+    "recovered_fraction_formula": "(accuracy_AR − accuracy_A0) / (accuracy_O6 − accuracy_A0) con cifras exactas; si el denominador es cero o negativo, no se usa el cociente y se reporta la diferencia directa",
+    "status_of_targets": "propuestas de ingeniería congeladas antes de ejecutar; no son evidencia de significación ni de no inferioridad",
+    "selection_for_2h1": [
+      "R (repetición) es la candidata principal si cumple las puertas",
+      "X solo la sustituye si cumple las mismas puertas y mejora ≥ 2 puntos la media de accuracy de IID10/GE10 sin superar sus bytes ni su plazo",
+      "si ninguna cumple, 2H-1 puede evaluar R como prueba de un resultado negativo, dejando su estado claro",
+      "toda elección se registra como selección sobre desarrollo"
+    ]
+  },
+  "r3_operational_rule": {
+    "trigger": "R2 mide el diagnóstico «tier 1 entregado perfectamente» sobre los 100 audios; si queda por debajo de 0,845 en IID10 o de 0,881 en GE10",
+    "frozen_decision": [
+      "1. No se rebaja ninguna puerta ni umbral después de observar el diagnóstico; la puerta original se mantiene y se registra que la evidencia preliminar la hace poco plausible.",
+      "2. Si el diagnóstico alcanza ambos valores (≥ 0,845 IID10 y ≥ 0,881 GE10), la campaña continúa completa (R4–R8).",
+      "3. Si queda por debajo en alguna de las dos condiciones pero por encima de la accuracy histórica de F8 sin protección de la misma condición (0,8142857142857144 IID10 / 0,8714285714285714 GE10), se ejecuta un cierre reducido: solo el bloque A a K=8 fijo (F8, R8, U8, X8) sobre MInDS y FLEURS más el O6 histórico reutilizado; el bloque B adaptativo (A0/AR/AX) queda fuera salvo autorización nueva y explícita.",
+      "4. Si queda por debajo de la accuracy histórica de F8 en alguna de las dos condiciones, la campaña se cierra tras el bloque A y se documenta que la pérdida de tier 1 no es el cuello de botella dominante.",
+      "5. Cualquier umbral nuevo pertenece a un protocolo exploratorio nuevo, no a la Fase 2C."
+    ],
+    "note": "el diagnóstico no es un techo matemático de accuracy: ASR, clasificador y política pueden ser no monótonos"
+  },
+  "conservative_readings": {
+    "start_of_utterance": "los portadores sin dato previo (slot 0 en repeat/uniform; slots 0 y 1 en xor) emiten un bloque inválido del mismo tamaño en lugar de rellenar con ceros y permitir una recuperación ficticia",
+    "xor_second_operand": "no se supone que la paridad reconstruya dos pérdidas desconocidas; el encadenamiento solo usa información llegada con anterioridad, y una recuperación posterior al plazo del slot afectado se descarta",
+    "data_len_field": "se transmite aunque las longitudes sean deducibles del protocolo (n_frames de la cabecera de sesión), en lugar de omitirlo",
+    "unit_id_in_repeat_xor": "campo reservado presente y transmitido para igualar tamaños entre brazos",
+    "invalid_crc": "todo paquete con CRC inválido se descarta como perdido y se cuenta",
+    "closing_packet": "un cierre por audio protegido, sujeto a pérdida por la continuación del generador",
+    "deadline_inclusive": "llegada exactamente en el plazo admitida; declarado explícitamente porque con 160 ms decide si la repetición cuenta"
+  },
+  "out_of_scope_local_block": [
+    "decodificar MIMI real",
+    "ASR",
+    "acceso a S3 o a la VM",
+    "campaña GPU",
+    "commit/push",
+    "corpus privado"
+  ]
+}

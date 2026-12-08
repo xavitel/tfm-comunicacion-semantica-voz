@@ -1,0 +1,649 @@
+{
+  "kind": "phase1-variant-generation",
+  "title": "Benchmark de preservación lingüística y semántica en canal limpio (Fase 1)",
+  "started_utc": "2026-09-02T18:45:03Z",
+  "config": {
+    "run_dir": "/root/voiceexp-phase2/phase2a-20260902T1900Z",
+    "manifest": null,
+    "roles": [
+      "validation"
+    ],
+    "device": "cuda:0",
+    "checkpoint_path": null,
+    "limit": null,
+    "truncation_check_count": 4,
+    "strict_offline": true,
+    "conditions": [
+      "original",
+      "mimi_k1",
+      "mimi_k2",
+      "mimi_k4",
+      "mimi_k8",
+      "opus_6k",
+      "opus_12k",
+      "opus_24k"
+    ],
+    "mimi_reduction_method": "B: un único encode a K_ref=8 + truncación física codes[:, :K]; sin relleno de ceros",
+    "opus": {
+      "mode": "CBR",
+      "frame_ms": 20,
+      "application": "VOIP",
+      "complexity": 10,
+      "losses": "none",
+      "fec": "off (por defecto)",
+      "dtx": "off (por defecto)"
+    },
+    "sample_count": 85
+  },
+  "rate_table": [
+    {
+      "condition": "original",
+      "family": "reference",
+      "nominal_bps": null,
+      "rate_kind": null,
+      "comparable_as_transport_bitrate": false,
+      "note": "Sin códec."
+    },
+    {
+      "condition": "mimi_k1",
+      "family": "mimi",
+      "nominal_bps": 137.5,
+      "rate_kind": "tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión",
+      "comparable_as_transport_bitrate": false,
+      "note": "Índices de codebook a 12,5 Hz; sin framing, índices de paquete, protección, cabeceras ni transporte."
+    },
+    {
+      "condition": "mimi_k2",
+      "family": "mimi",
+      "nominal_bps": 275.0,
+      "rate_kind": "tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión",
+      "comparable_as_transport_bitrate": false,
+      "note": "Índices de codebook a 12,5 Hz; sin framing, índices de paquete, protección, cabeceras ni transporte."
+    },
+    {
+      "condition": "mimi_k4",
+      "family": "mimi",
+      "nominal_bps": 550.0,
+      "rate_kind": "tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión",
+      "comparable_as_transport_bitrate": false,
+      "note": "Índices de codebook a 12,5 Hz; sin framing, índices de paquete, protección, cabeceras ni transporte."
+    },
+    {
+      "condition": "mimi_k8",
+      "family": "mimi",
+      "nominal_bps": 1100.0,
+      "rate_kind": "tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión",
+      "comparable_as_transport_bitrate": false,
+      "note": "Índices de codebook a 12,5 Hz; sin framing, índices de paquete, protección, cabeceras ni transporte."
+    },
+    {
+      "condition": "opus_6k",
+      "family": "opus",
+      "nominal_bps": 6000.0,
+      "rate_kind": "bitrate CBR solicitado a libopus (payload; sin cabeceras RTP/UDP/IP)",
+      "comparable_as_transport_bitrate": true,
+      "note": "Payload de paquetes Opus de 20 ms; sin cabeceras RTP/UDP/IP."
+    },
+    {
+      "condition": "opus_12k",
+      "family": "opus",
+      "nominal_bps": 12000.0,
+      "rate_kind": "bitrate CBR solicitado a libopus (payload; sin cabeceras RTP/UDP/IP)",
+      "comparable_as_transport_bitrate": true,
+      "note": "Payload de paquetes Opus de 20 ms; sin cabeceras RTP/UDP/IP."
+    },
+    {
+      "condition": "opus_24k",
+      "family": "opus",
+      "nominal_bps": 24000.0,
+      "rate_kind": "bitrate CBR solicitado a libopus (payload; sin cabeceras RTP/UDP/IP)",
+      "comparable_as_transport_bitrate": true,
+      "note": "Payload de paquetes Opus de 20 ms; sin cabeceras RTP/UDP/IP."
+    }
+  ],
+  "safety": {
+    "download_attempted": false,
+    "private_audio_used": false,
+    "mimi_runner_used": false,
+    "losses": false,
+    "meanvc2": false,
+    "moshi_lora": false,
+    "streaming": false
+  },
+  "samples": [
+    {
+      "sample_id": "minds-60265cc9dc3604f481bcb300",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60265ddec7abb7f83213813c",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60265e0ec7abb7f83213813f",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60265fdac7abb7f832138148",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60265fe0dc3604f481bcb32c",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-6026607dc7abb7f832138156",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266095dc3604f481bcb341",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602660c0c7abb7f832138160",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602660eacfa37e1cf217af51",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266118dc3604f481bcb34d",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266157dc3604f481bcb359",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-6026615bcfa37e1cf217af58",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266171c7abb7f832138193",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266176cfa37e1cf217af5a",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266198dc3604f481bcb36b",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-6026619bc7abb7f8321381a0",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602661cac421a821df7c16f5",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602661f3c7abb7f8321381c4",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266206dc3604f481bcb380",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-6026621ec7abb7f8321381d3",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-6026623fc7abb7f8321381e0",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266243dc3604f481bcb383",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-6026628dc7abb7f832138209",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602662aac7abb7f83213821e",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602662abc7abb7f832138220",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602662d4c7abb7f83213823c",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602662ddc7abb7f83213823f",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-6026630ddc3604f481bcb3a5",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266315c7abb7f832138256",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-6026632dc7abb7f832138266",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266349c7abb7f83213827b",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-6026636ac421a821df7c1716",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266395c7abb7f8321382b3",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602663a2dc3604f481bcb3bb",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602663a2dc3604f481bcb3bc",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602663c1c7abb7f8321382ce",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602663fbc7abb7f8321382ea",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266415dc3604f481bcb3f3",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266427c421a821df7c1724",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266446dc3604f481bcb410",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266469dc3604f481bcb42e",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266482dc3604f481bcb441",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266486dc3604f481bcb444",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266491dc3604f481bcb449",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602664bddc3604f481bcb471",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602664c8dc3604f481bcb47a",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602664fbdc3604f481bcb4ab",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266532c7abb7f83213834e",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266564c7abb7f832138375",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-6026657dc7abb7f83213838a",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266591c7abb7f83213839f",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602665b4c7abb7f8321383c5",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602665c8c7abb7f8321383d6",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602665dfc7abb7f8321383f4",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602665f5c421a821df7c175a",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266601c7abb7f832138419",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266619c7abb7f832138436",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266620c7abb7f832138440",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266635c421a821df7c1765",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-6026663cc7abb7f832138461",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266663cfa37e1cf217afbd",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-6026667dc7abb7f8321384bb",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-6026668cc7abb7f8321384d5",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-6026668ec7abb7f8321384d9",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-6026669bc7abb7f8321384eb",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-6026669ddc3604f481bcb58b",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602666a3c7abb7f8321384f5",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602666a6c7abb7f8321384f7",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602666a6c7abb7f8321384f8",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602666b3c7abb7f832138507",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602666bacfa37e1cf217afcb",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602666cdc7abb7f832138527",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602666d2cfa37e1cf217afd0",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602666dacfa37e1cf217afd3",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602666e7c7abb7f832138551",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602666e9c7abb7f832138553",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602666efc7abb7f83213855b",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-602666f4dc3604f481bcb5aa",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266705c7abb7f832138579",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266725cfa37e1cf217afdd",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-6026672ec7abb7f8321385a9",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266735c7abb7f8321385b3",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266774c7abb7f8321385e4",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266777dc3604f481bcb5c3",
+      "status": "ok",
+      "errors": []
+    },
+    {
+      "sample_id": "minds-60266a26dc3604f481bcb5d0",
+      "status": "ok",
+      "errors": []
+    }
+  ],
+  "status": "passed",
+  "errors": [],
+  "preflight": {
+    "ready": true,
+    "reason": "Pesos MIMI encontrados en caché local: /root/.cache/huggingface/hub/models--kyutai--moshiko-pytorch-bf16/snapshots/2bfc9ae6e89079a5cc7ed2a68436010d91a3d289/tokenizer-e351c8d8-checkpoint125.safetensors",
+    "source": "local_hf_cache"
+  },
+  "model_file": {
+    "path": "/root/.cache/huggingface/hub/models--kyutai--moshiko-pytorch-bf16/snapshots/2bfc9ae6e89079a5cc7ed2a68436010d91a3d289/tokenizer-e351c8d8-checkpoint125.safetensors",
+    "size_bytes": 384644900,
+    "sha256": "09b782f0629851a271227fb9d36db65c041790365f11bbe5d3d59369cf863f50"
+  },
+  "runtime": {
+    "python": "3.11.15",
+    "platform": "Linux-6.8.0-1061-aws-x86_64-with-glibc2.35",
+    "torch": "2.7.1+cu126",
+    "cuda_available": true,
+    "cuda_version": "12.6",
+    "cuda_device_name": "NVIDIA L4",
+    "moshi": "0.2.13"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "executable": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/bin/python",
+    "platform": "Linux-6.8.0-1061-aws-x86_64-with-glibc2.35",
+    "sys_path": [
+      "/root/voiceexp-phase1/phase1-20260902T1630Z/code/src",
+      "/root/voiceexp-phase1/phase1-20260902T1630Z/code/scripts",
+      "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/nvidia_cutlass_dsl/dsl_packages",
+      "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/nvidia_cutlass_dsl/dsl_packages",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python311.zip",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11",
+      "/root/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/lib/python3.11/lib-dynload",
+      "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages",
+      "/opt/semantic-voice-communication/experiments/network_robustness/largesc/src"
+    ],
+    "env": {
+      "PYTHONPATH": null,
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "LD_LIBRARY_PATH": null,
+      "CUDA_VISIBLE_DEVICES": null,
+      "VIRTUAL_ENV": null
+    },
+    "modules": {
+      "torch": {
+        "version": "2.7.1+cu126",
+        "location": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/torch"
+      },
+      "moshi": {
+        "version": "0.2.13",
+        "location": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/moshi"
+      },
+      "numpy": {
+        "version": "2.2.6",
+        "location": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/numpy"
+      },
+      "soundfile": {
+        "version": "0.14.0",
+        "location": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages"
+      },
+      "huggingface_hub": {
+        "version": "0.36.2",
+        "location": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/huggingface_hub"
+      }
+    },
+    "utc": "2026-09-02T18:45:04Z",
+    "shadowing_check": {
+      "forbidden_path_fragments": [
+        "/opt/largesc-web/site-packages"
+      ],
+      "modules_loaded_from_forbidden_paths": [],
+      "ok": true
+    }
+  },
+  "model": {
+    "frame_rate": 12.5,
+    "sample_rate": 24000,
+    "frame_size": 1920,
+    "cardinality": 2048,
+    "bits_per_token": 11.0,
+    "num_codebooks_active": 8,
+    "total_codebooks": 32,
+    "quantizer_class": "SplitResidualVectorQuantizer",
+    "n_q_semantic": 1,
+    "rvq_rest_n_q": 7,
+    "is_streaming": false
+  },
+  "libopus_version": "libopus 1.3.1",
+  "warmup_seconds": 2.4934953849988233,
+  "final_state": {
+    "num_codebooks_active": 8,
+    "stateless": true
+  },
+  "counts": {
+    "samples": 85,
+    "ok": 85,
+    "failed": 0,
+    "asr_jobs": 680,
+    "truncation_checks": 4
+  },
+  "truncation_checks": {
+    "checked": 4,
+    "all_equal": 4,
+    "failures": [],
+    "ok": true
+  },
+  "elapsed_seconds": 90.5629427519998,
+  "finished_utc": "2026-09-02T18:46:33Z"
+}

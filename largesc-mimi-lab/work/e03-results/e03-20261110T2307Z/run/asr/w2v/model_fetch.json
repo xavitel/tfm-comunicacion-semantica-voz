@@ -1,0 +1,78 @@
+{
+  "kind": "e03a1-fetch-model",
+  "amendment_id": "e03-fleurs-enus-test-v1-receiver2",
+  "started_utc": "2026-11-10T23:53:14Z",
+  "repo_id": "jonatasgrosman/wav2vec2-xls-r-1b-english",
+  "revision_pinned": "24ee09749bb6c198a8c90ae24e2d0b5a43efd533",
+  "allow_patterns": [
+    "config.json",
+    "preprocessor_config.json",
+    "vocab.json",
+    "special_tokens_map.json",
+    "pytorch_model.bin"
+  ],
+  "ignore_patterns": [
+    "language_model/*",
+    "alphabet.json",
+    "*.msgpack",
+    "flax_model*",
+    "tf_model*",
+    "*.safetensors",
+    "*.h5"
+  ],
+  "local_files_only": false,
+  "status": "passed",
+  "errors": [],
+  "huggingface_hub": "0.28.1",
+  "revision_resolved_remote": "24ee09749bb6c198a8c90ae24e2d0b5a43efd533",
+  "download_seconds": 70.68584182199993,
+  "snapshot": {
+    "snapshot_dir": "/root/.cache/huggingface/hub/models--jonatasgrosman--wav2vec2-xls-r-1b-english/snapshots/24ee09749bb6c198a8c90ae24e2d0b5a43efd533",
+    "snapshot_name": "24ee09749bb6c198a8c90ae24e2d0b5a43efd533",
+    "revision_matches": true,
+    "files": {
+      "pytorch_model.bin": {
+        "present": true,
+        "size": 3850481841,
+        "sha256": "a89f9eaf110691dbb7d717a7dc1ce8a23825ff31404da81abebcda49c8a8ddd3",
+        "ok": true
+      },
+      "vocab.json": {
+        "present": true,
+        "size": 300,
+        "sha256": "1ec5eeced764da0e4a4d2e95c1c3470c3235222db0182088beac3e7c67eda8ff",
+        "ok": true
+      },
+      "config.json": {
+        "present": true,
+        "size": 2037,
+        "sha256": "4c4537a86a504a859d250a2fae28cc96be4b4be74dc07b9d75235491b2cdb3bf",
+        "ok": true
+      },
+      "preprocessor_config.json": {
+        "present": true,
+        "size": 260,
+        "sha256": "8f9f560daa144e525174a9ce159ac4d168e010006d6c3e46cad02cae72a6c5ad",
+        "ok": true
+      },
+      "special_tokens_map.json": {
+        "present": true,
+        "size": 85,
+        "sha256": "bb7068de1150661a10b55f9e4b12a0e77af8bf91f5e45e1b58afaf1d0e17f675",
+        "ok": true
+      }
+    },
+    "extra_files": [],
+    "ok": true
+  },
+  "ok": true,
+  "finished_utc": "2026-11-10T23:54:27Z",
+  "e03_wrapper": {
+    "protocol_id": "e03-fleurs-enus-test-v1",
+    "receiver_id": "e03-fleurs-enus-test-v1-receiver2",
+    "wrapped_script": "scripts/e01a1-fetch-model.py",
+    "wrapped_sha256": "aa624130360690e6e10be4a410500f8a3b020194ae25882cd344e9990fca0966",
+    "repo_id": "jonatasgrosman/wav2vec2-xls-r-1b-english",
+    "revision": "24ee09749bb6c198a8c90ae24e2d0b5a43efd533"
+  }
+}

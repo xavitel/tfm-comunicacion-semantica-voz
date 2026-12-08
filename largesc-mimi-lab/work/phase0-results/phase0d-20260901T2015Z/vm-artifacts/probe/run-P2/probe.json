@@ -1,0 +1,1089 @@
+{
+  "schema_version": 1,
+  "kind": "mimi-codebook-hierarchy-probe-phase0",
+  "title": "Validación empírica de la jerarquía y reducción de codebooks MIMI",
+  "run_id": "P2",
+  "started_utc": "2026-09-01T20:31:26Z",
+  "finished_utc": "2026-09-01T20:31:32Z",
+  "code_fingerprint": {
+    "git_commit": null,
+    "git_dirty": null,
+    "source_sha256": "d800d64d8f1dd24608ee5fabe3fd0a79542fb138b215ae0d56f670f02528485f",
+    "fingerprinted_files": [
+      "audio.py",
+      "preflight.py",
+      "runner.py",
+      "types.py"
+    ],
+    "extra_files_sha256": {
+      "scripts/mimi-codebook-probe.py": "85e403501e60380ac84a702400759471004aecbc639185cf364538b794adceeb",
+      "src/largesc_mimi_lab/phase0.py": "c4511e1573a8c5f737a320d1d58d5ca41d5a5f5a6375063abd717a89f5c5f966"
+    }
+  },
+  "runtime": {
+    "python": "3.11.15",
+    "platform": "Linux-6.8.0-1061-aws-x86_64-with-glibc2.35",
+    "torch": "2.7.1+cu126",
+    "cuda_available": true,
+    "cuda_version": "12.6",
+    "cuda_device_name": "NVIDIA L4",
+    "moshi": "0.2.13"
+  },
+  "config": {
+    "device": "cuda:0",
+    "duration_seconds": 1.5,
+    "seed": 0,
+    "codebooks": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "reference_codebooks": 8,
+    "include_zero_fill_control": true,
+    "strict_offline": true
+  },
+  "safety": {
+    "download_attempted": false,
+    "private_audio_used": false,
+    "audio_source": "synthetic-local",
+    "mimi_runner_used": false,
+    "ecapa": false,
+    "asr": false,
+    "meanvc2": false,
+    "seedvc": false,
+    "moshi_lora": false,
+    "reuse": false,
+    "streaming": false,
+    "tokens_fabricated_in_methods": false
+  },
+  "streaming_state_policy": "Garantiza que MIMI está en modo no-streaming (sin estado heredado) antes de encode/decode.\n\n    API de ``moshi.modules.streaming.StreamingModule`` usada y documentada:\n      - ``is_streaming`` / ``_streaming_state``: ``None`` fuera de un contexto ``streaming()``.\n      - ``_stop_streaming()``: pone ``_streaming_state = None`` en todos los submódulos.\n    En modo no-streaming ``MimiModel._encode_to_unquantized_latent`` y ``decode`` procesan la\n    secuencia completa con relleno por llamada (``pad_for_conv1d``) y sin buffers persistentes,\n    así que no hay estado causal que pueda heredarse entre llamadas. Se verifica, no se asume.",
+  "raw_token_rate_label": "tasa teórica bruta de tokens MIMI = frame_rate × bits_por_token × K; no es bitrate efectivo de transmisión",
+  "notes": [
+    "Señal sintética armónica (tonos + ruido débil): no autoriza ninguna conclusión semántica, de inteligibilidad ni de identidad.",
+    "Reducir codebooks valida el mecanismo del códec; no constituye comunicación semántica.",
+    "Los tiempos (encode/decode/RTF) son de archivo completo, no latencia de streaming, y no forman parte del criterio de reproducibilidad.",
+    "El primer codebook puede estar entrenado como semántico (n_q_semantic); esta sonda no demuestra comunicación semántica orientada a tarea."
+  ],
+  "status": "passed",
+  "errors": [],
+  "preflight": {
+    "ready": true,
+    "reason": "Pesos MIMI encontrados en caché local: /root/.cache/huggingface/hub/models--kyutai--moshiko-pytorch-bf16/snapshots/2bfc9ae6e89079a5cc7ed2a68436010d91a3d289/tokenizer-e351c8d8-checkpoint125.safetensors",
+    "source": "local_hf_cache",
+    "repo": "kyutai/moshiko-pytorch-bf16",
+    "filename": "tokenizer-e351c8d8-checkpoint125.safetensors"
+  },
+  "model_file": {
+    "path": "/root/.cache/huggingface/hub/models--kyutai--moshiko-pytorch-bf16/snapshots/2bfc9ae6e89079a5cc7ed2a68436010d91a3d289/tokenizer-e351c8d8-checkpoint125.safetensors",
+    "size_bytes": 384644900,
+    "sha256": "09b782f0629851a271227fb9d36db65c041790365f11bbe5d3d59369cf863f50"
+  },
+  "model": {
+    "frame_rate": 12.5,
+    "sample_rate": 24000,
+    "frame_size": 1920,
+    "cardinality": 2048,
+    "bits_per_token": 11.0,
+    "num_codebooks_active": 8,
+    "total_codebooks": 32,
+    "quantizer_class": "SplitResidualVectorQuantizer",
+    "n_q_semantic": 1,
+    "rvq_rest_n_q": 7,
+    "is_streaming": false
+  },
+  "reference_encode": {
+    "shape": [
+      1,
+      8,
+      19
+    ],
+    "dtype": "torch.int64",
+    "min_index": 8,
+    "max_index": 2044,
+    "frames": 19,
+    "token_count": 152,
+    "sha256": "94e0eb70ae3d3a34f63edfd76303beb768eca997ab3ecd8b0dccfd307b662936",
+    "reference_codebooks": 8,
+    "model_total_codebooks": 32,
+    "num_codebooks_active_at_encode": 8,
+    "streaming_state": {
+      "api": "StreamingModule.is_streaming/_streaming_state; _stop_streaming() si hubiera estado",
+      "streaming_modules_before": [],
+      "streaming_modules_after": [],
+      "stateless": true
+    },
+    "deterministic_repeat": true
+  },
+  "zero_fill_negative_control": {
+    "label": "negative_control_not_a_method",
+    "why": "El índice 0 es una entrada válida del codebook; rellenar con ceros suma vectores aprendidos en vez de omitir residuos.",
+    "1": {
+      "tokens_shape": [
+        1,
+        8,
+        19
+      ],
+      "fabricated_zero_tokens": 133,
+      "si_sdr_db_vs_input": -54.902410522016645,
+      "si_sdr_db_vs_input_method_B": -43.91263543504451,
+      "max_abs_diff_vs_method_B": 0.171848613768816,
+      "differs_from_method_B": true,
+      "wav_path": "/root/voiceexp-phase0/phase0d-20260901T2015Z/probe/run-P2/K1-ZEROFILL-negative-control.wav"
+    },
+    "2": {
+      "tokens_shape": [
+        1,
+        8,
+        19
+      ],
+      "fabricated_zero_tokens": 114,
+      "si_sdr_db_vs_input": -44.44279093729495,
+      "si_sdr_db_vs_input_method_B": -50.82819560055654,
+      "max_abs_diff_vs_method_B": 0.3383285850286484,
+      "differs_from_method_B": true,
+      "wav_path": "/root/voiceexp-phase0/phase0d-20260901T2015Z/probe/run-P2/K2-ZEROFILL-negative-control.wav"
+    },
+    "4": {
+      "tokens_shape": [
+        1,
+        8,
+        19
+      ],
+      "fabricated_zero_tokens": 76,
+      "si_sdr_db_vs_input": -2.656623091733035,
+      "si_sdr_db_vs_input_method_B": -1.110852432182976,
+      "max_abs_diff_vs_method_B": 0.17109285667538643,
+      "differs_from_method_B": true,
+      "wav_path": "/root/voiceexp-phase0/phase0d-20260901T2015Z/probe/run-P2/K4-ZEROFILL-negative-control.wav"
+    }
+  },
+  "final_state": {
+    "num_codebooks_active": 8,
+    "reference_codebooks": 8,
+    "restored_to_reference": true,
+    "api": "StreamingModule.is_streaming/_streaming_state; _stop_streaming() si hubiera estado",
+    "streaming_modules_before": [],
+    "streaming_modules_after": [],
+    "stateless": true
+  },
+  "arms": {
+    "1": {
+      "K": 1,
+      "A": {
+        "method": "A: set_num_codebooks(K) → encode → decode",
+        "ok": true,
+        "num_codebooks_active_at_encode": 1,
+        "streaming_before_encode": {
+          "api": "StreamingModule.is_streaming/_streaming_state; _stop_streaming() si hubiera estado",
+          "streaming_modules_before": [],
+          "streaming_modules_after": [],
+          "stateless": true
+        },
+        "encode_seconds": 0.00983548600015638,
+        "streaming_before_decode": {
+          "api": "StreamingModule.is_streaming/_streaming_state; _stop_streaming() si hubiera estado",
+          "streaming_modules_before": [],
+          "streaming_modules_after": [],
+          "stateless": true
+        },
+        "decode_seconds": 0.036210806999861234,
+        "tokens_shape": [
+          1,
+          1,
+          19
+        ],
+        "tokens_dtype": "torch.int64",
+        "tokens_min_index": 319,
+        "tokens_max_index": 1685,
+        "frames": 19,
+        "token_count": 19,
+        "tokens_sha256": "2223a8714061f370156f362e0f512ec976550c8b2bba63f7975f90cf5693436b",
+        "encoded_duration_seconds": 1.52,
+        "input_duration_seconds": 1.5,
+        "decoded_duration_seconds": 1.52,
+        "decoded_samples": 36480,
+        "logical_bits": 209.0,
+        "raw_token_rate_bps": 137.5,
+        "audio_sha256_float32": "a3bfc9d341d14c5e09c30c96249d3ef2a0137baf063d34d57c4fba174d718a68",
+        "gates": {
+          "finite": true,
+          "non_empty": true,
+          "not_silent": true,
+          "duration_coherent": true
+        },
+        "gates_ok": true,
+        "diagnostics": {
+          "input_samples": 36000,
+          "output_samples": 36480,
+          "length_delta_samples": 480,
+          "expected_padded_samples": 36480,
+          "matches_expected_padded_length": true,
+          "input_duration_seconds": 1.5,
+          "output_duration_seconds": 1.52,
+          "rms_input_dbfs": -22.732684957159456,
+          "rms_output_dbfs": -26.55962413176479,
+          "peak_abs_output": 0.1478756219148636,
+          "si_sdr_db": -43.91263543504451,
+          "silence_threshold_dbfs": -60.0,
+          "tone_peaks": {
+            "available": true,
+            "tolerance_hz": 10.0,
+            "median_db": -9.861489511852675,
+            "peaks_db_over_median": {
+              "110": 45.61956572044612,
+              "220": 46.11417995616356,
+              "440": 32.62804342610117
+            },
+            "prominence_threshold_db": 12.0,
+            "all_peaks_prominent": true
+          }
+        },
+        "tokens_identical_to_prefix_of_total_encode": true,
+        "wav_path": "/root/voiceexp-phase0/phase0d-20260901T2015Z/probe/run-P2/K1-A.wav",
+        "wav_sha256": "1b123cf09e320a3a60f4ffb2ddec446d4ff3ad338b9cf9524a98cb6616955ffd"
+      },
+      "B": {
+        "method": "B: encode(K_ref=8) → codes[:, :K] → decode con n_q=K_ref",
+        "ok": true,
+        "num_codebooks_active_at_decode": 8,
+        "streaming_before_decode": {
+          "api": "StreamingModule.is_streaming/_streaming_state; _stop_streaming() si hubiera estado",
+          "streaming_modules_before": [],
+          "streaming_modules_after": [],
+          "stateless": true
+        },
+        "decode_seconds": 0.021896694999668398,
+        "tokens_shape": [
+          1,
+          1,
+          19
+        ],
+        "tokens_dtype": "torch.int64",
+        "tokens_min_index": 319,
+        "tokens_max_index": 1685,
+        "frames": 19,
+        "token_count": 19,
+        "tokens_sha256": "2223a8714061f370156f362e0f512ec976550c8b2bba63f7975f90cf5693436b",
+        "encoded_duration_seconds": 1.52,
+        "input_duration_seconds": 1.5,
+        "decoded_duration_seconds": 1.52,
+        "decoded_samples": 36480,
+        "logical_bits": 209.0,
+        "raw_token_rate_bps": 137.5,
+        "audio_sha256_float32": "a3bfc9d341d14c5e09c30c96249d3ef2a0137baf063d34d57c4fba174d718a68",
+        "gates": {
+          "finite": true,
+          "non_empty": true,
+          "not_silent": true,
+          "duration_coherent": true
+        },
+        "gates_ok": true,
+        "diagnostics": {
+          "input_samples": 36000,
+          "output_samples": 36480,
+          "length_delta_samples": 480,
+          "expected_padded_samples": 36480,
+          "matches_expected_padded_length": true,
+          "input_duration_seconds": 1.5,
+          "output_duration_seconds": 1.52,
+          "rms_input_dbfs": -22.732684957159456,
+          "rms_output_dbfs": -26.55962413176479,
+          "peak_abs_output": 0.1478756219148636,
+          "si_sdr_db": -43.91263543504451,
+          "silence_threshold_dbfs": -60.0,
+          "tone_peaks": {
+            "available": true,
+            "tolerance_hz": 10.0,
+            "median_db": -9.861489511852675,
+            "peaks_db_over_median": {
+              "110": 45.61956572044612,
+              "220": 46.11417995616356,
+              "440": 32.62804342610117
+            },
+            "prominence_threshold_db": 12.0,
+            "all_peaks_prominent": true
+          }
+        },
+        "tokens_identical_to_prefix_of_total_encode": true,
+        "wav_path": "/root/voiceexp-phase0/phase0d-20260901T2015Z/probe/run-P2/K1-B.wav",
+        "wav_sha256": "1b123cf09e320a3a60f4ffb2ddec446d4ff3ad338b9cf9524a98cb6616955ffd"
+      },
+      "Bprime": {
+        "method": "B': encode(K_ref=8) → codes[:, :K] → set_num_codebooks(K) → decode",
+        "ok": true,
+        "num_codebooks_active_at_decode": 1,
+        "streaming_before_decode": {
+          "api": "StreamingModule.is_streaming/_streaming_state; _stop_streaming() si hubiera estado",
+          "streaming_modules_before": [],
+          "streaming_modules_after": [],
+          "stateless": true
+        },
+        "decode_seconds": 0.019634768999821972,
+        "tokens_shape": [
+          1,
+          1,
+          19
+        ],
+        "tokens_dtype": "torch.int64",
+        "tokens_min_index": 319,
+        "tokens_max_index": 1685,
+        "frames": 19,
+        "token_count": 19,
+        "tokens_sha256": "2223a8714061f370156f362e0f512ec976550c8b2bba63f7975f90cf5693436b",
+        "encoded_duration_seconds": 1.52,
+        "input_duration_seconds": 1.5,
+        "decoded_duration_seconds": 1.52,
+        "decoded_samples": 36480,
+        "logical_bits": 209.0,
+        "raw_token_rate_bps": 137.5,
+        "audio_sha256_float32": "a3bfc9d341d14c5e09c30c96249d3ef2a0137baf063d34d57c4fba174d718a68",
+        "gates": {
+          "finite": true,
+          "non_empty": true,
+          "not_silent": true,
+          "duration_coherent": true
+        },
+        "gates_ok": true,
+        "diagnostics": {
+          "input_samples": 36000,
+          "output_samples": 36480,
+          "length_delta_samples": 480,
+          "expected_padded_samples": 36480,
+          "matches_expected_padded_length": true,
+          "input_duration_seconds": 1.5,
+          "output_duration_seconds": 1.52,
+          "rms_input_dbfs": -22.732684957159456,
+          "rms_output_dbfs": -26.55962413176479,
+          "peak_abs_output": 0.1478756219148636,
+          "si_sdr_db": -43.91263543504451,
+          "silence_threshold_dbfs": -60.0,
+          "tone_peaks": {
+            "available": true,
+            "tolerance_hz": 10.0,
+            "median_db": -9.861489511852675,
+            "peaks_db_over_median": {
+              "110": 45.61956572044612,
+              "220": 46.11417995616356,
+              "440": 32.62804342610117
+            },
+            "prominence_threshold_db": 12.0,
+            "all_peaks_prominent": true
+          }
+        },
+        "wav_path": "/root/voiceexp-phase0/phase0d-20260901T2015Z/probe/run-P2/K1-Bprime.wav",
+        "wav_sha256": "1b123cf09e320a3a60f4ffb2ddec446d4ff3ad338b9cf9524a98cb6616955ffd"
+      },
+      "comparisons": {
+        "tokens_A_equal_B": true,
+        "audio_A_vs_B_max_abs_diff": 0.0,
+        "audio_B_vs_Bprime_max_abs_diff": 0.0,
+        "audio_A_vs_B_sha256_identical": true,
+        "audio_B_vs_Bprime_sha256_identical": true,
+        "equivalence_tolerance_max_abs": 0.0001
+      }
+    },
+    "2": {
+      "K": 2,
+      "A": {
+        "method": "A: set_num_codebooks(K) → encode → decode",
+        "ok": true,
+        "num_codebooks_active_at_encode": 2,
+        "streaming_before_encode": {
+          "api": "StreamingModule.is_streaming/_streaming_state; _stop_streaming() si hubiera estado",
+          "streaming_modules_before": [],
+          "streaming_modules_after": [],
+          "stateless": true
+        },
+        "encode_seconds": 0.023135690999879444,
+        "streaming_before_decode": {
+          "api": "StreamingModule.is_streaming/_streaming_state; _stop_streaming() si hubiera estado",
+          "streaming_modules_before": [],
+          "streaming_modules_after": [],
+          "stateless": true
+        },
+        "decode_seconds": 0.018370250999851123,
+        "tokens_shape": [
+          1,
+          2,
+          19
+        ],
+        "tokens_dtype": "torch.int64",
+        "tokens_min_index": 36,
+        "tokens_max_index": 1947,
+        "frames": 19,
+        "token_count": 38,
+        "tokens_sha256": "08eb4364b6f566ac7a22fd89c589d5161fc6cde3630c4a6a5fae143d2424f4cb",
+        "encoded_duration_seconds": 1.52,
+        "input_duration_seconds": 1.5,
+        "decoded_duration_seconds": 1.52,
+        "decoded_samples": 36480,
+        "logical_bits": 418.0,
+        "raw_token_rate_bps": 275.0,
+        "audio_sha256_float32": "384b8aee572f94cc98295ecd334e603316d685a4136d546a4fb50b1442c6d37b",
+        "gates": {
+          "finite": true,
+          "non_empty": true,
+          "not_silent": true,
+          "duration_coherent": true
+        },
+        "gates_ok": true,
+        "diagnostics": {
+          "input_samples": 36000,
+          "output_samples": 36480,
+          "length_delta_samples": 480,
+          "expected_padded_samples": 36480,
+          "matches_expected_padded_length": true,
+          "input_duration_seconds": 1.5,
+          "output_duration_seconds": 1.52,
+          "rms_input_dbfs": -22.732684957159456,
+          "rms_output_dbfs": -22.45128096786975,
+          "peak_abs_output": 0.21464401483535767,
+          "si_sdr_db": -50.82819560055654,
+          "silence_threshold_dbfs": -60.0,
+          "tone_peaks": {
+            "available": true,
+            "tolerance_hz": 10.0,
+            "median_db": -6.943496031618661,
+            "peaks_db_over_median": {
+              "110": 61.44870104135532,
+              "220": 37.591335341024674,
+              "440": 24.543531397124728
+            },
+            "prominence_threshold_db": 12.0,
+            "all_peaks_prominent": true
+          }
+        },
+        "tokens_identical_to_prefix_of_total_encode": true,
+        "wav_path": "/root/voiceexp-phase0/phase0d-20260901T2015Z/probe/run-P2/K2-A.wav",
+        "wav_sha256": "05ed17475ef93a140fae1e54bed3fc6563cd03ce521e8f2a51e5d37aea484a4d"
+      },
+      "B": {
+        "method": "B: encode(K_ref=8) → codes[:, :K] → decode con n_q=K_ref",
+        "ok": true,
+        "num_codebooks_active_at_decode": 8,
+        "streaming_before_decode": {
+          "api": "StreamingModule.is_streaming/_streaming_state; _stop_streaming() si hubiera estado",
+          "streaming_modules_before": [],
+          "streaming_modules_after": [],
+          "stateless": true
+        },
+        "decode_seconds": 0.021421881999685866,
+        "tokens_shape": [
+          1,
+          2,
+          19
+        ],
+        "tokens_dtype": "torch.int64",
+        "tokens_min_index": 36,
+        "tokens_max_index": 1947,
+        "frames": 19,
+        "token_count": 38,
+        "tokens_sha256": "08eb4364b6f566ac7a22fd89c589d5161fc6cde3630c4a6a5fae143d2424f4cb",
+        "encoded_duration_seconds": 1.52,
+        "input_duration_seconds": 1.5,
+        "decoded_duration_seconds": 1.52,
+        "decoded_samples": 36480,
+        "logical_bits": 418.0,
+        "raw_token_rate_bps": 275.0,
+        "audio_sha256_float32": "384b8aee572f94cc98295ecd334e603316d685a4136d546a4fb50b1442c6d37b",
+        "gates": {
+          "finite": true,
+          "non_empty": true,
+          "not_silent": true,
+          "duration_coherent": true
+        },
+        "gates_ok": true,
+        "diagnostics": {
+          "input_samples": 36000,
+          "output_samples": 36480,
+          "length_delta_samples": 480,
+          "expected_padded_samples": 36480,
+          "matches_expected_padded_length": true,
+          "input_duration_seconds": 1.5,
+          "output_duration_seconds": 1.52,
+          "rms_input_dbfs": -22.732684957159456,
+          "rms_output_dbfs": -22.45128096786975,
+          "peak_abs_output": 0.21464401483535767,
+          "si_sdr_db": -50.82819560055654,
+          "silence_threshold_dbfs": -60.0,
+          "tone_peaks": {
+            "available": true,
+            "tolerance_hz": 10.0,
+            "median_db": -6.943496031618661,
+            "peaks_db_over_median": {
+              "110": 61.44870104135532,
+              "220": 37.591335341024674,
+              "440": 24.543531397124728
+            },
+            "prominence_threshold_db": 12.0,
+            "all_peaks_prominent": true
+          }
+        },
+        "tokens_identical_to_prefix_of_total_encode": true,
+        "wav_path": "/root/voiceexp-phase0/phase0d-20260901T2015Z/probe/run-P2/K2-B.wav",
+        "wav_sha256": "05ed17475ef93a140fae1e54bed3fc6563cd03ce521e8f2a51e5d37aea484a4d"
+      },
+      "Bprime": {
+        "method": "B': encode(K_ref=8) → codes[:, :K] → set_num_codebooks(K) → decode",
+        "ok": true,
+        "num_codebooks_active_at_decode": 2,
+        "streaming_before_decode": {
+          "api": "StreamingModule.is_streaming/_streaming_state; _stop_streaming() si hubiera estado",
+          "streaming_modules_before": [],
+          "streaming_modules_after": [],
+          "stateless": true
+        },
+        "decode_seconds": 0.020168325000213372,
+        "tokens_shape": [
+          1,
+          2,
+          19
+        ],
+        "tokens_dtype": "torch.int64",
+        "tokens_min_index": 36,
+        "tokens_max_index": 1947,
+        "frames": 19,
+        "token_count": 38,
+        "tokens_sha256": "08eb4364b6f566ac7a22fd89c589d5161fc6cde3630c4a6a5fae143d2424f4cb",
+        "encoded_duration_seconds": 1.52,
+        "input_duration_seconds": 1.5,
+        "decoded_duration_seconds": 1.52,
+        "decoded_samples": 36480,
+        "logical_bits": 418.0,
+        "raw_token_rate_bps": 275.0,
+        "audio_sha256_float32": "384b8aee572f94cc98295ecd334e603316d685a4136d546a4fb50b1442c6d37b",
+        "gates": {
+          "finite": true,
+          "non_empty": true,
+          "not_silent": true,
+          "duration_coherent": true
+        },
+        "gates_ok": true,
+        "diagnostics": {
+          "input_samples": 36000,
+          "output_samples": 36480,
+          "length_delta_samples": 480,
+          "expected_padded_samples": 36480,
+          "matches_expected_padded_length": true,
+          "input_duration_seconds": 1.5,
+          "output_duration_seconds": 1.52,
+          "rms_input_dbfs": -22.732684957159456,
+          "rms_output_dbfs": -22.45128096786975,
+          "peak_abs_output": 0.21464401483535767,
+          "si_sdr_db": -50.82819560055654,
+          "silence_threshold_dbfs": -60.0,
+          "tone_peaks": {
+            "available": true,
+            "tolerance_hz": 10.0,
+            "median_db": -6.943496031618661,
+            "peaks_db_over_median": {
+              "110": 61.44870104135532,
+              "220": 37.591335341024674,
+              "440": 24.543531397124728
+            },
+            "prominence_threshold_db": 12.0,
+            "all_peaks_prominent": true
+          }
+        },
+        "wav_path": "/root/voiceexp-phase0/phase0d-20260901T2015Z/probe/run-P2/K2-Bprime.wav",
+        "wav_sha256": "05ed17475ef93a140fae1e54bed3fc6563cd03ce521e8f2a51e5d37aea484a4d"
+      },
+      "comparisons": {
+        "tokens_A_equal_B": true,
+        "audio_A_vs_B_max_abs_diff": 0.0,
+        "audio_B_vs_Bprime_max_abs_diff": 0.0,
+        "audio_A_vs_B_sha256_identical": true,
+        "audio_B_vs_Bprime_sha256_identical": true,
+        "equivalence_tolerance_max_abs": 0.0001
+      }
+    },
+    "4": {
+      "K": 4,
+      "A": {
+        "method": "A: set_num_codebooks(K) → encode → decode",
+        "ok": true,
+        "num_codebooks_active_at_encode": 4,
+        "streaming_before_encode": {
+          "api": "StreamingModule.is_streaming/_streaming_state; _stop_streaming() si hubiera estado",
+          "streaming_modules_before": [],
+          "streaming_modules_after": [],
+          "stateless": true
+        },
+        "encode_seconds": 0.02465055199991184,
+        "streaming_before_decode": {
+          "api": "StreamingModule.is_streaming/_streaming_state; _stop_streaming() si hubiera estado",
+          "streaming_modules_before": [],
+          "streaming_modules_after": [],
+          "stateless": true
+        },
+        "decode_seconds": 0.00971181000022625,
+        "tokens_shape": [
+          1,
+          4,
+          19
+        ],
+        "tokens_dtype": "torch.int64",
+        "tokens_min_index": 36,
+        "tokens_max_index": 1947,
+        "frames": 19,
+        "token_count": 76,
+        "tokens_sha256": "5a47de7be6744ab3dd5456816d9a174fcf582016d5a831e9e5bce0ef5bff99c0",
+        "encoded_duration_seconds": 1.52,
+        "input_duration_seconds": 1.5,
+        "decoded_duration_seconds": 1.52,
+        "decoded_samples": 36480,
+        "logical_bits": 836.0,
+        "raw_token_rate_bps": 550.0,
+        "audio_sha256_float32": "7ac832b8a0b30b32c8921f99fdb351161e4876a9ae50b6ad286411162a4d1f51",
+        "gates": {
+          "finite": true,
+          "non_empty": true,
+          "not_silent": true,
+          "duration_coherent": true
+        },
+        "gates_ok": true,
+        "diagnostics": {
+          "input_samples": 36000,
+          "output_samples": 36480,
+          "length_delta_samples": 480,
+          "expected_padded_samples": 36480,
+          "matches_expected_padded_length": true,
+          "input_duration_seconds": 1.5,
+          "output_duration_seconds": 1.52,
+          "rms_input_dbfs": -22.732684957159456,
+          "rms_output_dbfs": -24.229597752649667,
+          "peak_abs_output": 0.17933501303195953,
+          "si_sdr_db": -1.110852432182976,
+          "silence_threshold_dbfs": -60.0,
+          "tone_peaks": {
+            "available": true,
+            "tolerance_hz": 10.0,
+            "median_db": -6.820307123167558,
+            "peaks_db_over_median": {
+              "110": 60.236029897750576,
+              "220": 45.18571574747262,
+              "440": 60.66671898825289
+            },
+            "prominence_threshold_db": 12.0,
+            "all_peaks_prominent": true
+          }
+        },
+        "tokens_identical_to_prefix_of_total_encode": true,
+        "wav_path": "/root/voiceexp-phase0/phase0d-20260901T2015Z/probe/run-P2/K4-A.wav",
+        "wav_sha256": "e64f1e9ff5475117847f96ca31ee2373794f795d595c73dc06e9ef637e2cf347"
+      },
+      "B": {
+        "method": "B: encode(K_ref=8) → codes[:, :K] → decode con n_q=K_ref",
+        "ok": true,
+        "num_codebooks_active_at_decode": 8,
+        "streaming_before_decode": {
+          "api": "StreamingModule.is_streaming/_streaming_state; _stop_streaming() si hubiera estado",
+          "streaming_modules_before": [],
+          "streaming_modules_after": [],
+          "stateless": true
+        },
+        "decode_seconds": 0.01776348199973654,
+        "tokens_shape": [
+          1,
+          4,
+          19
+        ],
+        "tokens_dtype": "torch.int64",
+        "tokens_min_index": 36,
+        "tokens_max_index": 1947,
+        "frames": 19,
+        "token_count": 76,
+        "tokens_sha256": "5a47de7be6744ab3dd5456816d9a174fcf582016d5a831e9e5bce0ef5bff99c0",
+        "encoded_duration_seconds": 1.52,
+        "input_duration_seconds": 1.5,
+        "decoded_duration_seconds": 1.52,
+        "decoded_samples": 36480,
+        "logical_bits": 836.0,
+        "raw_token_rate_bps": 550.0,
+        "audio_sha256_float32": "7ac832b8a0b30b32c8921f99fdb351161e4876a9ae50b6ad286411162a4d1f51",
+        "gates": {
+          "finite": true,
+          "non_empty": true,
+          "not_silent": true,
+          "duration_coherent": true
+        },
+        "gates_ok": true,
+        "diagnostics": {
+          "input_samples": 36000,
+          "output_samples": 36480,
+          "length_delta_samples": 480,
+          "expected_padded_samples": 36480,
+          "matches_expected_padded_length": true,
+          "input_duration_seconds": 1.5,
+          "output_duration_seconds": 1.52,
+          "rms_input_dbfs": -22.732684957159456,
+          "rms_output_dbfs": -24.229597752649667,
+          "peak_abs_output": 0.17933501303195953,
+          "si_sdr_db": -1.110852432182976,
+          "silence_threshold_dbfs": -60.0,
+          "tone_peaks": {
+            "available": true,
+            "tolerance_hz": 10.0,
+            "median_db": -6.820307123167558,
+            "peaks_db_over_median": {
+              "110": 60.236029897750576,
+              "220": 45.18571574747262,
+              "440": 60.66671898825289
+            },
+            "prominence_threshold_db": 12.0,
+            "all_peaks_prominent": true
+          }
+        },
+        "tokens_identical_to_prefix_of_total_encode": true,
+        "wav_path": "/root/voiceexp-phase0/phase0d-20260901T2015Z/probe/run-P2/K4-B.wav",
+        "wav_sha256": "e64f1e9ff5475117847f96ca31ee2373794f795d595c73dc06e9ef637e2cf347"
+      },
+      "Bprime": {
+        "method": "B': encode(K_ref=8) → codes[:, :K] → set_num_codebooks(K) → decode",
+        "ok": true,
+        "num_codebooks_active_at_decode": 4,
+        "streaming_before_decode": {
+          "api": "StreamingModule.is_streaming/_streaming_state; _stop_streaming() si hubiera estado",
+          "streaming_modules_before": [],
+          "streaming_modules_after": [],
+          "stateless": true
+        },
+        "decode_seconds": 0.018889375000071595,
+        "tokens_shape": [
+          1,
+          4,
+          19
+        ],
+        "tokens_dtype": "torch.int64",
+        "tokens_min_index": 36,
+        "tokens_max_index": 1947,
+        "frames": 19,
+        "token_count": 76,
+        "tokens_sha256": "5a47de7be6744ab3dd5456816d9a174fcf582016d5a831e9e5bce0ef5bff99c0",
+        "encoded_duration_seconds": 1.52,
+        "input_duration_seconds": 1.5,
+        "decoded_duration_seconds": 1.52,
+        "decoded_samples": 36480,
+        "logical_bits": 836.0,
+        "raw_token_rate_bps": 550.0,
+        "audio_sha256_float32": "7ac832b8a0b30b32c8921f99fdb351161e4876a9ae50b6ad286411162a4d1f51",
+        "gates": {
+          "finite": true,
+          "non_empty": true,
+          "not_silent": true,
+          "duration_coherent": true
+        },
+        "gates_ok": true,
+        "diagnostics": {
+          "input_samples": 36000,
+          "output_samples": 36480,
+          "length_delta_samples": 480,
+          "expected_padded_samples": 36480,
+          "matches_expected_padded_length": true,
+          "input_duration_seconds": 1.5,
+          "output_duration_seconds": 1.52,
+          "rms_input_dbfs": -22.732684957159456,
+          "rms_output_dbfs": -24.229597752649667,
+          "peak_abs_output": 0.17933501303195953,
+          "si_sdr_db": -1.110852432182976,
+          "silence_threshold_dbfs": -60.0,
+          "tone_peaks": {
+            "available": true,
+            "tolerance_hz": 10.0,
+            "median_db": -6.820307123167558,
+            "peaks_db_over_median": {
+              "110": 60.236029897750576,
+              "220": 45.18571574747262,
+              "440": 60.66671898825289
+            },
+            "prominence_threshold_db": 12.0,
+            "all_peaks_prominent": true
+          }
+        },
+        "wav_path": "/root/voiceexp-phase0/phase0d-20260901T2015Z/probe/run-P2/K4-Bprime.wav",
+        "wav_sha256": "e64f1e9ff5475117847f96ca31ee2373794f795d595c73dc06e9ef637e2cf347"
+      },
+      "comparisons": {
+        "tokens_A_equal_B": true,
+        "audio_A_vs_B_max_abs_diff": 0.0,
+        "audio_B_vs_Bprime_max_abs_diff": 0.0,
+        "audio_A_vs_B_sha256_identical": true,
+        "audio_B_vs_Bprime_sha256_identical": true,
+        "equivalence_tolerance_max_abs": 0.0001
+      }
+    },
+    "8": {
+      "K": 8,
+      "A": {
+        "method": "A: set_num_codebooks(K) → encode → decode",
+        "ok": true,
+        "num_codebooks_active_at_encode": 8,
+        "streaming_before_encode": {
+          "api": "StreamingModule.is_streaming/_streaming_state; _stop_streaming() si hubiera estado",
+          "streaming_modules_before": [],
+          "streaming_modules_after": [],
+          "stateless": true
+        },
+        "encode_seconds": 0.014150805000099353,
+        "streaming_before_decode": {
+          "api": "StreamingModule.is_streaming/_streaming_state; _stop_streaming() si hubiera estado",
+          "streaming_modules_before": [],
+          "streaming_modules_after": [],
+          "stateless": true
+        },
+        "decode_seconds": 0.011080403000050865,
+        "tokens_shape": [
+          1,
+          8,
+          19
+        ],
+        "tokens_dtype": "torch.int64",
+        "tokens_min_index": 8,
+        "tokens_max_index": 2044,
+        "frames": 19,
+        "token_count": 152,
+        "tokens_sha256": "94e0eb70ae3d3a34f63edfd76303beb768eca997ab3ecd8b0dccfd307b662936",
+        "encoded_duration_seconds": 1.52,
+        "input_duration_seconds": 1.5,
+        "decoded_duration_seconds": 1.52,
+        "decoded_samples": 36480,
+        "logical_bits": 1672.0,
+        "raw_token_rate_bps": 1100.0,
+        "audio_sha256_float32": "24ce50aaf377ee0a19b0bdc6cb12204ed816c1ea77ea4e783e9b5ae93f96954b",
+        "gates": {
+          "finite": true,
+          "non_empty": true,
+          "not_silent": true,
+          "duration_coherent": true
+        },
+        "gates_ok": true,
+        "diagnostics": {
+          "input_samples": 36000,
+          "output_samples": 36480,
+          "length_delta_samples": 480,
+          "expected_padded_samples": 36480,
+          "matches_expected_padded_length": true,
+          "input_duration_seconds": 1.5,
+          "output_duration_seconds": 1.52,
+          "rms_input_dbfs": -22.732684957159456,
+          "rms_output_dbfs": -23.223298161386865,
+          "peak_abs_output": 0.19699425995349884,
+          "si_sdr_db": 9.176613802444617,
+          "silence_threshold_dbfs": -60.0,
+          "tone_peaks": {
+            "available": true,
+            "tolerance_hz": 10.0,
+            "median_db": -5.545175374119173,
+            "peaks_db_over_median": {
+              "110": 59.62864946260948,
+              "220": 59.692202190448924,
+              "440": 58.22505695930875
+            },
+            "prominence_threshold_db": 12.0,
+            "all_peaks_prominent": true
+          }
+        },
+        "tokens_identical_to_prefix_of_total_encode": true,
+        "wav_path": "/root/voiceexp-phase0/phase0d-20260901T2015Z/probe/run-P2/K8-A.wav",
+        "wav_sha256": "6b6be5696a9f68f372a3a6351b445978f7eef20ee897ec9838af30acd5917f3a"
+      },
+      "B": {
+        "method": "B: encode(K_ref=8) → codes[:, :K] → decode con n_q=K_ref",
+        "ok": true,
+        "num_codebooks_active_at_decode": 8,
+        "streaming_before_decode": {
+          "api": "StreamingModule.is_streaming/_streaming_state; _stop_streaming() si hubiera estado",
+          "streaming_modules_before": [],
+          "streaming_modules_after": [],
+          "stateless": true
+        },
+        "decode_seconds": 0.020999142000164284,
+        "tokens_shape": [
+          1,
+          8,
+          19
+        ],
+        "tokens_dtype": "torch.int64",
+        "tokens_min_index": 8,
+        "tokens_max_index": 2044,
+        "frames": 19,
+        "token_count": 152,
+        "tokens_sha256": "94e0eb70ae3d3a34f63edfd76303beb768eca997ab3ecd8b0dccfd307b662936",
+        "encoded_duration_seconds": 1.52,
+        "input_duration_seconds": 1.5,
+        "decoded_duration_seconds": 1.52,
+        "decoded_samples": 36480,
+        "logical_bits": 1672.0,
+        "raw_token_rate_bps": 1100.0,
+        "audio_sha256_float32": "24ce50aaf377ee0a19b0bdc6cb12204ed816c1ea77ea4e783e9b5ae93f96954b",
+        "gates": {
+          "finite": true,
+          "non_empty": true,
+          "not_silent": true,
+          "duration_coherent": true
+        },
+        "gates_ok": true,
+        "diagnostics": {
+          "input_samples": 36000,
+          "output_samples": 36480,
+          "length_delta_samples": 480,
+          "expected_padded_samples": 36480,
+          "matches_expected_padded_length": true,
+          "input_duration_seconds": 1.5,
+          "output_duration_seconds": 1.52,
+          "rms_input_dbfs": -22.732684957159456,
+          "rms_output_dbfs": -23.223298161386865,
+          "peak_abs_output": 0.19699425995349884,
+          "si_sdr_db": 9.176613802444617,
+          "silence_threshold_dbfs": -60.0,
+          "tone_peaks": {
+            "available": true,
+            "tolerance_hz": 10.0,
+            "median_db": -5.545175374119173,
+            "peaks_db_over_median": {
+              "110": 59.62864946260948,
+              "220": 59.692202190448924,
+              "440": 58.22505695930875
+            },
+            "prominence_threshold_db": 12.0,
+            "all_peaks_prominent": true
+          }
+        },
+        "tokens_identical_to_prefix_of_total_encode": true,
+        "wav_path": "/root/voiceexp-phase0/phase0d-20260901T2015Z/probe/run-P2/K8-B.wav",
+        "wav_sha256": "6b6be5696a9f68f372a3a6351b445978f7eef20ee897ec9838af30acd5917f3a"
+      },
+      "Bprime": {
+        "method": "B': encode(K_ref=8) → codes[:, :K] → set_num_codebooks(K) → decode",
+        "ok": true,
+        "num_codebooks_active_at_decode": 8,
+        "streaming_before_decode": {
+          "api": "StreamingModule.is_streaming/_streaming_state; _stop_streaming() si hubiera estado",
+          "streaming_modules_before": [],
+          "streaming_modules_after": [],
+          "stateless": true
+        },
+        "decode_seconds": 0.01899035000042204,
+        "tokens_shape": [
+          1,
+          8,
+          19
+        ],
+        "tokens_dtype": "torch.int64",
+        "tokens_min_index": 8,
+        "tokens_max_index": 2044,
+        "frames": 19,
+        "token_count": 152,
+        "tokens_sha256": "94e0eb70ae3d3a34f63edfd76303beb768eca997ab3ecd8b0dccfd307b662936",
+        "encoded_duration_seconds": 1.52,
+        "input_duration_seconds": 1.5,
+        "decoded_duration_seconds": 1.52,
+        "decoded_samples": 36480,
+        "logical_bits": 1672.0,
+        "raw_token_rate_bps": 1100.0,
+        "audio_sha256_float32": "24ce50aaf377ee0a19b0bdc6cb12204ed816c1ea77ea4e783e9b5ae93f96954b",
+        "gates": {
+          "finite": true,
+          "non_empty": true,
+          "not_silent": true,
+          "duration_coherent": true
+        },
+        "gates_ok": true,
+        "diagnostics": {
+          "input_samples": 36000,
+          "output_samples": 36480,
+          "length_delta_samples": 480,
+          "expected_padded_samples": 36480,
+          "matches_expected_padded_length": true,
+          "input_duration_seconds": 1.5,
+          "output_duration_seconds": 1.52,
+          "rms_input_dbfs": -22.732684957159456,
+          "rms_output_dbfs": -23.223298161386865,
+          "peak_abs_output": 0.19699425995349884,
+          "si_sdr_db": 9.176613802444617,
+          "silence_threshold_dbfs": -60.0,
+          "tone_peaks": {
+            "available": true,
+            "tolerance_hz": 10.0,
+            "median_db": -5.545175374119173,
+            "peaks_db_over_median": {
+              "110": 59.62864946260948,
+              "220": 59.692202190448924,
+              "440": 58.22505695930875
+            },
+            "prominence_threshold_db": 12.0,
+            "all_peaks_prominent": true
+          }
+        },
+        "wav_path": "/root/voiceexp-phase0/phase0d-20260901T2015Z/probe/run-P2/K8-Bprime.wav",
+        "wav_sha256": "6b6be5696a9f68f372a3a6351b445978f7eef20ee897ec9838af30acd5917f3a"
+      },
+      "comparisons": {
+        "tokens_A_equal_B": true,
+        "audio_A_vs_B_max_abs_diff": 0.0,
+        "audio_B_vs_Bprime_max_abs_diff": 0.0,
+        "audio_A_vs_B_sha256_identical": true,
+        "audio_B_vs_Bprime_sha256_identical": true,
+        "equivalence_tolerance_max_abs": 0.0001
+      }
+    }
+  },
+  "order_independence": {
+    "8": {
+      "tokens_A_identical_across_orders": true,
+      "audio_A_sha256_identical_across_orders": true,
+      "audio_B_sha256_identical_across_orders": true,
+      "audio_A_max_abs_diff_across_orders": 0.0,
+      "audio_B_max_abs_diff_across_orders": 0.0
+    },
+    "4": {
+      "tokens_A_identical_across_orders": true,
+      "audio_A_sha256_identical_across_orders": true,
+      "audio_B_sha256_identical_across_orders": true,
+      "audio_A_max_abs_diff_across_orders": 0.0,
+      "audio_B_max_abs_diff_across_orders": 0.0
+    },
+    "2": {
+      "tokens_A_identical_across_orders": true,
+      "audio_A_sha256_identical_across_orders": true,
+      "audio_B_sha256_identical_across_orders": true,
+      "audio_A_max_abs_diff_across_orders": 0.0,
+      "audio_B_max_abs_diff_across_orders": 0.0
+    },
+    "1": {
+      "tokens_A_identical_across_orders": true,
+      "audio_A_sha256_identical_across_orders": true,
+      "audio_B_sha256_identical_across_orders": true,
+      "audio_A_max_abs_diff_across_orders": 0.0,
+      "audio_B_max_abs_diff_across_orders": 0.0
+    }
+  },
+  "conclusions": {
+    "set_num_codebooks_affects": "solo encode (rvq_rest.n_q); decode deriva K de codes.shape[1]",
+    "decode_derives_K_from_tensor_shape": true,
+    "n_q_must_change_before_decode": false,
+    "reduction_requires_reencode": false,
+    "codebooks_are_hierarchical_residual": true,
+    "tokens_A_identical_to_prefix_for_all_K": true,
+    "audio_A_equivalent_to_B_for_all_K": true,
+    "audio_B_equivalent_to_Bprime_for_all_K": true,
+    "same_decoded_length_across_methods": true,
+    "order_independent": true,
+    "reference_encode_deterministic": true,
+    "all_methods_ok": true,
+    "valid_comparisons_K": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "reference_codebooks": 8,
+    "model_total_codebooks": 32,
+    "hierarchy_verified_up_to_codebooks": 8,
+    "recommended_method_for_phase1": "B",
+    "recommendation_reason": "Un único encode a K_ref=8 + truncado físico codes[:, :K] reproduce exactamente los tokens del método A y el mismo audio (dentro de tolerancia): permite comparar K=[1, 2, 4, 8] sobre la MISMA cadena de tokens sin re-codificar.",
+    "not_semantic_evidence": "Esta sonda valida el mecanismo de reducción de codebooks; no demuestra comunicación semántica orientada a tarea."
+  },
+  "exit_code": 0
+}

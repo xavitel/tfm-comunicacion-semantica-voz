@@ -1,0 +1,309 @@
+
+############ 0 · comprobacion de codigo 15:07:35Z
+phase1-evaluate.py
+phase2-evaluate-policy.py
+phase2-extract-features.py
+phase2b-evaluate.py
+phase2c-evaluate.py
+modulos fase2 ok
+
+############ 2A · features large-v3 15:07:35Z
+{
+  "rows": 425,
+  "samples": 85,
+  "missing": 255,
+  "missing_examples": [
+    "minds-60265cc9dc3604f481bcb300:opus_6k:0",
+    "minds-60265cc9dc3604f481bcb300:opus_12k:0",
+    "minds-60265cc9dc3604f481bcb300:opus_24k:0",
+    "minds-60265ddec7abb7f83213813c:opus_6k:0",
+    "minds-60265ddec7abb7f83213813c:opus_12k:0"
+  ]
+}
+!!! FALLO rc=1 en features validation
+{
+  "rows": 560,
+  "samples": 70,
+  "missing": 0,
+  "missing_examples": []
+}
+
+############ 2A · politica congelada sobre el receptor large-v3 15:07:38Z
+{
+  "adaptive": {
+    "accuracy": 0.9714285714285714,
+    "wilson": {
+      "estimate": 0.9714285714285714,
+      "ci_low": 0.9016774388157609,
+      "ci_high": 0.9921293880545587,
+      "k": 68,
+      "n": 70,
+      "method": "wilson"
+    },
+    "macro_f1": 0.9711399711399711,
+    "mean_k": 3.6857142857142855,
+    "k_distribution": {
+      "2": 29,
+      "4": 32,
+      "8": 9
+    },
+    "mean_effective_bps": 603.6742826391122,
+    "overhead_fraction": 0.13153087321885276
+  },
+  "fixed_k8": {
+    "accuracy": 0.9857142857142858,
+    "bps": 1139.995492531268
+  },
+  "fixed_k4": {
+    "accuracy": 0.8571428571428571,
+    "bps": 587.3800324855018
+  },
+  "fixed_k2": {
+    "accuracy": 0.6428571428571429
+  },
+  "oracle": {
+    "accuracy": 0.9857142857142858,
+    "mean_k": 3.2857142857142856,
+    "bps": 539.0397030370156
+  },
+  "permutations": {
+    "accuracy_mean": 0.7864928571428572,
+    "accuracy_ci95": [
+      0.7428571428571429,
+      0.8428571428571429
+    ],
+    "semantic_percentile": 100.0,
+    "fraction_permutations_at_or_above_semantic": 0.0
+  },
+  "paired_vs_k8": {
+    "adaptive_only_correct": 0,
+    "k8_only_correct": 1,
+    "bytes_reduction_fraction_vs_k8": 0.5151890886546807,
+    "mean_k_reduction_fraction_vs_k8": 0.5392857142857144
+  },
+  "verdict": {
+    "accuracy_drop_pp": 1.4285714285714346,
+    "accuracy_target_met": true,
+    "mean_k": 3.6857142857142855,
+    "mean_k_target_met": true,
+    "beats_budget_matched_mean": true,
+    "beats_budget_matched_ci_upper": true,
+    "targets": {
+      "accuracy_drop_vs_k8_max_pp": 3.0,
+      "mean_k_max": 6.0,
+      "must_beat_budget_matched_baseline": true,
+      "note": "fijados antes de abrir la evaluación sellada; no se modifican después"
+    },
+    "all_targets_met": true
+  },
+  "figures_error": null,
+  "gallery_error": null
+}
+
+############ 2B-Lite · rescoring 15:07:43Z
+{
+  "rows": 10010,
+  "missing": 0,
+  "determinism": {
+    "jobs": 10,
+    "identical_3_reps": 10,
+    "lossy_vs_spot_identical": 10
+  },
+  "H1": {
+    "iid05": true,
+    "iid10": true,
+    "ge05": true,
+    "ge10": true,
+    "all_passed": true
+  },
+  "H2": {
+    "iid05": true,
+    "iid10": true,
+    "ge05": true,
+    "ge10": true,
+    "all_passed": true
+  },
+  "success": true,
+  "figures_error": null
+}
+clean  adaptive  acc=0.971 seeds=['0.971'] werF=— werM=0.593 K=3.69 app=1018B wire=4857B app_bps=893 wire_bps=4263 flips=0.000
+clean  k2        acc=0.643 seeds=['0.643'] werF=0.264 werM=1.063 K=2.00 app=634B wire=3072B app_bps=524 wire_bps=2539 flips=0.000
+clean  k4        acc=0.857 seeds=['0.857'] werF=0.102 werM=0.654 K=4.00 app=1242B wire=6118B app_bps=1027 wire_bps=5056 flips=0.000
+clean  k8        acc=0.986 seeds=['0.986'] werF=0.048 werM=0.443 K=8.00 app=2154B wire=9468B app_bps=1780 wire_bps=7824 flips=0.000
+clean  k8wp      acc=0.986 seeds=['0.986'] werF=0.048 werM=0.443 K=— app=2154B wire=9468B app_bps=1780 wire_bps=7824 flips=0.000
+clean  opus_6k   acc=0.986 seeds=['0.986'] werF=0.047 werM=0.392 K=— app=7266B wire=12123B app_bps=6005 wire_bps=10018 flips=0.000
+clean  opus_12k  acc=1.000 seeds=['1.000'] werF=0.033 werM=0.397 K=— app=14532B wire=19388B app_bps=12009 wire_bps=16023 flips=0.000
+clean  opus_24k  acc=1.000 seeds=['1.000'] werF=0.033 werM=0.396 K=— app=29063B wire=33920B app_bps=24018 wire_bps=28032 flips=0.000
+iid05  adaptive  acc=0.900 seeds=['0.914', '0.886', '0.900'] werF=— werM=0.713 K=4.20 app=1155B wire=5432B app_bps=1014 wire_bps=4768 flips=0.076
+iid05  k2        acc=0.605 seeds=['0.600', '0.586', '0.629'] werF=0.397 werM=0.996 K=2.00 app=634B wire=3072B app_bps=524 wire_bps=2539 flips=0.248
+iid05  k4        acc=0.776 seeds=['0.786', '0.729', '0.814'] werF=0.175 werM=0.762 K=4.00 app=1242B wire=6118B app_bps=1027 wire_bps=5056 flips=0.157
+iid05  k8        acc=0.929 seeds=['0.943', '0.900', '0.943'] werF=0.100 werM=0.532 K=8.00 app=2154B wire=9468B app_bps=1780 wire_bps=7824 flips=0.062
+iid05  k8wp      acc=0.919 seeds=['0.886', '0.929', '0.943'] werF=0.111 werM=0.565 K=— app=2154B wire=9468B app_bps=1780 wire_bps=7824 flips=0.071
+iid05  opus_6k   acc=0.967 seeds=['0.971', '0.957', '0.971'] werF=0.075 werM=0.429 K=— app=7266B wire=12123B app_bps=6005 wire_bps=10018 flips=0.019
+iid05  opus_12k  acc=1.000 seeds=['1.000', '1.000', '1.000'] werF=0.050 werM=0.414 K=— app=14532B wire=19388B app_bps=12009 wire_bps=16023 flips=0.000
+iid05  opus_24k  acc=1.000 seeds=['1.000', '1.000', '1.000'] werF=0.047 werM=0.408 K=— app=29063B wire=33920B app_bps=24018 wire_bps=28032 flips=0.000
+iid10  adaptive  acc=0.838 seeds=['0.886', '0.843', '0.786'] werF=— werM=0.807 K=4.76 app=1302B wire=6046B app_bps=1143 wire_bps=5307 flips=0.148
+iid10  k2        acc=0.529 seeds=['0.557', '0.543', '0.486'] werF=0.530 werM=1.105 K=2.00 app=634B wire=3072B app_bps=524 wire_bps=2539 flips=0.348
+iid10  k4        acc=0.690 seeds=['0.657', '0.714', '0.700'] werF=0.310 werM=0.874 K=4.00 app=1242B wire=6118B app_bps=1027 wire_bps=5056 flips=0.248
+iid10  k8        acc=0.852 seeds=['0.829', '0.871', '0.857'] werF=0.239 werM=0.685 K=8.00 app=2154B wire=9468B app_bps=1780 wire_bps=7824 flips=0.143
+iid10  k8wp      acc=0.814 seeds=['0.743', '0.857', '0.843'] werF=0.231 werM=0.692 K=— app=2154B wire=9468B app_bps=1780 wire_bps=7824 flips=0.181
+iid10  opus_6k   acc=0.948 seeds=['0.957', '0.943', '0.943'] werF=0.113 werM=0.486 K=— app=7266B wire=12123B app_bps=6005 wire_bps=10018 flips=0.043
+iid10  opus_12k  acc=0.990 seeds=['0.986', '1.000', '0.986'] werF=0.076 werM=0.441 K=— app=14532B wire=19388B app_bps=12009 wire_bps=16023 flips=0.010
+iid10  opus_24k  acc=0.995 seeds=['0.986', '1.000', '1.000'] werF=0.072 werM=0.426 K=— app=29063B wire=33920B app_bps=24018 wire_bps=28032 flips=0.005
+ge05   adaptive  acc=0.910 seeds=['0.943', '0.857', '0.929'] werF=— werM=0.667 K=4.16 app=1143B wire=5370B app_bps=1003 wire_bps=4713 flips=0.076
+ge05   k2        acc=0.590 seeds=['0.571', '0.600', '0.600'] werF=0.370 werM=1.113 K=2.00 app=634B wire=3072B app_bps=524 wire_bps=2539 flips=0.243
+ge05   k4        acc=0.781 seeds=['0.814', '0.686', '0.843'] werF=0.172 werM=0.812 K=4.00 app=1242B wire=6118B app_bps=1027 wire_bps=5056 flips=0.133
+ge05   k8        acc=0.933 seeds=['0.971', '0.871', '0.957'] werF=0.108 werM=0.548 K=8.00 app=2154B wire=9468B app_bps=1780 wire_bps=7824 flips=0.052
+ge05   k8wp      acc=0.905 seeds=['0.900', '0.871', '0.943'] werF=0.117 werM=0.597 K=— app=2154B wire=9468B app_bps=1780 wire_bps=7824 flips=0.081
+ge05   opus_6k   acc=0.962 seeds=['0.971', '0.943', '0.971'] werF=0.093 werM=0.436 K=— app=7266B wire=12123B app_bps=6005 wire_bps=10018 flips=0.024
+ge05   opus_12k  acc=1.000 seeds=['1.000', '1.000', '1.000'] werF=0.071 werM=0.424 K=— app=14532B wire=19388B app_bps=12009 wire_bps=16023 flips=0.000
+ge05   opus_24k  acc=0.995 seeds=['1.000', '0.986', '1.000'] werF=0.070 werM=0.424 K=— app=29063B wire=33920B app_bps=24018 wire_bps=28032 flips=0.005
+ge10   adaptive  acc=0.829 seeds=['0.843', '0.757', '0.886'] werF=— werM=0.765 K=4.61 app=1250B wire=5804B app_bps=1097 wire_bps=5094 flips=0.167
+ge10   k2        acc=0.552 seeds=['0.571', '0.529', '0.557'] werF=0.457 werM=1.249 K=2.00 app=634B wire=3072B app_bps=524 wire_bps=2539 flips=0.343
+ge10   k4        acc=0.686 seeds=['0.643', '0.629', '0.786'] werF=0.254 werM=0.852 K=4.00 app=1242B wire=6118B app_bps=1027 wire_bps=5056 flips=0.248
+ge10   k8        acc=0.867 seeds=['0.900', '0.829', '0.871'] werF=0.177 werM=0.702 K=8.00 app=2154B wire=9468B app_bps=1780 wire_bps=7824 flips=0.129
+ge10   k8wp      acc=0.852 seeds=['0.871', '0.800', '0.886'] werF=0.223 werM=0.653 K=— app=2154B wire=9468B app_bps=1780 wire_bps=7824 flips=0.143
+ge10   opus_6k   acc=0.952 seeds=['0.957', '0.929', '0.971'] werF=0.138 werM=0.480 K=— app=7266B wire=12123B app_bps=6005 wire_bps=10018 flips=0.033
+ge10   opus_12k  acc=0.990 seeds=['0.971', '1.000', '1.000'] werF=0.100 werM=0.453 K=— app=14532B wire=19388B app_bps=12009 wire_bps=16023 flips=0.010
+ge10   opus_24k  acc=0.990 seeds=['0.986', '0.986', '1.000'] werF=0.102 werM=0.448 K=— app=29063B wire=33920B app_bps=24018 wire_bps=28032 flips=0.010
+
+############ 2C · rescoring 15:08:37Z
+{
+ "rows": 9720,
+ "missing": 0,
+ "determinism": {
+  "jobs": 8,
+  "identical_3_reps": 8,
+  "main_vs_spot_identical": 8
+ },
+ "uep": {
+  "iid10": {
+   "R8_minus_U8": 0.0619047619047619,
+   "ci95": [
+    0.02380952380952381,
+    0.10476190476190476
+   ],
+   "mean_favors_uep": true,
+   "interval_excludes_zero": true,
+   "verdict": "favorable"
+  },
+  "ge10": {
+   "R8_minus_U8": 0.03333333333333333,
+   "ci95": [
+    0.0047619047619047615,
+    0.0619047619047619
+   ],
+   "mean_favors_uep": true,
+   "interval_excludes_zero": true,
+   "verdict": "favorable"
+  }
+ },
+ "engineering": {
+  "iid05": {
+   "recovered_fraction": 0.5714285714285703,
+   "AR_minus_A0_pp": 3.809523809523807,
+   "AR_wire_over_O6": 0.5006594487983771,
+   "gate_not_worse_than_A0_by_2pp": true,
+   "gate_wait_le_320ms": true
+  },
+  "iid10": {
+   "recovered_fraction": 0.7391304347826092,
+   "AR_minus_A0_pp": 8.095238095238088,
+   "AR_wire_over_O6": 0.5111931165470985,
+   "gate_recover_50pct": true,
+   "gate_wire_minus_20pct": true,
+   "gate_wait_le_320ms": true
+  },
+  "ge05": {
+   "recovered_fraction": 0.5454545454545474,
+   "AR_minus_A0_pp": 2.857142857142869,
+   "AR_wire_over_O6": 0.5187241344082995,
+   "gate_not_worse_than_A0_by_2pp": true,
+   "gate_wait_le_320ms": true
+  },
+  "ge10": {
+   "recovered_fraction": 0.5,
+   "AR_minus_A0_pp": 6.190476190476191,
+   "AR_wire_over_O6": 0.5325681809178909,
+   "gate_recover_50pct": true,
+   "gate_wire_minus_20pct": true,
+   "gate_wait_le_320ms": true
+  }
+ },
+ "selection": {
+  "candidate": "R",
+  "engineering_gates_passed": true,
+  "note": "R es la candidata principal; X solo la sustituye si mejora ≥ 2 pp la media de IID10/GE10 sin superar bytes ni plazo (mismos bytes por construcción)",
+  "status": "selección sobre desarrollo"
+ },
+ "figures_error": null
+}
+iid05  F8   acc=0.929 seeds=['0.943', '0.900', '0.943'] werF=0.100 K=8.00 app=2034 wire=8925 wire_bps=7827 holes=—
+iid05  R8   acc=0.957 seeds=['0.943', '0.986', '0.943'] werF=0.057 K=8.00 app=2739 wire=9671 wire_bps=8478 holes=0.13
+iid05  U8   acc=0.933 seeds=['0.914', '0.943', '0.943'] werF=0.084 K=8.00 app=2739 wire=9671 wire_bps=8478 holes=2.26
+iid05  X8   acc=0.957 seeds=['0.943', '0.986', '0.943'] werF=0.057 K=8.00 app=2739 wire=9671 wire_bps=8478 holes=0.14
+iid05  T1P  acc=0.962 seeds=['0.957', '0.986', '0.943'] werF=0.055 K=8.00 app=2034 wire=8925 wire_bps=7827 holes=—
+iid05  A0   acc=0.900 seeds=['0.914', '0.886', '0.900'] werF=— K=4.20 app=1158 wire=5435 wire_bps=4771 holes=—
+iid05  AR   acc=0.938 seeds=['0.914', '0.971', '0.929'] werF=— K=3.81 app=1756 wire=5718 wire_bps=5018 holes=—
+iid05  AX   acc=0.938 seeds=['0.914', '0.971', '0.929'] werF=— K=3.80 app=1753 wire=5702 wire_bps=5005 holes=—
+iid05  O6   acc=0.967 seeds=['0.971', '0.957', '0.971'] werF=0.075 K=— app=6844 wire=11420 wire_bps=10018 holes=—
+iid10  F8   acc=0.852 seeds=['0.829', '0.871', '0.857'] werF=0.239 K=8.00 app=2034 wire=8925 wire_bps=7827 holes=—
+iid10  R8   acc=0.924 seeds=['0.886', '0.957', '0.929'] werF=0.071 K=8.00 app=2739 wire=9671 wire_bps=8478 holes=0.60
+iid10  U8   acc=0.862 seeds=['0.829', '0.871', '0.886'] werF=0.153 K=8.00 app=2739 wire=9671 wire_bps=8478 holes=4.75
+iid10  X8   acc=0.924 seeds=['0.886', '0.957', '0.929'] werF=0.072 K=8.00 app=2739 wire=9671 wire_bps=8478 holes=0.66
+iid10  T1P  acc=0.929 seeds=['0.900', '0.957', '0.929'] werF=0.060 K=8.00 app=2034 wire=8925 wire_bps=7827 holes=—
+iid10  A0   acc=0.838 seeds=['0.886', '0.843', '0.786'] werF=— K=4.76 app=1305 wire=6049 wire_bps=5309 holes=—
+iid10  AR   acc=0.919 seeds=['0.900', '0.943', '0.914'] werF=— K=3.90 app=1786 wire=5838 wire_bps=5124 holes=—
+iid10  AX   acc=0.919 seeds=['0.900', '0.943', '0.914'] werF=— K=3.90 app=1782 wire=5818 wire_bps=5106 holes=—
+iid10  O6   acc=0.948 seeds=['0.957', '0.943', '0.943'] werF=0.113 K=— app=6844 wire=11420 wire_bps=10018 holes=—
+ge05   F8   acc=0.933 seeds=['0.971', '0.871', '0.957'] werF=0.108 K=8.00 app=2034 wire=8925 wire_bps=7827 holes=—
+ge05   R8   acc=0.967 seeds=['0.971', '0.943', '0.986'] werF=0.087 K=8.00 app=2739 wire=9671 wire_bps=8478 holes=1.56
+ge05   U8   acc=0.957 seeds=['0.971', '0.929', '0.971'] werF=0.103 K=8.00 app=2739 wire=9671 wire_bps=8478 holes=2.75
+ge05   X8   acc=0.962 seeds=['0.971', '0.929', '0.986'] werF=0.088 K=8.00 app=2739 wire=9671 wire_bps=8478 holes=1.61
+ge05   T1P  acc=0.976 seeds=['0.971', '0.971', '0.986'] werF=0.057 K=8.00 app=2034 wire=8925 wire_bps=7827 holes=—
+ge05   A0   acc=0.910 seeds=['0.943', '0.857', '0.929'] werF=— K=4.16 app=1146 wire=5373 wire_bps=4716 holes=—
+ge05   AR   acc=0.938 seeds=['0.943', '0.914', '0.957'] werF=— K=3.96 app=1801 wire=5924 wire_bps=5199 holes=—
+ge05   AX   acc=0.943 seeds=['0.943', '0.929', '0.957'] werF=— K=3.94 app=1791 wire=5872 wire_bps=5154 holes=—
+ge05   O6   acc=0.962 seeds=['0.971', '0.943', '0.971'] werF=0.093 K=— app=6844 wire=11420 wire_bps=10018 holes=—
+ge10   F8   acc=0.867 seeds=['0.900', '0.829', '0.871'] werF=0.177 K=8.00 app=2034 wire=8925 wire_bps=7827 holes=—
+ge10   R8   acc=0.929 seeds=['0.943', '0.886', '0.957'] werF=0.129 K=8.00 app=2739 wire=9671 wire_bps=8478 holes=2.84
+ge10   U8   acc=0.895 seeds=['0.900', '0.857', '0.929'] werF=0.163 K=8.00 app=2739 wire=9671 wire_bps=8478 holes=5.06
+ge10   X8   acc=0.929 seeds=['0.943', '0.886', '0.957'] werF=0.129 K=8.00 app=2739 wire=9671 wire_bps=8478 holes=2.96
+ge10   T1P  acc=0.962 seeds=['0.971', '0.957', '0.957'] werF=0.063 K=8.00 app=2034 wire=8925 wire_bps=7827 holes=—
+ge10   A0   acc=0.829 seeds=['0.843', '0.757', '0.886'] werF=— K=4.61 app=1253 wire=5807 wire_bps=5097 holes=—
+ge10   AR   acc=0.890 seeds=['0.929', '0.814', '0.929'] werF=— K=4.16 app=1844 wire=6082 wire_bps=5338 holes=—
+ge10   AX   acc=0.900 seeds=['0.929', '0.843', '0.929'] werF=— K=4.13 app=1835 wire=6043 wire_bps=5304 holes=—
+ge10   O6   acc=0.952 seeds=['0.957', '0.929', '0.971'] werF=0.138 K=— app=6844 wire=11420 wire_bps=10018 holes=—
+
+############ artefactos 15:09:44Z
+-- /root/voiceexp-asr-sensitivity/asr-sensitivity-largev3-20260912T1109Z/shadow/p2a/features
+features_eval.jsonl
+features_eval.report.json
+features_validation.jsonl
+features_validation.report.json
+-- /root/voiceexp-asr-sensitivity/asr-sensitivity-largev3-20260912T1109Z/shadow/p2a/eval
+SUMMARY.md
+confusion_adaptive.csv
+decisions.csv
+decisions.jsonl
+fig_frontier_eval.png
+fig_k_distribution_confidence.png
+per_class_accuracy.csv
+sealed_evaluation_record.json
+sensitivity.csv
+summary.json
+-- /root/voiceexp-asr-sensitivity/asr-sensitivity-largev3-20260912T1109Z/shadow/p2b/eval
+SUMMARY.md
+by_condition_arm.csv
+bytes_matched.json
+hypotheses.json
+rows.csv
+summary.json
+-- /root/voiceexp-asr-sensitivity/asr-sensitivity-largev3-20260912T1109Z/shadow/p2c/eval
+SUMMARY.md
+by_condition_arm.csv
+contrasts.json
+gates.json
+rows.csv
+summary.json
+=== RESCORE_71 FAIL=1

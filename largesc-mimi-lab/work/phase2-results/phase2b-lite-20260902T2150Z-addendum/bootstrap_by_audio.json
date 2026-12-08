@@ -1,0 +1,1596 @@
+{
+  "kind": "phase2b-lite-statistical-addendum",
+  "created_utc": "2026-09-04T15:25:31Z",
+  "run_id": "phase2b-lite-20260902T2150Z",
+  "inputs_sha256": {
+    "eval/rows.csv": "eb0bf0bc2f69e35c570a8113630a6e0042e21a9069b9801bc1add98144b97e6e"
+  },
+  "method": {
+    "unit_of_resampling": "audio: cada remuestreo elige 70 (MInDS) o 30 (FLEURS) audios con reemplazo y arrastra las filas de sus 3 semillas (la diferencia por audio ya las promedia)",
+    "n_boot": 2000,
+    "seed": 20260902,
+    "ci": "percentil 95 % (2,5/97,5)",
+    "replaces": "work/claude-runs/phase2b-lite-loss-resilience.md §3.1 (McNemar exacto sobre 210 filas audio×semilla no independientes)",
+    "note": "Addendum derivado: no altera las accuracies/WER observados ni el run phase2b-lite-20260902T2150Z. No se presentan p-valores sobre las 210 filas como si fueran observaciones independientes."
+  },
+  "minds14": {
+    "iid05": {
+      "adaptive-k8": {
+        "dataset": "minds14",
+        "condition": "iid05",
+        "contrast": "adaptive-k8",
+        "arm_a": "adaptive",
+        "arm_b": "k8",
+        "metric": "intent_correct",
+        "diff_definition": "intent_correct(adaptive) - intent_correct(k8)",
+        "n_audio": 70,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "pooled_seed_averaged": {
+          "n_audio": 70,
+          "n_boot": 2000,
+          "seed": 20260902,
+          "point_estimate_mean_diff": -0.03333333333333333,
+          "bootstrap_mean_diff": -0.03337380952380953,
+          "ci95_percentile": [
+            -0.061904761904761914,
+            -0.004761904761904762
+          ],
+          "fraction_resamples_diff_le_zero": 0.994
+        },
+        "per_seed": {
+          "1": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.014285714285714285,
+            "bootstrap_mean_diff": -0.014528571428571429,
+            "ci95_percentile": [
+              -0.07142857142857142,
+              0.02857142857142857
+            ],
+            "fraction_resamples_diff_le_zero": 0.822
+          },
+          "2": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.07142857142857142,
+            "bootstrap_mean_diff": -0.07145,
+            "ci95_percentile": [
+              -0.12857142857142856,
+              -0.014285714285714285
+            ],
+            "fraction_resamples_diff_le_zero": 1.0
+          },
+          "3": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.014285714285714285,
+            "bootstrap_mean_diff": -0.014142857142857146,
+            "ci95_percentile": [
+              -0.04285714285714286,
+              0.0
+            ],
+            "fraction_resamples_diff_le_zero": 1.0
+          }
+        }
+      },
+      "adaptive-k4": {
+        "dataset": "minds14",
+        "condition": "iid05",
+        "contrast": "adaptive-k4",
+        "arm_a": "adaptive",
+        "arm_b": "k4",
+        "metric": "intent_correct",
+        "diff_definition": "intent_correct(adaptive) - intent_correct(k4)",
+        "n_audio": 70,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "pooled_seed_averaged": {
+          "n_audio": 70,
+          "n_boot": 2000,
+          "seed": 20260902,
+          "point_estimate_mean_diff": 0.10952380952380952,
+          "bootstrap_mean_diff": 0.10916904761904764,
+          "ci95_percentile": [
+            0.05238095238095238,
+            0.17142857142857143
+          ],
+          "fraction_resamples_diff_le_zero": 0.0
+        },
+        "per_seed": {
+          "1": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.11428571428571428,
+            "bootstrap_mean_diff": 0.11472142857142856,
+            "ci95_percentile": [
+              0.042500000000000024,
+              0.2
+            ],
+            "fraction_resamples_diff_le_zero": 0.0025
+          },
+          "2": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.11428571428571428,
+            "bootstrap_mean_diff": 0.1129857142857143,
+            "ci95_percentile": [
+              0.02857142857142857,
+              0.2
+            ],
+            "fraction_resamples_diff_le_zero": 0.0045
+          },
+          "3": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.1,
+            "bootstrap_mean_diff": 0.0998,
+            "ci95_percentile": [
+              0.014285714285714285,
+              0.2
+            ],
+            "fraction_resamples_diff_le_zero": 0.0205
+          }
+        }
+      },
+      "adaptive-opus_6k": {
+        "dataset": "minds14",
+        "condition": "iid05",
+        "contrast": "adaptive-opus_6k",
+        "arm_a": "adaptive",
+        "arm_b": "opus_6k",
+        "metric": "intent_correct",
+        "diff_definition": "intent_correct(adaptive) - intent_correct(opus_6k)",
+        "n_audio": 70,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "pooled_seed_averaged": {
+          "n_audio": 70,
+          "n_boot": 2000,
+          "seed": 20260902,
+          "point_estimate_mean_diff": -0.04761904761904763,
+          "bootstrap_mean_diff": -0.047683333333333335,
+          "ci95_percentile": [
+            -0.09999999999999999,
+            0.004761904761904756
+          ],
+          "fraction_resamples_diff_le_zero": 0.972
+        },
+        "per_seed": {
+          "1": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.04285714285714286,
+            "bootstrap_mean_diff": -0.042492857142857145,
+            "ci95_percentile": [
+              -0.1,
+              0.014285714285714285
+            ],
+            "fraction_resamples_diff_le_zero": 0.9635
+          },
+          "2": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.07142857142857142,
+            "bootstrap_mean_diff": -0.07217857142857141,
+            "ci95_percentile": [
+              -0.15714285714285714,
+              0.0
+            ],
+            "fraction_resamples_diff_le_zero": 0.9795
+          },
+          "3": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.02857142857142857,
+            "bootstrap_mean_diff": -0.028378571428571427,
+            "ci95_percentile": [
+              -0.1,
+              0.04285714285714286
+            ],
+            "fraction_resamples_diff_le_zero": 0.856
+          }
+        }
+      },
+      "k8-k8wp": {
+        "dataset": "minds14",
+        "condition": "iid05",
+        "contrast": "k8-k8wp",
+        "arm_a": "k8",
+        "arm_b": "k8wp",
+        "metric": "intent_correct",
+        "diff_definition": "intent_correct(k8) - intent_correct(k8wp)",
+        "n_audio": 70,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "pooled_seed_averaged": {
+          "n_audio": 70,
+          "n_boot": 2000,
+          "seed": 20260902,
+          "point_estimate_mean_diff": 0.009523809523809523,
+          "bootstrap_mean_diff": 0.009330952380952379,
+          "ci95_percentile": [
+            -0.02857142857142857,
+            0.047619047619047616
+          ],
+          "fraction_resamples_diff_le_zero": 0.34
+        },
+        "per_seed": {
+          "1": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.02857142857142857,
+            "bootstrap_mean_diff": 0.028892857142857147,
+            "ci95_percentile": [
+              -0.02857142857142857,
+              0.08571428571428572
+            ],
+            "fraction_resamples_diff_le_zero": 0.216
+          },
+          "2": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.0,
+            "bootstrap_mean_diff": -0.0009285714285714286,
+            "ci95_percentile": [
+              -0.05714285714285714,
+              0.05714285714285714
+            ],
+            "fraction_resamples_diff_le_zero": 0.6085
+          },
+          "3": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.0,
+            "bootstrap_mean_diff": 2.8571428571428527e-05,
+            "ci95_percentile": [
+              -0.05714285714285714,
+              0.05714285714285714
+            ],
+            "fraction_resamples_diff_le_zero": 0.5995
+          }
+        }
+      }
+    },
+    "iid10": {
+      "adaptive-k8": {
+        "dataset": "minds14",
+        "condition": "iid10",
+        "contrast": "adaptive-k8",
+        "arm_a": "adaptive",
+        "arm_b": "k8",
+        "metric": "intent_correct",
+        "diff_definition": "intent_correct(adaptive) - intent_correct(k8)",
+        "n_audio": 70,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "pooled_seed_averaged": {
+          "n_audio": 70,
+          "n_boot": 2000,
+          "seed": 20260902,
+          "point_estimate_mean_diff": -0.042857142857142864,
+          "bootstrap_mean_diff": -0.04301428571428572,
+          "ci95_percentile": [
+            -0.0904761904761905,
+            3.191891195797217e-18
+          ],
+          "fraction_resamples_diff_le_zero": 0.9665
+        },
+        "per_seed": {
+          "1": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.0,
+            "bootstrap_mean_diff": -0.0003714285714285711,
+            "ci95_percentile": [
+              -0.08571428571428572,
+              0.08571428571428572
+            ],
+            "fraction_resamples_diff_le_zero": 0.554
+          },
+          "2": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.08571428571428572,
+            "bootstrap_mean_diff": -0.08560714285714287,
+            "ci95_percentile": [
+              -0.15714285714285714,
+              -0.02857142857142857
+            ],
+            "fraction_resamples_diff_le_zero": 1.0
+          },
+          "3": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.04285714285714286,
+            "bootstrap_mean_diff": -0.04306428571428571,
+            "ci95_percentile": [
+              -0.11428571428571428,
+              0.014285714285714285
+            ],
+            "fraction_resamples_diff_le_zero": 0.9555
+          }
+        }
+      },
+      "adaptive-k4": {
+        "dataset": "minds14",
+        "condition": "iid10",
+        "contrast": "adaptive-k4",
+        "arm_a": "adaptive",
+        "arm_b": "k4",
+        "metric": "intent_correct",
+        "diff_definition": "intent_correct(adaptive) - intent_correct(k4)",
+        "n_audio": 70,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "pooled_seed_averaged": {
+          "n_audio": 70,
+          "n_boot": 2000,
+          "seed": 20260902,
+          "point_estimate_mean_diff": 0.09523809523809523,
+          "bootstrap_mean_diff": 0.09472380952380952,
+          "ci95_percentile": [
+            0.03809523809523809,
+            0.15714285714285717
+          ],
+          "fraction_resamples_diff_le_zero": 0.0
+        },
+        "per_seed": {
+          "1": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.1,
+            "bootstrap_mean_diff": 0.09994285714285714,
+            "ci95_percentile": [
+              0.014285714285714285,
+              0.2
+            ],
+            "fraction_resamples_diff_le_zero": 0.022
+          },
+          "2": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.08571428571428572,
+            "bootstrap_mean_diff": 0.0846,
+            "ci95_percentile": [
+              0.0,
+              0.17142857142857143
+            ],
+            "fraction_resamples_diff_le_zero": 0.0305
+          },
+          "3": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.1,
+            "bootstrap_mean_diff": 0.09962857142857143,
+            "ci95_percentile": [
+              0.02857142857142857,
+              0.18571428571428572
+            ],
+            "fraction_resamples_diff_le_zero": 0.009
+          }
+        }
+      },
+      "adaptive-opus_6k": {
+        "dataset": "minds14",
+        "condition": "iid10",
+        "contrast": "adaptive-opus_6k",
+        "arm_a": "adaptive",
+        "arm_b": "opus_6k",
+        "metric": "intent_correct",
+        "diff_definition": "intent_correct(adaptive) - intent_correct(opus_6k)",
+        "n_audio": 70,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "pooled_seed_averaged": {
+          "n_audio": 70,
+          "n_boot": 2000,
+          "seed": 20260902,
+          "point_estimate_mean_diff": -0.1476190476190476,
+          "bootstrap_mean_diff": -0.14742142857142856,
+          "ci95_percentile": [
+            -0.22380952380952382,
+            -0.07142857142857142
+          ],
+          "fraction_resamples_diff_le_zero": 1.0
+        },
+        "per_seed": {
+          "1": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.11428571428571428,
+            "bootstrap_mean_diff": -0.11423571428571427,
+            "ci95_percentile": [
+              -0.2146428571428571,
+              -0.014285714285714285
+            ],
+            "fraction_resamples_diff_le_zero": 0.987
+          },
+          "2": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.2,
+            "bootstrap_mean_diff": -0.2000714285714286,
+            "ci95_percentile": [
+              -0.3142857142857143,
+              -0.08571428571428572
+            ],
+            "fraction_resamples_diff_le_zero": 1.0
+          },
+          "3": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.12857142857142856,
+            "bootstrap_mean_diff": -0.12795714285714285,
+            "ci95_percentile": [
+              -0.21428571428571427,
+              -0.04285714285714286
+            ],
+            "fraction_resamples_diff_le_zero": 1.0
+          }
+        }
+      },
+      "k8-k8wp": {
+        "dataset": "minds14",
+        "condition": "iid10",
+        "contrast": "k8-k8wp",
+        "arm_a": "k8",
+        "arm_b": "k8wp",
+        "metric": "intent_correct",
+        "diff_definition": "intent_correct(k8) - intent_correct(k8wp)",
+        "n_audio": 70,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "pooled_seed_averaged": {
+          "n_audio": 70,
+          "n_boot": 2000,
+          "seed": 20260902,
+          "point_estimate_mean_diff": 0.02857142857142857,
+          "bootstrap_mean_diff": 0.028326190476190477,
+          "ci95_percentile": [
+            -0.004761904761904764,
+            0.0619047619047619
+          ],
+          "fraction_resamples_diff_le_zero": 0.055
+        },
+        "per_seed": {
+          "1": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.014285714285714285,
+            "bootstrap_mean_diff": 0.014278571428571429,
+            "ci95_percentile": [
+              -0.04285714285714286,
+              0.07142857142857142
+            ],
+            "fraction_resamples_diff_le_zero": 0.4145
+          },
+          "2": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.0,
+            "bootstrap_mean_diff": -0.00041428571428571426,
+            "ci95_percentile": [
+              -0.04285714285714286,
+              0.04285714285714286
+            ],
+            "fraction_resamples_diff_le_zero": 0.647
+          },
+          "3": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.07142857142857142,
+            "bootstrap_mean_diff": 0.07111428571428571,
+            "ci95_percentile": [
+              0.0,
+              0.14285714285714285
+            ],
+            "fraction_resamples_diff_le_zero": 0.033
+          }
+        }
+      }
+    },
+    "ge05": {
+      "adaptive-k8": {
+        "dataset": "minds14",
+        "condition": "ge05",
+        "contrast": "adaptive-k8",
+        "arm_a": "adaptive",
+        "arm_b": "k8",
+        "metric": "intent_correct",
+        "diff_definition": "intent_correct(adaptive) - intent_correct(k8)",
+        "n_audio": 70,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "pooled_seed_averaged": {
+          "n_audio": 70,
+          "n_boot": 2000,
+          "seed": 20260902,
+          "point_estimate_mean_diff": -0.01904761904761905,
+          "bootstrap_mean_diff": -0.019304761904761908,
+          "ci95_percentile": [
+            -0.04761904761904763,
+            0.004761904761904761
+          ],
+          "fraction_resamples_diff_le_zero": 0.962
+        },
+        "per_seed": {
+          "1": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.014285714285714285,
+            "bootstrap_mean_diff": 0.013707142857142859,
+            "ci95_percentile": [
+              0.0,
+              0.04285714285714286
+            ],
+            "fraction_resamples_diff_le_zero": 0.3745
+          },
+          "2": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.05714285714285714,
+            "bootstrap_mean_diff": -0.05727142857142857,
+            "ci95_percentile": [
+              -0.11428571428571428,
+              -0.014285714285714285
+            ],
+            "fraction_resamples_diff_le_zero": 1.0
+          },
+          "3": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.014285714285714285,
+            "bootstrap_mean_diff": -0.014350000000000002,
+            "ci95_percentile": [
+              -0.04285714285714286,
+              0.0
+            ],
+            "fraction_resamples_diff_le_zero": 1.0
+          }
+        }
+      },
+      "adaptive-k4": {
+        "dataset": "minds14",
+        "condition": "ge05",
+        "contrast": "adaptive-k4",
+        "arm_a": "adaptive",
+        "arm_b": "k4",
+        "metric": "intent_correct",
+        "diff_definition": "intent_correct(adaptive) - intent_correct(k4)",
+        "n_audio": 70,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "pooled_seed_averaged": {
+          "n_audio": 70,
+          "n_boot": 2000,
+          "seed": 20260902,
+          "point_estimate_mean_diff": 0.11428571428571428,
+          "bootstrap_mean_diff": 0.11417619047619049,
+          "ci95_percentile": [
+            0.05238095238095238,
+            0.18571428571428575
+          ],
+          "fraction_resamples_diff_le_zero": 0.0
+        },
+        "per_seed": {
+          "1": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.14285714285714285,
+            "bootstrap_mean_diff": 0.14287857142857144,
+            "ci95_percentile": [
+              0.05714285714285714,
+              0.22857142857142856
+            ],
+            "fraction_resamples_diff_le_zero": 0.0005
+          },
+          "2": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.08571428571428572,
+            "bootstrap_mean_diff": 0.08538571428571427,
+            "ci95_percentile": [
+              0.0,
+              0.17142857142857143
+            ],
+            "fraction_resamples_diff_le_zero": 0.0325
+          },
+          "3": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.11428571428571428,
+            "bootstrap_mean_diff": 0.11426428571428571,
+            "ci95_percentile": [
+              0.04285714285714286,
+              0.2
+            ],
+            "fraction_resamples_diff_le_zero": 0.001
+          }
+        }
+      },
+      "adaptive-opus_6k": {
+        "dataset": "minds14",
+        "condition": "ge05",
+        "contrast": "adaptive-opus_6k",
+        "arm_a": "adaptive",
+        "arm_b": "opus_6k",
+        "metric": "intent_correct",
+        "diff_definition": "intent_correct(adaptive) - intent_correct(opus_6k)",
+        "n_audio": 70,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "pooled_seed_averaged": {
+          "n_audio": 70,
+          "n_boot": 2000,
+          "seed": 20260902,
+          "point_estimate_mean_diff": -0.05238095238095239,
+          "bootstrap_mean_diff": -0.05211904761904762,
+          "ci95_percentile": [
+            -0.10000000000000002,
+            -4.758098676964957e-18
+          ],
+          "fraction_resamples_diff_le_zero": 0.979
+        },
+        "per_seed": {
+          "1": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.0,
+            "bootstrap_mean_diff": -5.714285714285711e-05,
+            "ci95_percentile": [
+              -0.05714285714285714,
+              0.05714285714285714
+            ],
+            "fraction_resamples_diff_le_zero": 0.5945
+          },
+          "2": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.12857142857142856,
+            "bootstrap_mean_diff": -0.1280857142857143,
+            "ci95_percentile": [
+              -0.21428571428571427,
+              -0.04285714285714286
+            ],
+            "fraction_resamples_diff_le_zero": 1.0
+          },
+          "3": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.02857142857142857,
+            "bootstrap_mean_diff": -0.028214285714285716,
+            "ci95_percentile": [
+              -0.1,
+              0.04285714285714286
+            ],
+            "fraction_resamples_diff_le_zero": 0.8535
+          }
+        }
+      },
+      "k8-k8wp": {
+        "dataset": "minds14",
+        "condition": "ge05",
+        "contrast": "k8-k8wp",
+        "arm_a": "k8",
+        "arm_b": "k8wp",
+        "metric": "intent_correct",
+        "diff_definition": "intent_correct(k8) - intent_correct(k8wp)",
+        "n_audio": 70,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "pooled_seed_averaged": {
+          "n_audio": 70,
+          "n_boot": 2000,
+          "seed": 20260902,
+          "point_estimate_mean_diff": 0.02857142857142857,
+          "bootstrap_mean_diff": 0.028885714285714285,
+          "ci95_percentile": [
+            0.0047619047619047615,
+            0.057261904761904125
+          ],
+          "fraction_resamples_diff_le_zero": 0.01
+        },
+        "per_seed": {
+          "1": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.02857142857142857,
+            "bootstrap_mean_diff": 0.028857142857142862,
+            "ci95_percentile": [
+              0.0,
+              0.07142857142857142
+            ],
+            "fraction_resamples_diff_le_zero": 0.141
+          },
+          "2": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.014285714285714285,
+            "bootstrap_mean_diff": 0.014228571428571429,
+            "ci95_percentile": [
+              -0.04285714285714286,
+              0.07142857142857142
+            ],
+            "fraction_resamples_diff_le_zero": 0.4105
+          },
+          "3": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.04285714285714286,
+            "bootstrap_mean_diff": 0.043571428571428567,
+            "ci95_percentile": [
+              0.0,
+              0.1
+            ],
+            "fraction_resamples_diff_le_zero": 0.0495
+          }
+        }
+      }
+    },
+    "ge10": {
+      "adaptive-k8": {
+        "dataset": "minds14",
+        "condition": "ge10",
+        "contrast": "adaptive-k8",
+        "arm_a": "adaptive",
+        "arm_b": "k8",
+        "metric": "intent_correct",
+        "diff_definition": "intent_correct(adaptive) - intent_correct(k8)",
+        "n_audio": 70,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "pooled_seed_averaged": {
+          "n_audio": 70,
+          "n_boot": 2000,
+          "seed": 20260902,
+          "point_estimate_mean_diff": -0.033333333333333326,
+          "bootstrap_mean_diff": -0.03361666666666667,
+          "ci95_percentile": [
+            -0.07142857142857142,
+            3.2117166069511292e-18
+          ],
+          "fraction_resamples_diff_le_zero": 0.9655
+        },
+        "per_seed": {
+          "1": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.04285714285714286,
+            "bootstrap_mean_diff": -0.043207142857142854,
+            "ci95_percentile": [
+              -0.1,
+              0.0
+            ],
+            "fraction_resamples_diff_le_zero": 1.0
+          },
+          "2": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.014285714285714285,
+            "bootstrap_mean_diff": -0.014907142857142858,
+            "ci95_percentile": [
+              -0.08571428571428572,
+              0.05714285714285714
+            ],
+            "fraction_resamples_diff_le_zero": 0.7165
+          },
+          "3": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.04285714285714286,
+            "bootstrap_mean_diff": -0.04273571428571429,
+            "ci95_percentile": [
+              -0.11428571428571428,
+              0.014285714285714285
+            ],
+            "fraction_resamples_diff_le_zero": 0.9545
+          }
+        }
+      },
+      "adaptive-k4": {
+        "dataset": "minds14",
+        "condition": "ge10",
+        "contrast": "adaptive-k4",
+        "arm_a": "adaptive",
+        "arm_b": "k4",
+        "metric": "intent_correct",
+        "diff_definition": "intent_correct(adaptive) - intent_correct(k4)",
+        "n_audio": 70,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "pooled_seed_averaged": {
+          "n_audio": 70,
+          "n_boot": 2000,
+          "seed": 20260902,
+          "point_estimate_mean_diff": 0.12380952380952383,
+          "bootstrap_mean_diff": 0.12411428571428572,
+          "ci95_percentile": [
+            0.061904761904761914,
+            0.19047619047619047
+          ],
+          "fraction_resamples_diff_le_zero": 0.0
+        },
+        "per_seed": {
+          "1": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.17142857142857143,
+            "bootstrap_mean_diff": 0.17123571428571427,
+            "ci95_percentile": [
+              0.08571428571428572,
+              0.2714285714285714
+            ],
+            "fraction_resamples_diff_le_zero": 0.0
+          },
+          "2": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.12857142857142856,
+            "bootstrap_mean_diff": 0.1288,
+            "ci95_percentile": [
+              0.04285714285714286,
+              0.22857142857142856
+            ],
+            "fraction_resamples_diff_le_zero": 0.005
+          },
+          "3": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.07142857142857142,
+            "bootstrap_mean_diff": 0.07230714285714285,
+            "ci95_percentile": [
+              -0.014285714285714285,
+              0.15714285714285714
+            ],
+            "fraction_resamples_diff_le_zero": 0.0665
+          }
+        }
+      },
+      "adaptive-opus_6k": {
+        "dataset": "minds14",
+        "condition": "ge10",
+        "contrast": "adaptive-opus_6k",
+        "arm_a": "adaptive",
+        "arm_b": "opus_6k",
+        "metric": "intent_correct",
+        "diff_definition": "intent_correct(adaptive) - intent_correct(opus_6k)",
+        "n_audio": 70,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "pooled_seed_averaged": {
+          "n_audio": 70,
+          "n_boot": 2000,
+          "seed": 20260902,
+          "point_estimate_mean_diff": -0.08571428571428572,
+          "bootstrap_mean_diff": -0.08580714285714287,
+          "ci95_percentile": [
+            -0.15238095238095242,
+            -0.01904761904761905
+          ],
+          "fraction_resamples_diff_le_zero": 0.9945
+        },
+        "per_seed": {
+          "1": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.08571428571428572,
+            "bootstrap_mean_diff": -0.08627142857142857,
+            "ci95_percentile": [
+              -0.17142857142857143,
+              0.0
+            ],
+            "fraction_resamples_diff_le_zero": 0.987
+          },
+          "2": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.08571428571428572,
+            "bootstrap_mean_diff": -0.08600714285714284,
+            "ci95_percentile": [
+              -0.17142857142857143,
+              0.0
+            ],
+            "fraction_resamples_diff_le_zero": 0.985
+          },
+          "3": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.08571428571428572,
+            "bootstrap_mean_diff": -0.08514285714285715,
+            "ci95_percentile": [
+              -0.18571428571428572,
+              0.014285714285714285
+            ],
+            "fraction_resamples_diff_le_zero": 0.9655
+          }
+        }
+      },
+      "k8-k8wp": {
+        "dataset": "minds14",
+        "condition": "ge10",
+        "contrast": "k8-k8wp",
+        "arm_a": "k8",
+        "arm_b": "k8wp",
+        "metric": "intent_correct",
+        "diff_definition": "intent_correct(k8) - intent_correct(k8wp)",
+        "n_audio": 70,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "pooled_seed_averaged": {
+          "n_audio": 70,
+          "n_boot": 2000,
+          "seed": 20260902,
+          "point_estimate_mean_diff": 0.033333333333333326,
+          "bootstrap_mean_diff": 0.03339285714285714,
+          "ci95_percentile": [
+            -1.5860328923216522e-18,
+            0.06666666666666667
+          ],
+          "fraction_resamples_diff_le_zero": 0.028
+        },
+        "per_seed": {
+          "1": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.04285714285714286,
+            "bootstrap_mean_diff": 0.043571428571428567,
+            "ci95_percentile": [
+              0.0,
+              0.1
+            ],
+            "fraction_resamples_diff_le_zero": 0.054
+          },
+          "2": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.02857142857142857,
+            "bootstrap_mean_diff": 0.027985714285714287,
+            "ci95_percentile": [
+              -0.04285714285714286,
+              0.1
+            ],
+            "fraction_resamples_diff_le_zero": 0.27
+          },
+          "3": {
+            "n_audio": 70,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.02857142857142857,
+            "bootstrap_mean_diff": 0.028621428571428572,
+            "ci95_percentile": [
+              -0.02857142857142857,
+              0.08571428571428572
+            ],
+            "fraction_resamples_diff_le_zero": 0.2265
+          }
+        }
+      }
+    }
+  },
+  "fleurs": {
+    "iid05": {
+      "k8-k8wp": {
+        "dataset": "fleurs",
+        "condition": "iid05",
+        "contrast": "k8-k8wp",
+        "arm_a": "k8",
+        "arm_b": "k8wp",
+        "metric": "wer",
+        "diff_definition": "wer(k8) - wer(k8wp)",
+        "n_audio": 30,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "pooled_seed_averaged": {
+          "n_audio": 30,
+          "n_boot": 2000,
+          "seed": 20260902,
+          "point_estimate_mean_diff": -0.01294597296035334,
+          "bootstrap_mean_diff": -0.013304329269587776,
+          "ci95_percentile": [
+            -0.026284541724010402,
+            -0.0019248764461768234
+          ],
+          "fraction_resamples_diff_le_zero": 0.992
+        },
+        "per_seed": {
+          "1": {
+            "n_audio": 30,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.011711494859007401,
+            "bootstrap_mean_diff": -0.011849220472711398,
+            "ci95_percentile": [
+              -0.025542006033182497,
+              0.0012792113502993426
+            ],
+            "fraction_resamples_diff_le_zero": 0.958
+          },
+          "2": {
+            "n_audio": 30,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.027181605188184136,
+            "bootstrap_mean_diff": -0.027497454809566647,
+            "ci95_percentile": [
+              -0.05703560878692457,
+              -0.006309885290148455
+            ],
+            "fraction_resamples_diff_le_zero": 0.9965
+          },
+          "3": {
+            "n_audio": 30,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 5.5181166131497426e-05,
+            "bootstrap_mean_diff": -0.0005663125264852932,
+            "ci95_percentile": [
+              -0.023951700888065135,
+              0.021522101104127618
+            ],
+            "fraction_resamples_diff_le_zero": 0.5055
+          }
+        }
+      },
+      "k8-opus_6k": {
+        "dataset": "fleurs",
+        "condition": "iid05",
+        "contrast": "k8-opus_6k",
+        "arm_a": "k8",
+        "arm_b": "opus_6k",
+        "metric": "wer",
+        "diff_definition": "wer(k8) - wer(opus_6k)",
+        "n_audio": 30,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "pooled_seed_averaged": {
+          "n_audio": 30,
+          "n_boot": 2000,
+          "seed": 20260902,
+          "point_estimate_mean_diff": 0.04227700745562893,
+          "bootstrap_mean_diff": 0.041888736378327456,
+          "ci95_percentile": [
+            0.02196782841545845,
+            0.060776333850392474
+          ],
+          "fraction_resamples_diff_le_zero": 0.0
+        },
+        "per_seed": {
+          "1": {
+            "n_audio": 30,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.021108976215493777,
+            "bootstrap_mean_diff": 0.020852987272171938,
+            "ci95_percentile": [
+              -0.0023230973704657927,
+              0.04381492162684512
+            ],
+            "fraction_resamples_diff_le_zero": 0.0395
+          },
+          "2": {
+            "n_audio": 30,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.04210991446374311,
+            "bootstrap_mean_diff": 0.041867397292983846,
+            "ci95_percentile": [
+              0.017643931191186454,
+              0.06552914563084508
+            ],
+            "fraction_resamples_diff_le_zero": 0.0005
+          },
+          "3": {
+            "n_audio": 30,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.0636121316876499,
+            "bootstrap_mean_diff": 0.06294582456982659,
+            "ci95_percentile": [
+              0.0299712481057389,
+              0.09877334466699367
+            ],
+            "fraction_resamples_diff_le_zero": 0.0
+          }
+        }
+      }
+    },
+    "iid10": {
+      "k8-k8wp": {
+        "dataset": "fleurs",
+        "condition": "iid10",
+        "contrast": "k8-k8wp",
+        "arm_a": "k8",
+        "arm_b": "k8wp",
+        "metric": "wer",
+        "diff_definition": "wer(k8) - wer(k8wp)",
+        "n_audio": 30,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "pooled_seed_averaged": {
+          "n_audio": 30,
+          "n_boot": 2000,
+          "seed": 20260902,
+          "point_estimate_mean_diff": -0.015893583993931763,
+          "bootstrap_mean_diff": -0.015884237468600234,
+          "ci95_percentile": [
+            -0.03739581048776789,
+            0.007776361765522666
+          ],
+          "fraction_resamples_diff_le_zero": 0.912
+        },
+        "per_seed": {
+          "1": {
+            "n_audio": 30,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.026149713655487614,
+            "bootstrap_mean_diff": -0.02613593345048244,
+            "ci95_percentile": [
+              -0.05921741537089584,
+              0.005216170579155774
+            ],
+            "fraction_resamples_diff_le_zero": 0.948
+          },
+          "2": {
+            "n_audio": 30,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.013853770006920401,
+            "bootstrap_mean_diff": -0.01421588626190706,
+            "ci95_percentile": [
+              -0.04369755949978125,
+              0.014642506936205855
+            ],
+            "fraction_resamples_diff_le_zero": 0.838
+          },
+          "3": {
+            "n_audio": 30,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.007677268319387275,
+            "bootstrap_mean_diff": -0.007300892693411198,
+            "ci95_percentile": [
+              -0.0481020029618867,
+              0.03815276385467105
+            ],
+            "fraction_resamples_diff_le_zero": 0.64
+          }
+        }
+      },
+      "k8-opus_6k": {
+        "dataset": "fleurs",
+        "condition": "iid10",
+        "contrast": "k8-opus_6k",
+        "arm_a": "k8",
+        "arm_b": "opus_6k",
+        "metric": "wer",
+        "diff_definition": "wer(k8) - wer(opus_6k)",
+        "n_audio": 30,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "pooled_seed_averaged": {
+          "n_audio": 30,
+          "n_boot": 2000,
+          "seed": 20260902,
+          "point_estimate_mean_diff": 0.11877508741549665,
+          "bootstrap_mean_diff": 0.1187769378152638,
+          "ci95_percentile": [
+            0.0946255004822584,
+            0.14334759194417176
+          ],
+          "fraction_resamples_diff_le_zero": 0.0
+        },
+        "per_seed": {
+          "1": {
+            "n_audio": 30,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.11539063378823279,
+            "bootstrap_mean_diff": 0.11538794788165789,
+            "ci95_percentile": [
+              0.0747988389584113,
+              0.16189750130710384
+            ],
+            "fraction_resamples_diff_le_zero": 0.0
+          },
+          "2": {
+            "n_audio": 30,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.12411270367849808,
+            "bootstrap_mean_diff": 0.1239436215767434,
+            "ci95_percentile": [
+              0.09547183000603532,
+              0.15019353875577715
+            ],
+            "fraction_resamples_diff_le_zero": 0.0
+          },
+          "3": {
+            "n_audio": 30,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.11682192477975906,
+            "bootstrap_mean_diff": 0.11699924398739012,
+            "ci95_percentile": [
+              0.075586265131063,
+              0.16081418759893062
+            ],
+            "fraction_resamples_diff_le_zero": 0.0
+          }
+        }
+      }
+    },
+    "ge05": {
+      "k8-k8wp": {
+        "dataset": "fleurs",
+        "condition": "ge05",
+        "contrast": "k8-k8wp",
+        "arm_a": "k8",
+        "arm_b": "k8wp",
+        "metric": "wer",
+        "diff_definition": "wer(k8) - wer(k8wp)",
+        "n_audio": 30,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "pooled_seed_averaged": {
+          "n_audio": 30,
+          "n_boot": 2000,
+          "seed": 20260902,
+          "point_estimate_mean_diff": -0.0066030004156065235,
+          "bootstrap_mean_diff": -0.0066400999917754985,
+          "ci95_percentile": [
+            -0.01623025385782707,
+            0.0020145765032065924
+          ],
+          "fraction_resamples_diff_le_zero": 0.93
+        },
+        "per_seed": {
+          "1": {
+            "n_audio": 30,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.006462632153421627,
+            "bootstrap_mean_diff": -0.006394298507291929,
+            "ci95_percentile": [
+              -0.017939322130111603,
+              0.005839768297005136
+            ],
+            "fraction_resamples_diff_le_zero": 0.853
+          },
+          "2": {
+            "n_audio": 30,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.008277393234948412,
+            "bootstrap_mean_diff": -0.008361033331882227,
+            "ci95_percentile": [
+              -0.02054375807177165,
+              0.004061515969410661
+            ],
+            "fraction_resamples_diff_le_zero": 0.911
+          },
+          "3": {
+            "n_audio": 30,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.005068975858449542,
+            "bootstrap_mean_diff": -0.005164968136152346,
+            "ci95_percentile": [
+              -0.02573172514619883,
+              0.013628002699055322
+            ],
+            "fraction_resamples_diff_le_zero": 0.685
+          }
+        }
+      },
+      "k8-opus_6k": {
+        "dataset": "fleurs",
+        "condition": "ge05",
+        "contrast": "k8-opus_6k",
+        "arm_a": "k8",
+        "arm_b": "opus_6k",
+        "metric": "wer",
+        "diff_definition": "wer(k8) - wer(opus_6k)",
+        "n_audio": 30,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "pooled_seed_averaged": {
+          "n_audio": 30,
+          "n_boot": 2000,
+          "seed": 20260902,
+          "point_estimate_mean_diff": 0.02271516446841393,
+          "bootstrap_mean_diff": 0.022322822237541503,
+          "ci95_percentile": [
+            0.00237366780647885,
+            0.041852743200323284
+          ],
+          "fraction_resamples_diff_le_zero": 0.0155
+        },
+        "per_seed": {
+          "1": {
+            "n_audio": 30,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.020865102914731936,
+            "bootstrap_mean_diff": 0.020670890908740046,
+            "ci95_percentile": [
+              -0.0029885470163680877,
+              0.04664515576565024
+            ],
+            "fraction_resamples_diff_le_zero": 0.0465
+          },
+          "2": {
+            "n_audio": 30,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.01830915615251582,
+            "bootstrap_mean_diff": 0.017829255255650444,
+            "ci95_percentile": [
+              -0.008756696405303216,
+              0.043905839595274575
+            ],
+            "fraction_resamples_diff_le_zero": 0.099
+          },
+          "3": {
+            "n_audio": 30,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.028971234337994024,
+            "bootstrap_mean_diff": 0.028468320548234005,
+            "ci95_percentile": [
+              0.008317922738807068,
+              0.048296842992575
+            ],
+            "fraction_resamples_diff_le_zero": 0.0035
+          }
+        }
+      }
+    },
+    "ge10": {
+      "k8-k8wp": {
+        "dataset": "fleurs",
+        "condition": "ge10",
+        "contrast": "k8-k8wp",
+        "arm_a": "k8",
+        "arm_b": "k8wp",
+        "metric": "wer",
+        "diff_definition": "wer(k8) - wer(k8wp)",
+        "n_audio": 30,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "pooled_seed_averaged": {
+          "n_audio": 30,
+          "n_boot": 2000,
+          "seed": 20260902,
+          "point_estimate_mean_diff": -0.01592082300392873,
+          "bootstrap_mean_diff": -0.01581840476310172,
+          "ci95_percentile": [
+            -0.029833953701143844,
+            -0.0023002078277596276
+          ],
+          "fraction_resamples_diff_le_zero": 0.9865
+        },
+        "per_seed": {
+          "1": {
+            "n_audio": 30,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.02159828499960079,
+            "bootstrap_mean_diff": -0.021629691425290108,
+            "ci95_percentile": [
+              -0.038318439321399854,
+              -0.005079874870499885
+            ],
+            "fraction_resamples_diff_le_zero": 0.9945
+          },
+          "2": {
+            "n_audio": 30,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.0006791186191606939,
+            "bootstrap_mean_diff": 0.00114379197326859,
+            "ci95_percentile": [
+              -0.02889104770644918,
+              0.02967495811846126
+            ],
+            "fraction_resamples_diff_le_zero": 0.446
+          },
+          "3": {
+            "n_audio": 30,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.026843302631346107,
+            "bootstrap_mean_diff": -0.026969314837283653,
+            "ci95_percentile": [
+              -0.048970727150582705,
+              -0.006387411355753758
+            ],
+            "fraction_resamples_diff_le_zero": 0.997
+          }
+        }
+      },
+      "k8-opus_6k": {
+        "dataset": "fleurs",
+        "condition": "ge10",
+        "contrast": "k8-opus_6k",
+        "arm_a": "k8",
+        "arm_b": "opus_6k",
+        "metric": "wer",
+        "diff_definition": "wer(k8) - wer(opus_6k)",
+        "n_audio": 30,
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "pooled_seed_averaged": {
+          "n_audio": 30,
+          "n_boot": 2000,
+          "seed": 20260902,
+          "point_estimate_mean_diff": 0.029961635373184466,
+          "bootstrap_mean_diff": 0.02892768979690095,
+          "ci95_percentile": [
+            -0.05766905787626061,
+            0.07926017472230756
+          ],
+          "fraction_resamples_diff_le_zero": 0.215
+        },
+        "per_seed": {
+          "1": {
+            "n_audio": 30,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.052508288556658865,
+            "bootstrap_mean_diff": 0.0522191366848531,
+            "ci95_percentile": [
+              0.01767525084731081,
+              0.08939363473579472
+            ],
+            "fraction_resamples_diff_le_zero": 0.0
+          },
+          "2": {
+            "n_audio": 30,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": -0.024099282546061484,
+            "bootstrap_mean_diff": -0.026363644821098,
+            "ci95_percentile": [
+              -0.25341950926235335,
+              0.09849830641061079
+            ],
+            "fraction_resamples_diff_le_zero": 0.5995
+          },
+          "3": {
+            "n_audio": 30,
+            "n_boot": 2000,
+            "seed": 20260902,
+            "point_estimate_mean_diff": 0.06147590010895601,
+            "bootstrap_mean_diff": 0.06092757752694776,
+            "ci95_percentile": [
+              0.02558388030334604,
+              0.09685081184577657
+            ],
+            "fraction_resamples_diff_le_zero": 0.001
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "kind": "phase2-features",
+  "split": "eval",
+  "created_utc": "2026-09-12T15:07:38Z",
+  "inputs": {
+    "corpus_manifest": "4fdb85967ee8d30c43c3daf29bca3bb15c0fddda78607b8b61aee7006c4ff96f",
+    "model": "323d814753966d678ea09a75e130a51807996b860a352bf73800d7cdaf2ddc1b",
+    "asr": {
+      "p1_campaign.jsonl": "420ac1177e3971e06a8ee348600eaf0f57520c9a8b6f8d33d99b15fdc83bc1c6"
+    }
+  },
+  "samples": 70,
+  "rows": 560,
+  "conditions": [
+    "mimi_k1",
+    "mimi_k2",
+    "mimi_k4",
+    "mimi_k8",
+    "original",
+    "opus_6k",
+    "opus_12k",
+    "opus_24k"
+  ],
+  "missing_pairs": [],
+  "classes": [
+    "abroad",
+    "address",
+    "app_error",
+    "atm_limit",
+    "balance",
+    "business_loan",
+    "card_issues",
+    "cash_deposit",
+    "direct_debit",
+    "freeze",
+    "high_value_payment",
+    "joint_account",
+    "latest_transactions",
+    "pay_bill"
+  ],
+  "environment": {
+    "python": "3.11.15",
+    "executable": "/root/voiceexp-phase1/envs/venv-aux/bin/python",
+    "platform": "Linux-6.8.0-1061-aws-x86_64-with-glibc2.35",
+    "sys_path": [
+      "/root/voiceexp-asr-sensitivity/asr-sensitivity-largev3-20260912T1109Z/code/src",
+      "/root/voiceexp-asr-sensitivity/asr-sensitivity-largev3-20260912T1109Z/code/scripts",
+      "/root/voiceexp-asr-sensitivity/asr-sensitivity-largev3-20260912T1109Z/code/src",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python311.zip",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11",
+      "/root/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/lib/python3.11/lib-dynload",
+      "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages"
+    ],
+    "env": {
+      "PYTHONPATH": "/root/voiceexp-asr-sensitivity/asr-sensitivity-largev3-20260912T1109Z/code/src",
+      "HF_HUB_OFFLINE": null,
+      "TRANSFORMERS_OFFLINE": null,
+      "LD_LIBRARY_PATH": null,
+      "CUDA_VISIBLE_DEVICES": null,
+      "VIRTUAL_ENV": null
+    },
+    "modules": {
+      "numpy": {
+        "version": "2.2.6",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/numpy"
+      },
+      "sklearn": {
+        "version": "1.9.0",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/sklearn"
+      },
+      "joblib": {
+        "version": "1.6.0",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/joblib"
+      }
+    },
+    "utc": "2026-09-12T15:07:38Z",
+    "shadowing_check": {
+      "forbidden_path_fragments": [
+        "/opt/largesc-web/site-packages"
+      ],
+      "modules_loaded_from_forbidden_paths": [],
+      "ok": true
+    }
+  }
+}

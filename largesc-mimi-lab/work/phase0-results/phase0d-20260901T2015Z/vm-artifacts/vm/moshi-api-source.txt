@@ -1,0 +1,407 @@
+moshi 0.2.13
+
+--- loaders.get_mimi ---
+def get_mimi(
+    filename: str | Path | None, mimi_config: dict | None = None,
+    device: torch.device | str = "cpu", num_codebooks: int = 8
+) -> MimiModel:
+    """Return a pretrained Mimi model, or unintialized if `filename` is None."""
+    if mimi_config is None:
+        mimi_config = _mimi_config
+    encoder = SEANetEncoder(**mimi_config['seanet'])
+    decoder = SEANetDecoder(**mimi_config['seanet'])
+    encoder_transformer = transformer.ProjectedTransformer(
+        device=device, **mimi_config['transformer']
+    )
+    decoder_transformer = transformer.ProjectedTransformer(
+        device=device, **mimi_config['transformer']
+    )
+    quantizer = SplitResidualVectorQuantizer(
+        **mimi_config['quantizer'],
+    )
+    model = MimiModel(
+        encoder,
+        decoder,
+        quantizer,
+        channels=mimi_config['channels'],
+        sample_rate=mimi_config['sample_rate'],
+        frame_rate=mimi_config['frame_rate'],
+        encoder_frame_rate=mimi_config['sample_rate'] / encoder.hop_length,
+        causal=True,
+        resample_method="conv",
+        encoder_transformer=encoder_transformer,
+        decoder_transformer=decoder_transformer,
+    ).to(device=device)
+    model.eval()
+    if filename is not None:
+        if _is_safetensors(filename):
+            state = load_file(filename, device=str(device))
+            model.load_state_dict(state)
+        else:
+            pkg = torch.load(filename, "cpu")
+            model.load_state_dict(pkg["model"])
+    model.set_num_codebooks(num_codebooks)
+    return model
+
+
+--- MimiModel.set_num_codebooks ---
+def set_num_codebooks(self, n: int):
+    """Set the active number of codebooks used by the quantizer."""
+    self.quantizer.set_num_codebooks(n)
+
+
+--- MimiModel.encode ---
+def encode(self, x: torch.Tensor) -> torch.Tensor:
+    """Encode the given input tensor to quantized representation.
+
+    Args:
+        x (torch.Tensor): Float tensor of shape [B, C, T]
+
+    Returns:
+        codes (torch.Tensor): an int tensor of shape [B, K, T]
+            with K the number of codebooks used and T the timestep.
+    """
+    emb = self._encode_to_unquantized_latent(x)
+    codes = self.quantizer.encode(emb)
+    return codes
+
+
+--- MimiModel.decode ---
+def decode(self, codes: torch.Tensor):
+    """Decode the given codes to a reconstructed representation.
+
+    Args:
+        codes (torch.Tensor): Int tensor of shape [B, K, T]
+
+    Returns:
+        out (torch.Tensor): Float tensor of shape [B, C, T], the reconstructed audio.
+    """
+    state = self._streaming_state
+    emb = self.decode_latent(codes)
+    emb = self._to_encoder_framerate(emb)
+    if self.decoder_transformer is not None:
+        if state is None:
+            (emb,) = self.decoder_transformer(emb)
+        else:
+            assert state.graphed_tr_dec is not None
+            (emb,) = state.graphed_tr_dec(emb)
+    if state is None:
+        out = self.decoder(emb)
+    else:
+        out = state.graphed_decoder(emb).clone()
+    # out contains extra padding added by the encoder and decoder
+    return out
+
+
+--- MimiModel.decode_latent ---
+def decode_latent(self, codes: torch.Tensor) -> torch.Tensor:
+    """Decode from the discrete codes to continuous latent space."""
+    return self.quantizer.decode(codes)
+
+
+--- MimiModel._encode_to_unquantized_latent ---
+def _encode_to_unquantized_latent(self, x: torch.Tensor) -> torch.Tensor:
+    """Projects a batch of waveforms to unquantized latent space.
+
+    Args:
+        x (torch.Tensor): Float tensor of shape [B, C, T].
+
+    Returns:
+        Unquantized embeddings.
+    """
+    assert (
+        x.dim() == 3
+    ), f"CompressionModel._encode_to_unquantized_latent expects audio of shape [B, C, T] but got {x.shape}"
+
+    state = self._streaming_state
+    frame_size = self.frame_size
+
+    if state is None:
+        # The underlying convolutions no longer accept partial inputs,
+        # `x` needs to be exactly a multiple of the frame size,
+        # reproducing the previous padding behavior here.
+        x = pad_for_conv1d(x, frame_size, frame_size)
+        emb = self.encoder(x)
+    else:
+        if x.shape[-1] % frame_size != 0 or x.shape[-1] == 0:
+            raise RuntimeError(
+                f"Invalid input x of length {x.shape[-1]}. The length must be "
+                f"a positive multiple of the frame size {frame_size}. "
+                "You are responsible for buffering accordingly before feeding audio to Mimi.")
+        emb = state.graphed_encoder(x).clone()
+    if self.encoder_transformer is not None:
+        if state is None:
+            (emb,) = self.encoder_transformer(emb)
+        else:
+            assert state.graphed_tr_enc is not None
+            (emb,) = state.graphed_tr_enc(emb)
+    emb = self._to_framerate(emb)
+    return emb
+
+
+--- MimiModel._to_framerate ---
+def _to_framerate(self, x: torch.Tensor):
+    # Convert from the encoder frame rate to the overall framerate.
+    _, _, length = x.shape
+    frame_rate = self.encoder_frame_rate
+    new_frame_rate = self.frame_rate
+    if frame_rate == new_frame_rate:
+        return x
+    if self.resample_method == "interpolate":
+        target_length = int(length * new_frame_rate / frame_rate)
+        return nn.functional.interpolate(x, size=target_length, mode="linear")
+    else:
+        return self.downsample(x)
+
+
+--- MimiModel._to_encoder_framerate ---
+def _to_encoder_framerate(self, x: torch.Tensor):
+    # Convert from overall framerate to the encoder frame rate.
+    _, _, length = x.shape
+    frame_rate = self.encoder_frame_rate
+    new_frame_rate = self.frame_rate
+    if frame_rate == new_frame_rate:
+        return x
+    if self.resample_method == "interpolate":
+        target_length = int(length * new_frame_rate / frame_rate)
+        return nn.functional.interpolate(x, size=target_length, mode="linear")
+    else:
+        return self.upsample(x)
+
+
+--- MimiModel.num_codebooks ---
+@property
+def num_codebooks(self):
+    """Active number of codebooks used by the quantizer."""
+    return self.quantizer.num_codebooks
+
+
+--- MimiModel.total_codebooks ---
+@property
+def total_codebooks(self):
+    """Total number of quantizer codebooks available."""
+    return self.quantizer.total_codebooks
+
+
+--- MimiModel.cardinality ---
+@property
+def cardinality(self):
+    """Cardinality of each codebook."""
+    return self.quantizer.cardinality
+
+
+--- MimiModel.frame_rate ---
+@property
+def frame_rate(self) -> float:
+    return self._frame_rate
+
+
+--- MimiModel.frame_size ---
+@property
+def frame_size(self) -> int:
+    return int(self.sample_rate / self.frame_rate)
+
+
+--- SplitResidualVectorQuantizer.__init__ ---
+def __init__(
+    self,
+    *,
+    n_q: int = 8,
+    n_q_semantic: int = 1,
+    **kwargs,
+):
+    super().__init__()
+    assert n_q > n_q_semantic, (
+        f"Number of quantizers {n_q} must be larger "
+        f"than the number of semantic quantizers {n_q_semantic}."
+    )
+    self.max_n_q = n_q
+    self.n_q_semantic = n_q_semantic
+    self.n_q_acoustic = n_q - n_q_semantic
+    q_dropout = kwargs.pop("q_dropout", False)
+    self.rvq_first = ResidualVectorQuantizer(
+        n_q=n_q_semantic, force_projection=True, q_dropout=False, **kwargs
+    )
+    self.rvq_rest = ResidualVectorQuantizer(
+        n_q=n_q - n_q_semantic,
+        codebook_offset=1,
+        force_projection=True,
+        q_dropout=q_dropout,
+        **kwargs,
+    )
+
+
+--- SplitResidualVectorQuantizer.encode ---
+def encode(self, x: torch.Tensor) -> torch.Tensor:
+    """Encode a given input tensor with the specified frame rate at the given bandwidth.
+    The RVQ encode method sets the appropriate number of quantizer to use
+    and returns indices for each quantizer.
+    """
+    codes = self.rvq_first.encode(x)
+    if self.n_q > self.n_q_semantic:
+        acoustic_codes = self.rvq_rest.encode(x)
+        codes = torch.cat([codes, acoustic_codes], dim=1)
+    # codes is [B, K, T], with T frames, K nb of codebooks.
+    return codes
+
+
+--- SplitResidualVectorQuantizer.decode ---
+def decode(self, codes: torch.Tensor) -> torch.Tensor:
+    """Decode the given codes to the quantized representation."""
+    # codes is [B, K, T], with T frames, K nb of codebooks.
+    quantized = self.rvq_first.decode(codes[:, : self.n_q_semantic])
+    if codes.shape[1] > self.n_q_semantic:
+        quantized += self.rvq_rest.decode(codes[:, self.n_q_semantic :])
+    return quantized
+
+
+--- SplitResidualVectorQuantizer.set_num_codebooks ---
+def set_num_codebooks(self, n: int):
+    assert n >= self.n_q_semantic and n <= self.total_codebooks, (n, self.n_q_semantic, self.total_codebooks)
+    self.rvq_rest.set_num_codebooks(n - self.n_q_semantic)
+
+
+--- SplitResidualVectorQuantizer.num_codebooks ---
+@property
+def num_codebooks(self):
+    return self.rvq_first.num_codebooks + self.rvq_rest.num_codebooks
+
+
+--- SplitResidualVectorQuantizer.total_codebooks ---
+@property
+def total_codebooks(self):
+    return self.rvq_first.max_n_q + self.rvq_rest.max_n_q
+
+
+--- SplitResidualVectorQuantizer.cardinality ---
+@property
+def cardinality(self) -> int:
+    assert self.rvq_rest.cardinality == self.rvq_first.cardinality
+    return self.rvq_first.cardinality
+
+
+--- SplitResidualVectorQuantizer.n_q ---
+@property
+def n_q(self):
+    return self.rvq_first.n_q + self.rvq_rest.n_q
+
+
+--- ResidualVectorQuantizer.encode ---
+def encode(self, x: torch.Tensor) -> torch.Tensor:
+    """Encode a given input tensor with the specified frame rate at the given bandwidth.
+    The RVQ encode method sets the appropriate number of quantizer to use
+    and returns indices for each quantizer.
+    """
+    n_q = self.n_q
+    if x.shape[-1] == 0:
+        return torch.empty((x.shape[0], n_q, 0), device=x.device, dtype=torch.int64)
+
+    x = self.input_proj(x)
+    codes = self.vq.encode(x, n_q=n_q)
+    codes = codes.transpose(0, 1)
+    # codes is [B, K, T], with T frames, K nb of codebooks.
+    return codes
+
+
+--- ResidualVectorQuantizer.decode ---
+def decode(self, codes: torch.Tensor) -> torch.Tensor:
+    """Decode the given codes to the quantized representation.
+
+    All elements must be 0 <= c < self.cardinality, otherwise a dramatic CUDA crash
+    occurs. We can't check this condition though, to avoid a synchronization point.
+    """
+    # codes is [B, K, T], with T frames, K nb of codebooks, vq.decode expects [K, B, T].
+    codes = codes.transpose(0, 1)
+    quantized = self.vq.decode(codes)
+    quantized = self.output_proj(quantized)
+    return quantized
+
+
+--- ResidualVectorQuantizer.set_num_codebooks ---
+def set_num_codebooks(self, n: int):
+    assert n >= 0 and n <= self.max_n_q
+    self.n_q = n
+
+
+--- core_vq.ResidualVectorQuantization.encode ---
+def encode(self, x: torch.Tensor, n_q: tp.Optional[int] = None) -> torch.Tensor:
+    """Encodes `x` into discrete integer codes. If `n_q` is provided, only uses the first `n_q` codebook levels."""
+    residual = x
+    all_indices = []
+    n_q = n_q or len(self.layers)
+    for layer in self.layers[:n_q]:  # type: ignore
+        assert isinstance(layer, VectorQuantization)
+        indices = layer.encode(residual)
+        quantized = layer.decode(indices)
+        residual = residual - quantized
+        all_indices.append(indices)
+    out_indices = torch.stack(all_indices)
+    return out_indices
+
+
+--- core_vq.ResidualVectorQuantization.decode ---
+def decode(self, codes: torch.Tensor) -> torch.Tensor:
+    """Converts the integer codes into quantized vectors."""
+    quantized = zero_scalar(codes.device)
+    for idx, layer_codes in enumerate(codes):
+        layer = self.layers[idx]
+        assert isinstance(layer, VectorQuantization)
+        quantized = quantized + layer.decode(layer_codes)
+    return quantized
+
+
+--- StreamingModule.is_streaming ---
+@property
+def is_streaming(self):
+    return self._streaming_state is not None
+
+
+--- StreamingModule.streaming ---
+def streaming(self, batch_size: int) -> ExitStack:
+    """Context manager to enter streaming mode. Reset streaming state on exit."""
+
+    exit_stack = ExitStack()
+    self._start_streaming(batch_size, exit_stack)
+    exit_stack.callback(self._stop_streaming)
+    return exit_stack
+
+
+--- StreamingModule.reset_streaming ---
+def reset_streaming(self, reset_mask: torch.Tensor | None = None) -> None:
+    """Reset the streaming state."""
+
+    def _reset(name: str, module: StreamingModule):
+        state = module._streaming_state
+        if state is None:
+            raise ValueError(
+                f"Trying to reset streaming, but {name} wasn't streaming."
+            )
+        state.reset(reset_mask)
+
+    state = self._streaming_state
+    assert state is not None
+    if reset_mask is None:
+        reset_mask = torch.ones(state.batch_size, device=state.device, dtype=torch.bool)
+    else:
+        reset_mask = reset_mask.to(state.device)
+    self._apply_named_streaming(_reset)
+
+
+--- StreamingModule._start_streaming ---
+def _start_streaming(self, batch_size: int, exit_stack: ExitStack):
+    def _start_streaming(name: str, module: StreamingModule):
+        assert module._streaming_state is None, f"{name} is already streaming!"
+        state = module._init_streaming_state(batch_size)
+        exit_stack.enter_context(state)
+        module._streaming_state = state
+
+    self._apply_named_streaming(_start_streaming)
+
+
+--- StreamingModule._stop_streaming ---
+def _stop_streaming(self) -> None:
+    def _stop_streaming(name: str, module: StreamingModule):
+        module._streaming_state = None
+
+    self._apply_named_streaming(_stop_streaming)
+

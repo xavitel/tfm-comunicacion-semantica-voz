@@ -1,0 +1,95 @@
+utc=2026-09-02T21:13:36Z run_id=phase2b0-20260902T2115Z R=/root/voiceexp-phase2/phase2b0-20260902T2115Z
+=== probe (21:13:36) ===
+{
+  "status": "completed_with_failures",
+  "gate1_all_passed": true,
+  "frame_locality_all_passed": false,
+  "const4_exact_all": true,
+  "samples": [
+    [
+      "minds-60265dd5dc3604f481bcb317",
+      false,
+      null
+    ],
+    [
+      "minds-60265f0ecfa37e1cf217af3e",
+      false,
+      null
+    ],
+    [
+      "minds-60266095dc3604f481bcb342",
+      false,
+      null
+    ],
+    [
+      "minds-60266098c7abb7f832138159",
+      true,
+      null
+    ],
+    [
+      "minds-60266099dc3604f481bcb344",
+      false,
+      null
+    ],
+    [
+      "minds-602660b2c7abb7f83213815d",
+      false,
+      null
+    ],
+    [
+      "fleurs-01520",
+      false,
+      null
+    ],
+    [
+      "fleurs-01521",
+      false,
+      null
+    ],
+    [
+      "fleurs-01526",
+      false,
+      null
+    ],
+    [
+      "fleurs-01538",
+      false,
+      null
+    ]
+  ],
+  "errors": []
+}
+exit=1
+=== ASR x1 (21:13:54) ===
+{
+  "status": "passed",
+  "counts": {
+    "transcribed": 190,
+    "skipped": 0,
+    "errors": 0
+  },
+  "timing": {
+    "transcriptions": 190,
+    "seconds_total": 58.37759726500008,
+    "seconds_mean": 0.307250511921053
+  },
+  "errors": []
+}
+exit=0
+=== determinism spot check (5 jobs x 3 reps) ===
+{
+  "status": "passed",
+  "counts": {
+    "transcribed": 15,
+    "skipped": 0,
+    "errors": 0
+  },
+  "timing": {
+    "transcriptions": 15,
+    "seconds_total": 4.529544481001267,
+    "seconds_mean": 0.30196963206675115
+  },
+  "errors": []
+}
+exit=0
+=== package → S3 listen/phase2b0-20260902T2115Z/ ===

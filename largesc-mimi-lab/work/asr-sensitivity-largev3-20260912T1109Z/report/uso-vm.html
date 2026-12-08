@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Uso de la VM · sensibilidad ASR large-v3</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin:0; font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+         background:#fcfcfb; color:#0b0b0b; }
+  .viz-root { --surface-1:#fcfcfb; --text-primary:#0b0b0b; --text-secondary:#52514e; --text-muted:#8a8880;
+              --grid:#e7e6e2; --axis:#c9c7c1; --series-gpu:#2a78d6; --series-cpu:#eb6834; --band:#f1f0ec;
+              max-width:1080px; margin:0 auto; padding:28px 24px 40px; }
+  h1 { font-size:20px; margin:0 0 6px; letter-spacing:-0.01em; }
+  p.sub { margin:0 0 4px; color:var(--text-secondary); max-width:70ch; }
+  p.note { margin:2px 0 20px; color:var(--text-muted); font-size:12.5px; max-width:78ch; }
+  .legend { display:flex; gap:20px; align-items:center; margin:0 0 6px 0; }
+  .legend span { display:inline-flex; align-items:center; gap:7px; color:var(--text-secondary); font-size:13px; }
+  .swatch { width:14px; height:2.5px; border-radius:2px; display:inline-block; }
+  svg { width:100%; height:auto; display:block; }
+  .grid line { stroke:var(--grid); stroke-width:1; }
+  .axis line, .axis path { stroke:var(--axis); stroke-width:1; }
+  .axis text, .tick text { fill:var(--text-muted); font-size:11.5px; }
+  .lbl { fill:var(--text-secondary); font-size:12px; font-weight:600; }
+  .phase rect { fill:var(--band); }
+  .phase text { fill:var(--text-muted); font-size:10.5px; }
+  .crosshair { stroke:var(--axis); stroke-width:1; stroke-dasharray:3 3; }
+  .tip { position:absolute; pointer-events:none; background:var(--surface-1); color:var(--text-primary);
+         border:1px solid var(--axis); border-radius:8px; padding:8px 10px; font-size:12.5px;
+         box-shadow:0 4px 14px rgba(0,0,0,.10); opacity:0; transition:opacity .08s; min-width:158px; }
+  .tip b { font-weight:600; }
+  .tip .row { display:flex; justify-content:space-between; gap:14px; }
+  .tip .dot { width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px; }
+  details { margin-top:22px; }
+  summary { cursor:pointer; color:var(--text-secondary); font-size:13px; }
+  table { border-collapse:collapse; margin-top:12px; font-size:12.5px; }
+  th,td { text-align:right; padding:3px 10px; border-bottom:1px solid var(--grid); }
+  th:first-child, td:first-child { text-align:left; }
+  @media (prefers-color-scheme: dark) {
+    body { background:#1a1a19; color:#fff; }
+    .viz-root { --surface-1:#1a1a19; --text-primary:#fff; --text-secondary:#c3c2b7; --text-muted:#8f8e86;
+                --grid:#2e2e2c; --axis:#4a4945; --series-gpu:#3987e5; --series-cpu:#d95926; --band:#242423; }
+  }
+</style></head>
+<body><div class="viz-root">
+<h1>Uso de la VM durante la sensibilidad ASR con Whisper large-v3</h1>
+<p class="sub">Instancia <code>g6.2xlarge</code> (8 vCPU, NVIDIA L4) en eu-south-2, 12 de septiembre de 2026, hora UTC.</p>
+<p class="note">GPU: fracción de cada minuto ocupada transcribiendo, reconstruida con el tiempo medido de cada
+transcripción del propio lote (resolución de 1 minuto). No hay histórico de GPU en CloudWatch, así que esta
+serie es derivada del trabajo real, no una lectura del contador de la tarjeta. CPU: media de CloudWatch a
+5 minutos sobre las 8 vCPU; el proceso de transcripción es de un solo hilo, por lo que satura la GPU sin
+saturar la CPU.</p>
+<div class="legend">
+  <span><i class="swatch" style="background:var(--series-gpu)"></i>GPU ocupada</span>
+  <span><i class="swatch" style="background:var(--series-cpu)"></i>CPU (CloudWatch)</span>
+</div>
+<div id="wrap" style="position:relative">
+  <svg id="chart" viewBox="0 0 1000 420" role="img" aria-label="Uso de CPU y GPU de la VM"></svg>
+  <div class="tip" id="tip"></div>
+</div>
+<details><summary>Ver los datos en tabla</summary><div id="tbl"></div></details>
+<script>
+const DATA = {"cpu": [{"t": "2026-09-12T10:22Z", "avg": 0.52, "max": 0.53}, {"t": "2026-09-12T10:27Z", "avg": 0.51, "max": 0.52}, {"t": "2026-09-12T10:32Z", "avg": 0.51, "max": 0.53}, {"t": "2026-09-12T10:37Z", "avg": 0.5, "max": 0.51}, {"t": "2026-09-12T10:42Z", "avg": 1.4, "max": 3.88}, {"t": "2026-09-12T10:47Z", "avg": 0.51, "max": 0.53}, {"t": "2026-09-12T10:52Z", "avg": 0.52, "max": 0.53}, {"t": "2026-09-12T10:57Z", "avg": 0.51, "max": 0.52}, {"t": "2026-09-12T11:02Z", "avg": 0.5, "max": 0.51}, {"t": "2026-09-12T11:07Z", "avg": 2.61, "max": 5.4}, {"t": "2026-09-12T11:12Z", "avg": 18.96, "max": 28.21}, {"t": "2026-09-12T11:17Z", "avg": 29.0, "max": 30.26}, {"t": "2026-09-12T11:22Z", "avg": 17.53, "max": 31.38}, {"t": "2026-09-12T11:27Z", "avg": 26.43, "max": 29.61}, {"t": "2026-09-12T11:32Z", "avg": 26.43, "max": 28.49}, {"t": "2026-09-12T11:37Z", "avg": 24.45, "max": 26.86}, {"t": "2026-09-12T11:42Z", "avg": 25.98, "max": 28.05}, {"t": "2026-09-12T11:47Z", "avg": 27.96, "max": 29.59}, {"t": "2026-09-12T11:52Z", "avg": 29.7, "max": 34.17}, {"t": "2026-09-12T11:57Z", "avg": 26.79, "max": 32.63}, {"t": "2026-09-12T12:02Z", "avg": 25.43, "max": 28.62}, {"t": "2026-09-12T12:07Z", "avg": 27.06, "max": 28.24}, {"t": "2026-09-12T12:12Z", "avg": 29.23, "max": 34.07}, {"t": "2026-09-12T12:17Z", "avg": 30.81, "max": 34.7}, {"t": "2026-09-12T12:22Z", "avg": 28.89, "max": 32.6}, {"t": "2026-09-12T12:27Z", "avg": 27.91, "max": 30.21}, {"t": "2026-09-12T12:32Z", "avg": 27.58, "max": 33.42}, {"t": "2026-09-12T12:37Z", "avg": 29.19, "max": 31.72}, {"t": "2026-09-12T12:42Z", "avg": 31.77, "max": 36.48}, {"t": "2026-09-12T12:47Z", "avg": 27.51, "max": 32.5}, {"t": "2026-09-12T12:52Z", "avg": 27.33, "max": 30.34}, {"t": "2026-09-12T12:57Z", "avg": 27.75, "max": 30.3}, {"t": "2026-09-12T13:02Z", "avg": 27.25, "max": 30.12}, {"t": "2026-09-12T13:07Z", "avg": 26.71, "max": 28.64}, {"t": "2026-09-12T13:12Z", "avg": 24.32, "max": 26.91}, {"t": "2026-09-12T13:17Z", "avg": 25.07, "max": 28.92}, {"t": "2026-09-12T13:22Z", "avg": 27.79, "max": 29.29}, {"t": "2026-09-12T13:27Z", "avg": 28.1, "max": 30.72}, {"t": "2026-09-12T13:32Z", "avg": 28.71, "max": 33.88}, {"t": "2026-09-12T13:37Z", "avg": 25.16, "max": 27.65}, {"t": "2026-09-12T13:42Z", "avg": 26.06, "max": 27.93}, {"t": "2026-09-12T13:47Z", "avg": 27.07, "max": 28.47}], "gpu": [{"t": "2026-09-12T11:16Z", "gpu": 75.94, "rows": 83, "blocks": "p1_validation"}, {"t": "2026-09-12T11:17Z", "gpu": 91.18, "rows": 86, "blocks": "p1_campaign|p1_validation"}, {"t": "2026-09-12T11:18Z", "gpu": 100.0, "rows": 91, "blocks": "p1_campaign"}, {"t": "2026-09-12T11:19Z", "gpu": 99.59, "rows": 111, "blocks": "p1_campaign"}, {"t": "2026-09-12T11:20Z", "gpu": 100.0, "rows": 94, "blocks": "p1_campaign"}, {"t": "2026-09-12T11:21Z", "gpu": 99.54, "rows": 112, "blocks": "p1_campaign"}, {"t": "2026-09-12T11:22Z", "gpu": 100.0, "rows": 111, "blocks": "p1_campaign"}, {"t": "2026-09-12T11:23Z", "gpu": 99.66, "rows": 105, "blocks": "p1_campaign"}, {"t": "2026-09-12T11:24Z", "gpu": 77.76, "rows": 92, "blocks": "p1_campaign"}, {"t": "2026-09-12T11:27Z", "gpu": 98.35, "rows": 107, "blocks": "p2a_validation"}, {"t": "2026-09-12T11:28Z", "gpu": 100.0, "rows": 120, "blocks": "p2a_validation"}, {"t": "2026-09-12T11:29Z", "gpu": 91.83, "rows": 113, "blocks": "p2a_validation"}, {"t": "2026-09-12T11:30Z", "gpu": 99.62, "rows": 113, "blocks": "p2a_private"}, {"t": "2026-09-12T11:31Z", "gpu": 92.71, "rows": 73, "blocks": "p2a_private|p2b_lossy"}, {"t": "2026-09-12T11:32Z", "gpu": 99.15, "rows": 96, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:33Z", "gpu": 99.94, "rows": 83, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:34Z", "gpu": 100.0, "rows": 75, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:35Z", "gpu": 100.0, "rows": 112, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:36Z", "gpu": 100.0, "rows": 78, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:37Z", "gpu": 99.3, "rows": 115, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:38Z", "gpu": 100.0, "rows": 82, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:39Z", "gpu": 99.8, "rows": 73, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:40Z", "gpu": 100.0, "rows": 85, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:41Z", "gpu": 99.45, "rows": 85, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:42Z", "gpu": 100.0, "rows": 58, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:43Z", "gpu": 98.9, "rows": 95, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:44Z", "gpu": 100.0, "rows": 58, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:45Z", "gpu": 98.91, "rows": 79, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:46Z", "gpu": 100.0, "rows": 116, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:47Z", "gpu": 100.0, "rows": 86, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:48Z", "gpu": 100.0, "rows": 70, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:49Z", "gpu": 99.11, "rows": 113, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:50Z", "gpu": 100.0, "rows": 99, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:51Z", "gpu": 99.55, "rows": 93, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:52Z", "gpu": 100.0, "rows": 118, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:53Z", "gpu": 100.0, "rows": 88, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:54Z", "gpu": 99.53, "rows": 114, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:55Z", "gpu": 100.0, "rows": 98, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:56Z", "gpu": 98.55, "rows": 92, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:57Z", "gpu": 100.0, "rows": 109, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:58Z", "gpu": 100.0, "rows": 133, "blocks": "p2b_lossy"}, {"t": "2026-09-12T11:59Z", "gpu": 99.86, "rows": 153, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:00Z", "gpu": 99.86, "rows": 133, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:01Z", "gpu": 99.7, "rows": 76, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:02Z", "gpu": 100.0, "rows": 68, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:03Z", "gpu": 98.65, "rows": 69, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:04Z", "gpu": 99.89, "rows": 80, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:05Z", "gpu": 100.0, "rows": 72, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:06Z", "gpu": 99.45, "rows": 61, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:07Z", "gpu": 99.55, "rows": 116, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:08Z", "gpu": 100.0, "rows": 80, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:09Z", "gpu": 99.05, "rows": 75, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:10Z", "gpu": 99.55, "rows": 102, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:11Z", "gpu": 100.0, "rows": 89, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:12Z", "gpu": 100.0, "rows": 94, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:13Z", "gpu": 99.55, "rows": 100, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:14Z", "gpu": 99.65, "rows": 85, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:15Z", "gpu": 100.0, "rows": 141, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:16Z", "gpu": 99.98, "rows": 116, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:17Z", "gpu": 99.95, "rows": 124, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:18Z", "gpu": 100.0, "rows": 96, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:19Z", "gpu": 99.48, "rows": 96, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:20Z", "gpu": 100.0, "rows": 144, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:21Z", "gpu": 99.97, "rows": 141, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:22Z", "gpu": 100.0, "rows": 102, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:23Z", "gpu": 99.78, "rows": 92, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:24Z", "gpu": 100.0, "rows": 99, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:25Z", "gpu": 99.62, "rows": 108, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:26Z", "gpu": 100.0, "rows": 128, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:27Z", "gpu": 99.71, "rows": 94, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:28Z", "gpu": 100.0, "rows": 92, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:29Z", "gpu": 100.0, "rows": 137, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:30Z", "gpu": 99.91, "rows": 80, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:31Z", "gpu": 100.0, "rows": 83, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:32Z", "gpu": 99.94, "rows": 91, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:33Z", "gpu": 99.77, "rows": 115, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:34Z", "gpu": 99.88, "rows": 135, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:35Z", "gpu": 99.5, "rows": 104, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:36Z", "gpu": 100.0, "rows": 76, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:37Z", "gpu": 100.0, "rows": 82, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:38Z", "gpu": 100.0, "rows": 82, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:39Z", "gpu": 99.99, "rows": 134, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:40Z", "gpu": 99.82, "rows": 132, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:41Z", "gpu": 99.71, "rows": 115, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:42Z", "gpu": 100.0, "rows": 133, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:43Z", "gpu": 99.98, "rows": 90, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:44Z", "gpu": 100.0, "rows": 73, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:45Z", "gpu": 99.41, "rows": 115, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:46Z", "gpu": 100.0, "rows": 103, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:47Z", "gpu": 99.71, "rows": 157, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:48Z", "gpu": 100.0, "rows": 152, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:49Z", "gpu": 99.94, "rows": 110, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:50Z", "gpu": 100.0, "rows": 83, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:51Z", "gpu": 99.71, "rows": 137, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:52Z", "gpu": 99.48, "rows": 105, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:53Z", "gpu": 100.0, "rows": 76, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:54Z", "gpu": 98.68, "rows": 95, "blocks": "p2b_lossy"}, {"t": "2026-09-12T12:55Z", "gpu": 92.1, "rows": 87, "blocks": "p2b_lossy|p2c_diagnostic"}, {"t": "2026-09-12T12:56Z", "gpu": 100.0, "rows": 87, "blocks": "p2c_diagnostic"}, {"t": "2026-09-12T12:57Z", "gpu": 99.88, "rows": 84, "blocks": "p2c_diagnostic"}, {"t": "2026-09-12T12:58Z", "gpu": 100.0, "rows": 102, "blocks": "p2c_diagnostic"}, {"t": "2026-09-12T12:59Z", "gpu": 99.67, "rows": 104, "blocks": "p2c_diagnostic"}, {"t": "2026-09-12T13:00Z", "gpu": 100.0, "rows": 89, "blocks": "p2c_diagnostic"}, {"t": "2026-09-12T13:01Z", "gpu": 99.86, "rows": 110, "blocks": "p2c_diagnostic"}, {"t": "2026-09-12T13:02Z", "gpu": 99.35, "rows": 114, "blocks": "p2c_diagnostic"}, {"t": "2026-09-12T13:03Z", "gpu": 100.0, "rows": 99, "blocks": "p2c_diagnostic"}, {"t": "2026-09-12T13:04Z", "gpu": 99.66, "rows": 104, "blocks": "p2c_diagnostic"}, {"t": "2026-09-12T13:05Z", "gpu": 99.9, "rows": 111, "blocks": "p2c_diagnostic"}, {"t": "2026-09-12T13:06Z", "gpu": 99.9, "rows": 112, "blocks": "p2c_diagnostic"}, {"t": "2026-09-12T13:07Z", "gpu": 92.36, "rows": 75, "blocks": "p2c_diagnostic|p2c_main"}, {"t": "2026-09-12T13:08Z", "gpu": 99.9, "rows": 98, "blocks": "p2c_main"}, {"t": "2026-09-12T13:09Z", "gpu": 99.78, "rows": 82, "blocks": "p2c_main"}, {"t": "2026-09-12T13:10Z", "gpu": 99.62, "rows": 74, "blocks": "p2c_main"}, {"t": "2026-09-12T13:11Z", "gpu": 100.0, "rows": 112, "blocks": "p2c_main"}, {"t": "2026-09-12T13:12Z", "gpu": 99.79, "rows": 80, "blocks": "p2c_main"}, {"t": "2026-09-12T13:13Z", "gpu": 100.0, "rows": 114, "blocks": "p2c_main"}, {"t": "2026-09-12T13:14Z", "gpu": 99.41, "rows": 80, "blocks": "p2c_main"}, {"t": "2026-09-12T13:15Z", "gpu": 100.0, "rows": 68, "blocks": "p2c_main"}, {"t": "2026-09-12T13:16Z", "gpu": 99.76, "rows": 88, "blocks": "p2c_main"}, {"t": "2026-09-12T13:17Z", "gpu": 100.0, "rows": 86, "blocks": "p2c_main"}, {"t": "2026-09-12T13:18Z", "gpu": 99.53, "rows": 57, "blocks": "p2c_main"}, {"t": "2026-09-12T13:19Z", "gpu": 99.43, "rows": 96, "blocks": "p2c_main"}, {"t": "2026-09-12T13:20Z", "gpu": 100.0, "rows": 53, "blocks": "p2c_main"}, {"t": "2026-09-12T13:21Z", "gpu": 98.88, "rows": 70, "blocks": "p2c_main"}, {"t": "2026-09-12T13:22Z", "gpu": 99.85, "rows": 112, "blocks": "p2c_main"}, {"t": "2026-09-12T13:23Z", "gpu": 99.77, "rows": 91, "blocks": "p2c_main"}, {"t": "2026-09-12T13:24Z", "gpu": 100.0, "rows": 74, "blocks": "p2c_main"}, {"t": "2026-09-12T13:25Z", "gpu": 100.0, "rows": 108, "blocks": "p2c_main"}, {"t": "2026-09-12T13:26Z", "gpu": 100.0, "rows": 99, "blocks": "p2c_main"}, {"t": "2026-09-12T13:27Z", "gpu": 99.35, "rows": 94, "blocks": "p2c_main"}, {"t": "2026-09-12T13:28Z", "gpu": 100.0, "rows": 116, "blocks": "p2c_main"}, {"t": "2026-09-12T13:29Z", "gpu": 99.87, "rows": 93, "blocks": "p2c_main"}, {"t": "2026-09-12T13:30Z", "gpu": 99.71, "rows": 105, "blocks": "p2c_main"}, {"t": "2026-09-12T13:31Z", "gpu": 100.0, "rows": 105, "blocks": "p2c_main"}, {"t": "2026-09-12T13:32Z", "gpu": 99.73, "rows": 85, "blocks": "p2c_main"}, {"t": "2026-09-12T13:33Z", "gpu": 99.66, "rows": 113, "blocks": "p2c_main"}, {"t": "2026-09-12T13:34Z", "gpu": 100.0, "rows": 128, "blocks": "p2c_main"}, {"t": "2026-09-12T13:35Z", "gpu": 99.81, "rows": 150, "blocks": "p2c_main"}, {"t": "2026-09-12T13:36Z", "gpu": 99.75, "rows": 135, "blocks": "p2c_main"}, {"t": "2026-09-12T13:37Z", "gpu": 100.0, "rows": 93, "blocks": "p2c_main"}, {"t": "2026-09-12T13:38Z", "gpu": 100.0, "rows": 61, "blocks": "p2c_main"}, {"t": "2026-09-12T13:39Z", "gpu": 99.56, "rows": 58, "blocks": "p2c_main"}, {"t": "2026-09-12T13:40Z", "gpu": 99.75, "rows": 71, "blocks": "p2c_main"}, {"t": "2026-09-12T13:41Z", "gpu": 99.86, "rows": 76, "blocks": "p2c_main"}, {"t": "2026-09-12T13:42Z", "gpu": 100.0, "rows": 73, "blocks": "p2c_main"}, {"t": "2026-09-12T13:43Z", "gpu": 100.0, "rows": 117, "blocks": "p2c_main"}, {"t": "2026-09-12T13:44Z", "gpu": 97.84, "rows": 67, "blocks": "p2c_main"}, {"t": "2026-09-12T13:45Z", "gpu": 99.36, "rows": 57, "blocks": "p2c_main"}, {"t": "2026-09-12T13:46Z", "gpu": 100.0, "rows": 84, "blocks": "p2c_main"}, {"t": "2026-09-12T13:47Z", "gpu": 99.34, "rows": 98, "blocks": "p2c_main"}, {"t": "2026-09-12T13:48Z", "gpu": 100.0, "rows": 85, "blocks": "p2c_main"}, {"t": "2026-09-12T13:49Z", "gpu": 99.98, "rows": 97, "blocks": "p2c_main"}, {"t": "2026-09-12T13:50Z", "gpu": 100.0, "rows": 104, "blocks": "p2c_main"}]};
+const PHASES = [{"key": "p1_validation", "label": "F1 val.", "t0": "2026-09-12T11:16Z", "t1": "2026-09-12T11:17Z"}, {"key": "p1_campaign", "label": "F1 campaña", "t0": "2026-09-12T11:17Z", "t1": "2026-09-12T11:24Z"}, {"key": "p2a_validation", "label": "2A val.", "t0": "2026-09-12T11:27Z", "t1": "2026-09-12T11:29Z"}, {"key": "p2a_private", "label": "2A priv.", "t0": "2026-09-12T11:30Z", "t1": "2026-09-12T11:31Z"}, {"key": "p2b_lossy", "label": "2B-Lite pérdidas", "t0": "2026-09-12T11:31Z", "t1": "2026-09-12T12:55Z"}, {"key": "p2c_diagnostic", "label": "2C diag.", "t0": "2026-09-12T12:55Z", "t1": "2026-09-12T13:07Z"}, {"key": "p2c_main", "label": "2C principal", "t0": "2026-09-12T13:07Z", "t1": "2026-09-12T13:50Z"}];
+const S = {l:52, r:96, t:16, b:64, w:1000, h:420};
+const iw = S.w - S.l - S.r, ih = S.h - S.t - S.b;
+const tmin = Math.min(...DATA.gpu.map(d=>Date.parse(d.t)), ...DATA.cpu.map(d=>Date.parse(d.t)));
+const tmax = Math.max(...DATA.gpu.map(d=>Date.parse(d.t)), ...DATA.cpu.map(d=>Date.parse(d.t)));
+const x = t => S.l + (Date.parse(t)-tmin)/(tmax-tmin)*iw;
+const y = v => S.t + ih - (v/100)*ih;
+const svg = document.getElementById('chart');
+const ns = 'http://www.w3.org/2000/svg';
+const el = (n,a={},txt) => { const e=document.createElementNS(ns,n);
+  for (const k in a) e.setAttribute(k,a[k]); if(txt!=null) e.textContent=txt; svg.appendChild(e); return e; };
+const hhmm = ms => new Date(ms).toISOString().slice(11,16);
+
+// franja de fases
+PHASES.forEach((p,i)=>{
+  const x0=x(p.t0), x1=Math.max(x(p.t1), x0+2);
+  const g=document.createElementNS(ns,'g'); g.setAttribute('class','phase'); svg.appendChild(g);
+  const r=document.createElementNS(ns,'rect');
+  r.setAttribute('x',x0); r.setAttribute('y',S.t+ih+26); r.setAttribute('width',Math.max(x1-x0-2,1));
+  r.setAttribute('height',13); r.setAttribute('rx',3); g.appendChild(r);
+  if (x1-x0 > 46) { const tx=document.createElementNS(ns,'text');
+    tx.setAttribute('x',(x0+x1)/2); tx.setAttribute('y',S.t+ih+35.5); tx.setAttribute('text-anchor','middle');
+    tx.textContent=p.label; g.appendChild(tx); }
+});
+// rejilla y eje y
+[0,25,50,75,100].forEach(v=>{
+  el('line',{x1:S.l,x2:S.l+iw,y1:y(v),y2:y(v),class:'grid'});
+  el('text',{x:S.l-10,y:y(v)+4,'text-anchor':'end',class:'tick'},v+'%');
+});
+// eje x cada 20 min
+for(let t=Math.ceil(tmin/1200000)*1200000;t<=tmax;t+=1200000){
+  el('line',{x1:x(new Date(t).toISOString()),x2:x(new Date(t).toISOString()),y1:S.t+ih,y2:S.t+ih+5,class:'axis'});
+  el('text',{x:x(new Date(t).toISOString()),y:S.t+ih+19,'text-anchor':'middle',class:'tick'},hhmm(t));
+}
+el('line',{x1:S.l,x2:S.l+iw,y1:S.t+ih,y2:S.t+ih,class:'axis'});
+const path = (pts,color) => el('path',{d:pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' '),
+  fill:'none',stroke:color,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'});
+path(DATA.gpu.map(d=>[x(d.t),y(d.gpu)]),'var(--series-gpu)');
+path(DATA.cpu.map(d=>[x(d.t),y(d.avg)]),'var(--series-cpu)');
+// etiquetas directas al final de cada linea
+const lastG=DATA.gpu[DATA.gpu.length-1], lastC=DATA.cpu[DATA.cpu.length-1];
+el('text',{x:x(lastG.t)+8,y:y(lastG.gpu)+4,class:'lbl',fill:'var(--series-gpu)'},'GPU');
+el('text',{x:x(lastC.t)+8,y:y(lastC.avg)+4,class:'lbl',fill:'var(--series-cpu)'},'CPU');
+// capa de interaccion
+const ch = el('line',{x1:0,x2:0,y1:S.t,y2:S.t+ih,class:'crosshair',opacity:0});
+const mg = el('circle',{r:4.5,fill:'var(--series-gpu)',stroke:'var(--surface-1)','stroke-width':2,opacity:0});
+const mc = el('circle',{r:4.5,fill:'var(--series-cpu)',stroke:'var(--surface-1)','stroke-width':2,opacity:0});
+const tip=document.getElementById('tip'), wrap=document.getElementById('wrap');
+const near=(arr,ms)=>arr.reduce((a,b)=>Math.abs(Date.parse(b.t)-ms)<Math.abs(Date.parse(a.t)-ms)?b:a);
+el('rect',{x:S.l,y:S.t,width:iw,height:ih,fill:'transparent'}).addEventListener('mousemove',ev=>{
+  const bb=svg.getBoundingClientRect(), sx=(ev.clientX-bb.left)*S.w/bb.width;
+  const ms=tmin+(sx-S.l)/iw*(tmax-tmin);
+  const g=near(DATA.gpu,ms), c=near(DATA.cpu,ms);
+  ch.setAttribute('x1',x(g.t)); ch.setAttribute('x2',x(g.t)); ch.setAttribute('opacity',1);
+  mg.setAttribute('cx',x(g.t)); mg.setAttribute('cy',y(g.gpu)); mg.setAttribute('opacity',1);
+  mc.setAttribute('cx',x(c.t)); mc.setAttribute('cy',y(c.avg)); mc.setAttribute('opacity',1);
+  tip.innerHTML='<b>'+g.t.slice(11,16)+' UTC</b>'
+    +'<div class="row"><span><i class="dot" style="background:var(--series-gpu)"></i>GPU</span><span>'+g.gpu.toFixed(0)+'%</span></div>'
+    +'<div class="row"><span><i class="dot" style="background:var(--series-cpu)"></i>CPU</span><span>'+c.avg.toFixed(1)+'%</span></div>'
+    +'<div class="row"><span>transcripciones</span><span>'+g.rows+'/min</span></div>'
+    +'<div class="row"><span>bloque</span><span>'+(g.blocks||'-').split('|').map(b=>b).join(', ')+'</span></div>';
+  tip.style.opacity=1;
+  const px=x(g.t)*wrap.clientWidth/S.w;
+  tip.style.left=Math.min(Math.max(px+14,0),wrap.clientWidth-190)+'px';
+  tip.style.top=(y(g.gpu)*wrap.clientHeight/S.h-10)+'px';
+});
+svg.addEventListener('mouseleave',()=>{tip.style.opacity=0;ch.setAttribute('opacity',0);
+  mg.setAttribute('opacity',0);mc.setAttribute('opacity',0);});
+// tabla
+let h='<table><thead><tr><th>Minuto UTC</th><th>GPU %</th><th>Transcripciones</th><th>Bloque</th></tr></thead><tbody>';
+DATA.gpu.forEach(d=>{h+='<tr><td>'+d.t.slice(11,16)+'</td><td>'+d.gpu.toFixed(0)+'</td><td>'+d.rows+'</td><td>'+d.blocks+'</td></tr>';});
+document.getElementById('tbl').innerHTML=h+'</tbody></table>';
+</script>
+</div></body></html>

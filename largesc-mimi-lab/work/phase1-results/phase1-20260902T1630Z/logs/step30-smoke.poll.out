@@ -1,0 +1,178 @@
+EXIT=0
+=== OUT (tail) ===
+: "complete",
+  "counts": {
+    "eval_samples": 4,
+    "fleurs": 2,
+    "minds14": 2,
+    "pairs": 32,
+    "pairs_reps_complete": 32,
+    "long_rows": 96
+  },
+  "gates": {
+    "gate1": {
+      "name": "gate1_reference_text_to_classifier",
+      "value": 1.0,
+      "threshold": 0.8,
+      "passed": true,
+      "description": "Accuracy de intención sobre texto de referencia del dataset (validación, no evaluación) → clasificador"
+    },
+    "gate2": {
+      "name": "gate2_validation_original_audio_asr_to_classifier",
+      "value": 1.0,
+      "threshold": 0.75,
+      "passed": true,
+      "description": "Accuracy de intención sobre audio original canónico de validación → ASR (3 rep., voto mayoritario; inestable ⇒ incorrecto) → clasificador"
+    },
+    "both_passed": true
+  },
+  "figures": [
+    "eval/fig_rate_wer.png",
+    "eval/fig_rate_cer.png",
+    "eval/fig_wer_distribution.png",
+    "eval/fig_rate_intent.png",
+    "eval/fig_confusions_minds14.png"
+  ],
+  "gallery_error": null,
+  "figures_error": null
+}
+{
+  "mode": "campaign",
+  "exit_code": 0,
+  "elapsed_seconds": 3.612173475000418
+}
+exit=0
+
+=== verify (17:00:53) ===
+{
+  "ok": true,
+  "gates_failed": [],
+  "counts": {
+    "fleurs_eval": 2,
+    "minds14_eval": 2,
+    "minds14_validation": 2,
+    "variants_present": 4
+  }
+}
+exit=0
+
+=== inspect (17:00:53) ===
+{
+  "samples": [
+    "fleurs-01566",
+    "fleurs-01659",
+    "minds-60265d3bcfa37e1cf217af39",
+    "minds-60266095dc3604f481bcb342"
+  ],
+  "out": "/root/voiceexp-phase1/phase1-20260902T1630Z/smoke/inspection"
+}
+exit=0
+
+=== summary (17:01:01) ===
+# Benchmark de preservación lingüística y semántica en canal limpio (Fase 1) · resumen de la campaña
+
+Evaluación orientada a tarea de cuánta información lingüística y de intención queda disponible en distintos puntos de la representación jerárquica de MIMI, con Opus CBR como control clásico y canal limpio. No constituye por sí sola un sistema completo de comunicación semántica.
+
+- Estado: **complete** · creado 2026-09-02T17:00:51Z
+- Audios evaluados: 4 (FLEURS 2, MInDS-14 2); pares audio×condición: 32 (completos con 3 repeticiones: 32)
+
+## Puertas del receptor (calculadas sobre validación, no sobre las muestras selladas)
+
+- Puerta 1 (texto de referencia → clasificador ≥ 0.80): **1.000** → superada
+- Puerta 2 (audio original de validación → ASR → clasificador ≥ 0.75): **1.000** → superada
+
+## FLEURS es_419 · WER/CER (n=2)
+
+WER/CER frente a la transcripción humana normalizada de FLEURS; valor por audio = mediana de 3 repeticiones ASR; IC bootstrap remuestreando audios (2000).
+
+| Condición | Tasa nominal | Payload medido | WER medio [IC 95 %] | WER mediana | ΔWER vs original [IC] | CER medio [IC 95 %] | % WER ≥ 1 | ASR idéntico ×3 |
+|---|---|---|---|---|---|---|---|---|
+| original | — | — | 0.104 [0.000, 0.208] | 0.104 | +0.000 [+0.000, +0.000] | 0.073 [0.000, 0.146] | 0 % | 100 % |
+| mimi_k1 | 137.5 bit/s (tokens teóricos) | — | 3.500 [1.000, 6.000] | 3.500 | +3.396 [+0.792, +6.000] | 2.644 [0.943, 4.345] | 100 % | 100 % |
+| mimi_k2 | 275.0 bit/s (tokens teóricos) | — | 0.369 [0.364, 0.375] | 0.369 | +0.265 [+0.167, +0.364] | 0.249 [0.182, 0.317] | 0 % | 100 % |
+| mimi_k4 | 550.0 bit/s (tokens teóricos) | — | 0.104 [0.000, 0.208] | 0.104 | +0.000 [+0.000, +0.000] | 0.073 [0.000, 0.146] | 0 % | 100 % |
+| mimi_k8 | 1100.0 bit/s (tokens teóricos) | — | 0.104 [0.000, 0.208] | 0.104 | +0.000 [+0.000, +0.000] | 0.073 [0.000, 0.146] | 0 % | 100 % |
+| opus_6k | 6000 bit/s (CBR solicitado) | 6000 | 0.104 [0.000, 0.208] | 0.104 | +0.000 [+0.000, +0.000] | 0.073 [0.000, 0.146] | 0 % | 100 % |
+| opus_12k | 12000 bit/s (CBR solicitado) | 12000 | 0.104 [0.000, 0.208] | 0.104 | +0.000 [+0.000, +0.000] | 0.073 [0.000, 0.146] | 0 % | 100 % |
+| opus_24k | 24000 bit/s (CBR solicitado) | 24000 | 0.104 [0.000, 0.208] | 0.104 | +0.000 [+0.000, +0.000] | 0.073 [0.000, 0.146] | 0 % | 100 % |
+
+## MInDS-14 es-ES · intención (n=2)
+
+Accuracy con voto mayoritario de 3 repeticiones ASR (inestable o vacío ⇒ incorrecto); IC bootstrap remuestreando audios (2000), nunca las repeticiones.
+
+- Techo diagnóstico (texto de referencia del dataset → clasificador, muestras selladas): accuracy 1.000, macro-F1 1.000 · azar 0.071
+
+| Condición | Tasa nominal | Accuracy [IC 95 %] | Δacc vs original [IC] | Macro-F1 [IC] | Inestables | Vacías | ASR idéntico ×3 | WER aux. vs texto dataset |
+|---|---|---|---|---|---|---|---|---|
+| original | — | 1.000 [1.000, 1.000] | +0.000 [+0.000, +0.000] | 1.000 [1.000, 1.000] | 0 (0 %) | 0 | 100 % | 0.654 |
+| mimi_k1 | 137.5 bit/s (tokens teóricos) | 0.000 [0.000, 0.000] | -1.000 [-1.000, -1.000] | 0.000 [0.000, 0.000] | 0 (0 %) | 0 | 100 % | 1.000 |
+| mimi_k2 | 275.0 bit/s (tokens teóricos) | 0.500 [0.000, 1.000] | -0.500 [-1.000, +0.000] | 0.500 [0.000, 1.000] | 0 (0 %) | 0 | 100 % | 1.308 |
+| mimi_k4 | 550.0 bit/s (tokens teóricos) | 1.000 [1.000, 1.000] | +0.000 [+0.000, +0.000] | 1.000 [1.000, 1.000] | 0 (0 %) | 0 | 100 % | 1.102 |
+| mimi_k8 | 1100.0 bit/s (tokens teóricos) | 1.000 [1.000, 1.000] | +0.000 [+0.000, +0.000] | 1.000 [1.000, 1.000] | 0 (0 %) | 0 | 100 % | 0.879 |
+| opus_6k | 6000 bit/s (CBR solicitado) | 1.000 [1.000, 1.000] | +0.000 [+0.000, +0.000] | 1.000 [1.000, 1.000] | 0 (0 %) | 0 | 100 % | 0.920 |
+| opus_12k | 12000 bit/s (CBR solicitado) | 1.000 [1.000, 1.000] | +0.000 [+0.000, +0.000] | 1.000 [1.000, 1.000] | 0 (0 %) | 0 | 100 % | 0.692 |
+| opus_24k | 24000 bit/s (CBR solicitado) | 1.000 [1.000, 1.000] | +0.000 [+0.000, +0.000] | 1.000 [1.000, 1.000] | 0 (0 %) | 0 | 100 % | 0.654 |
+
+## Tasas: tokens teóricos frente a payload medido
+
+| Condición | Familia | Tasa nominal (bit/s) | Tipo de tasa | Payload medido (bit/s) | Comparable como bitrate de transporte |
+|---|---|---|---|---|---|
+| original | reference | — | — | — | no |
+| mimi_k1 | mimi | 137.5 | tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión | — | no |
+| mimi_k2 | mimi | 275.0 | tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión | — | no |
+| mimi_k4 | mimi | 550.0 | tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión | — | no |
+| mimi_k8 | mimi | 1100.0 | tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión | — | no |
+| opus_6k | opus | 6000.0 | bitrate CBR solicitado a libopus (payload; sin cabeceras RTP/UDP/IP) | 6000 | sí |
+| opus_12k | opus | 12000.0 | bitrate CBR solicitado a libopus (payload; sin cabeceras RTP/UDP/IP) | 12000 | sí |
+| opus_24k | opus | 24000.0 | bitrate CBR solicitado a libopus (payload; sin cabeceras RTP/UDP/IP) | 24000 | sí |
+
+## Figuras
+
+- `eval/fig_rate_wer.png`
+
+--- transcripciones ASR del smoke (rep 1) ---
+fleurs-01566                     mimi_k1   0.47s | ¡Gracias!
+fleurs-01566                     mimi_k2   0.27s | Vamos a seguir los países de América Central de abajo con el 80% de los productos que nosotros elaboramos. Los
+fleurs-01566                     mimi_k4   0.28s | Aún así, los países de América Central grabaron con aranceles el 80% de los productos que nosotros elaboramos.
+fleurs-01566                     mimi_k8   0.28s | Aún así, los países de América Central grabaron con aranceles el 80% de los productos que nosotros elaboramos.
+fleurs-01566                     opus_12k  0.28s | Aún así, los países de América Central grabaron con aranceles el 80% de los productos que nosotros elaboramos.
+fleurs-01566                     opus_24k  0.28s | Aún así, los países de América Central grabaron con aranceles el 80% de los productos que nosotros elaboramos.
+fleurs-01566                     opus_6k   0.28s | Aún así, los países de América Central grabaron con aranceles el 80% de los productos que nosotros elaboramos.
+fleurs-01566                     original  0.28s | Aún así, los países de América Central grabaron con aranceles el 80% de los productos que nosotros elaboramos.
+fleurs-01659                     mimi_k1   0.45s | Saludos a los expertos de la ciudad de la Comisión de la Comisión de la Comisión de la Comisión de la Comisión
+fleurs-01659                     mimi_k2   0.24s | Según los expertos, la exclusión que genera la colisión fue en vacío.
+fleurs-01659                     mimi_k4   0.23s | Según los expertos, la explosión que generó la colisión fue masiva.
+fleurs-01659                     mimi_k8   0.23s | Según los expertos, la explosión que generó la colisión fue masiva.
+fleurs-01659                     opus_12k  0.23s | Según los expertos, la explosión que generó la colisión fue masiva.
+fleurs-01659                     opus_24k  0.23s | Según los expertos, la explosión que generó la colisión fue masiva.
+fleurs-01659                     opus_6k   0.23s | Según los expertos, la explosión que generó la colisión fue masiva.
+fleurs-01659                     original  0.24s | Según los expertos, la explosión que generó la colisión fue masiva.
+minds-60265d3bcfa37e1cf217af39   mimi_k1   0.21s | Amén. Amén.
+minds-60265d3bcfa37e1cf217af39   mimi_k2   0.20s | ¡Suscríbete!
+minds-60265d3bcfa37e1cf217af39   mimi_k4   0.24s | me gustaría tal vez el saldo de mi cuenta por favor
+minds-60265d3bcfa37e1cf217af39   mimi_k8   0.24s | ¿Qué más me gustaría saber cuál es el saldo de mi cuenta corriente, por favor?
+minds-60265d3bcfa37e1cf217af39   opus_12k  0.23s | Buenas, me gustaría saber cuál es el saldo de mi cuenta corriente, por favor.
+minds-60265d3bcfa37e1cf217af39   opus_24k  0.24s | Buenas, me gustaría saber cuál es el saldo de mi cuenta corriente, por favor.
+minds-60265d3bcfa37e1cf217af39   opus_6k   0.23s | Me gustaría saber cuál es el saldo de mi cuenta corriente por favor.
+minds-60265d3bcfa37e1cf217af39   original  0.23s | Buenas me gustaría saber cuál es el saldo de mi cuenta corriente por favor
+minds-60266095dc3604f481bcb342   mimi_k1   0.20s | Gracias por ver el video.
+minds-60266095dc3604f481bcb342   mimi_k2   0.34s | No es de su mitad general de tarjeta. Puedo parar cosas cuando estoy en Estados Unidos. Hola. Sí, me voy a ofr
+minds-60266095dc3604f481bcb342   mimi_k4   0.33s | No, yo necesito mi tarjeta de tarjeta. ¿Puedo pagar cosas cuando estoy en el Estado de Unión? Hola. Sí, me voy
+minds-60266095dc3604f481bcb342   mimi_k8   0.33s | Nadie, esto es mi tarjeta de extranjero. Puedo pagar cosas cuando estoy en Estados Unidos. Hola. Sí, me volví 
+minds-60266095dc3604f481bcb342   opus_12k  0.29s | necesito mi tarjeta en extranjero puedo pagar cosas cuando estoy en estado unido hola sí me voy de vacaciones 
+minds-60266095dc3604f481bcb342   opus_24k  0.32s | Necesito mi tarjeta en el extranjero. Puedo pagar cosas cuando estoy en Estados Unidos. Hola, sí, me voy de va
+minds-60266095dc3604f481bcb342   opus_6k   0.33s | Sí, yo me traje en el extranjero. Puedo pagar cosas cuando estoy en el extranjero. Hola, sí, me voy a vacacion
+minds-60266095dc3604f481bcb342   original  0.32s | Necesito mi tarjeta en el extranjero. Puedo pagar cosas cuando estoy en Estados Unidos. Hola, sí, me voy de va
+REF fleurs-01566 | aun así los países de américa central gravaron con aranceles el ochenta por ciento de los productos que nosotr
+REF fleurs-01659 | según los expertos la explosión que generó la colisión fue masiva
+REF minds-60266095dc3604f481bcb342 | necesito mi tarjeta en extranjero puedo pagar cosas cuando estoy en estados unidos
+REF minds-60265d3bcfa37e1cf217af39 | buenas me gustaría saber cuál es el saldo de mi cuenta corriente por favor
+REF minds-60265ddec7abb7f83213813c | hola buenos días mira me voy a ir un par de semanas ahora de vacaciones a nueva york y necesitaba saber si la 
+REF minds-60266619c7abb7f832138436 | buenos días me gustaría saber el saldo actual de mi cuenta corriente así puedo saber la cantidad de ingresos y
+DONE
+
+=== ERR (tail) ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/matplotlib/axes/_axes.py:8647: RuntimeWarning: divide by zero encountered in log10
+  Z = 10. * np.log10(spec)
+

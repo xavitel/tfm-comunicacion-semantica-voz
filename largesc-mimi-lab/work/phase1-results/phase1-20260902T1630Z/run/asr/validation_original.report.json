@@ -1,0 +1,111 @@
+{
+  "kind": "phase1-asr",
+  "started_utc": "2026-09-02T17:14:18Z",
+  "config": {
+    "language": "es",
+    "beam_size": 5,
+    "temperature": 0.0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "without_timestamps": false,
+    "word_timestamps": false,
+    "best_of": 5,
+    "patience": 1.0,
+    "length_penalty": 1.0,
+    "note": "temperature=0 desactiva el fallback por temperaturas; best_of solo aplica al muestreo y no interviene",
+    "model": "large-v3-turbo",
+    "device": "cuda",
+    "compute_type": "float16",
+    "repetitions": 3,
+    "pass_order": "todas las muestras por repetición (pasadas completas)"
+  },
+  "jobs_files": [
+    "corpus/asr_jobs_validation.jsonl"
+  ],
+  "output": "asr/validation_original.jsonl",
+  "status": "passed",
+  "errors": [],
+  "jobs_total": 85,
+  "already_done_pairs": 0,
+  "model": {
+    "name": "large-v3-turbo",
+    "snapshot_dir": "/root/.cache/huggingface/hub/models--mobiuslabsgmbh--faster-whisper-large-v3-turbo/snapshots/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+    "snapshot_revision": "0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf",
+    "model_bin_size_bytes": 1617884929,
+    "model_bin_sha256": "e76620f83d5f5b69efd3d87e3dc180c1bd21df9fbebacfd4335e5e1efcc018da",
+    "local_files_only": true
+  },
+  "environment": {
+    "python": "3.11.15",
+    "executable": "/root/voiceexp-phase1/envs/venv-asr/bin/python",
+    "platform": "Linux-6.8.0-1061-aws-x86_64-with-glibc2.35",
+    "sys_path": [
+      "/root/voiceexp-phase1/phase1-20260902T1630Z/code/src",
+      "/root/voiceexp-phase1/phase1-20260902T1630Z/code/scripts",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python311.zip",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11",
+      "/root/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/lib/python3.11/lib-dynload",
+      "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages"
+    ],
+    "env": {
+      "PYTHONPATH": null,
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "LD_LIBRARY_PATH": "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/nvidia/cublas/lib:/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/nvidia/cudnn/lib",
+      "CUDA_VISIBLE_DEVICES": null,
+      "VIRTUAL_ENV": null
+    },
+    "modules": {
+      "faster_whisper": {
+        "version": "1.2.1",
+        "location": "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/faster_whisper"
+      },
+      "ctranslate2": {
+        "version": "4.8.1",
+        "location": "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/ctranslate2"
+      },
+      "numpy": {
+        "version": "2.2.6",
+        "location": "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/numpy"
+      },
+      "huggingface_hub": {
+        "version": "0.36.2",
+        "location": "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/huggingface_hub"
+      },
+      "tokenizers": {
+        "version": "0.22.2",
+        "location": "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/tokenizers"
+      },
+      "av": {
+        "version": "18.1.0",
+        "location": "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/av"
+      },
+      "onnxruntime": {
+        "version": "1.29.0",
+        "location": "/root/voiceexp-phase1/envs/venv-asr/lib/python3.11/site-packages/onnxruntime"
+      }
+    },
+    "utc": "2026-09-02T17:14:19Z",
+    "shadowing_check": {
+      "forbidden_path_fragments": [
+        "/opt/largesc-web/site-packages"
+      ],
+      "modules_loaded_from_forbidden_paths": [],
+      "ok": true
+    },
+    "ctranslate2_cuda_device_count": 1
+  },
+  "model_load_seconds": 1.1797738069999468,
+  "counts": {
+    "transcribed": 255,
+    "skipped": 0,
+    "errors": 0
+  },
+  "timing": {
+    "transcriptions": 255,
+    "seconds_total": 66.05808802799038,
+    "seconds_mean": 0.25905132559996225
+  },
+  "elapsed_seconds": 68.62075030100095,
+  "finished_utc": "2026-09-02T17:15:27Z"
+}

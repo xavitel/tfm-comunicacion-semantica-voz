@@ -1,0 +1,82 @@
+=== 1 corpus 15:11:47
+exit=0
+{
+  "status": "passed",
+  "counts": {
+    "pool_rows": 908,
+    "pool_sentences": 348,
+    "pool_qc_ok": 879,
+    "sentences_excluded_prior_use": 0,
+    "sentences_without_eligible_recording": 11,
+    "selected": 337,
+    "by_gender": {
+      "female": 103,
+      "male": 234,
+      "other": 0,
+      "unknown": 0
+    },
+    "exclusion_index_sizes": {
+      "sentence_id": 32,
+      "uid": 34,
+      "sha256": 60,
+      "text": 30
+    }
+  },
+  "errors": []
+}
+=== 2 variantes limpias 15:12:24
+exit=0
+}
+=== 3 máscaras 15:19:33
+exit=0
+{
+  "n_samples": 337,
+  "realizations": 4381,
+  "realized_loss_base_by_condition": {
+    "iid05": {
+      "mean": 0.050162354802987634,
+      "min": 0.0,
+      "max": 0.16981132075471697
+    },
+    "iid10": {
+      "mean": 0.1011411772197866,
+      "min": 0.0,
+      "max": 0.24528301886792453
+    },
+    "ge05": {
+      "mean": 0.04944954547825271,
+      "min": 0.0,
+      "max": 0.3088235294117647
+    },
+    "ge10": {
+      "mean": 0.10119126508771396,
+      "min": 0.0,
+      "max": 0.37777777777777777
+    }
+  },
+  "masks_sha256": "2f5d1c201a16e992864139a9c75f8d1135db14d7c778a6add239b512e4d20f97"
+}
+=== 4 ruta sin protección (2B-Lite, G0) 15:19:34
+exit=0
+{"status": "passed", "gate_G0_all_passed": true, "jobs": 28308, "elapsed_seconds": 1098.3, "errors": []}
+=== 4b retirada de WAV no analizados de la ruta sin protección 15:37:54
+n=12806
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       146G  123G   23G  85% /
+=== 5 protección, diagnóstico 15:38:21
+exit=0
+{"status": "passed", "jobs": 4044, "identity_gates": {"clean_protected_all_k8": true, "clean_repeat_wav_equals_phase1_k8": 337, "f8_a0_wav_equals_2b_lite": 12132, "f8_a0_kpf_equals_2b_rule": 12132, "expected_per_gate": 12132}, "opus_fec_smoke": null, "elapsed_seconds": 672.6, "errors": []}
+=== 6 protección, principal 15:49:36
+exit=0
+{"status": "passed", "jobs": 12132, "identity_gates": {"ar_k8_identical_to_r8": 0, "ax_k8_identical_to_x8": 0, "expected": 4044}, "opus_fec_smoke": null, "elapsed_seconds": 607.1, "errors": []}
+=== 6b retirada de WAV no analizados de X8 (descartada en 2C) 15:59:45
+n=4044
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       146G  130G   16G  90% /
+=== 7 trabajos ASR 15:59:53
+exit=0
+{"n_samples": 337, "jobs": 29319, "expected": 29319, "duplicates": 0, "missing": [], "unexpected": [], "missing_wav": [], "n_missing_wav": 0, "ok": true}
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       146G  130G   16G  90% /
+19G	/root/voiceexp-e01/e01-20261015T1504Z
+GENERATE_OK 15:59:54

@@ -1,0 +1,26 @@
+smoke jobs: ['fleurs-01520__original', 'fleurs-01520__mimi_k1', 'fleurs-01520__mimi_k8']
+=== ejecucion large-v3
+{
+  "status": "passed",
+  "counts": {
+    "transcribed": 3,
+    "skipped": 0,
+    "errors": 0
+  },
+  "timing": {
+    "transcriptions": 3,
+    "seconds_total": 2.5605206329992143,
+    "seconds_mean": 0.8535068776664048
+  },
+  "errors": []
+}
+=== salida
+status passed | model large-v3 edaa852ec7e145841d8ffdb056a99866b5f0a478
+model_bin_sha256 69f74147e3334731bc3a76048724833325d2ec74642fb52620eda87352e3d4f1
+load_s 2.1 | timing {'transcriptions': 3, 'seconds_total': 2.5605206329992143, 'seconds_mean': 0.8535068776664048}
+shadowing_ok True | cuda 1
+config {'language': 'es', 'beam_size': 5, 'temperature': 0.0, 'condition_on_previous_text': False, 'vad_filter': False, 'compute_type': 'float16', 'device': 'cuda'}
+  fleurs-01520__mimi_k1: 0.98s dur=13.9s lang=es :: ¡Gracias por ver el video!
+  fleurs-01520__mimi_k8: 0.77s dur=13.9s lang=es :: Desde 2008, entre los 1.400 encuestados en forma previa a las elecciones federales de 2010, hubo un crecimient
+  fleurs-01520__original: 0.80s dur=13.9s lang=es :: Desde 2008, entre los 1.400 encuestados en forma previa a las elecciones federales de 2010, hubo un crecimient
+=== SMOKE_30_DONE

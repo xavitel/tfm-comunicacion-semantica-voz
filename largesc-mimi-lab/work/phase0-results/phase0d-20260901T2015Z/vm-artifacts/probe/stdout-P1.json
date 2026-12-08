@@ -1,0 +1,29 @@
+{
+  "run_id": "P1",
+  "status": "passed",
+  "exit_code": 0,
+  "conclusions": {
+    "set_num_codebooks_affects": "solo encode (rvq_rest.n_q); decode deriva K de codes.shape[1]",
+    "decode_derives_K_from_tensor_shape": true,
+    "n_q_must_change_before_decode": false,
+    "reduction_requires_reencode": false,
+    "codebooks_are_hierarchical_residual": true,
+    "tokens_A_identical_to_prefix_for_all_K": true,
+    "audio_A_equivalent_to_B_for_all_K": true,
+    "audio_B_equivalent_to_Bprime_for_all_K": true,
+    "same_decoded_length_across_methods": true,
+    "order_independent": true,
+    "reference_encode_deterministic": true,
+    "all_methods_ok": true,
+    "valid_comparisons_K": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "recommended_method_for_phase1": "B",
+    "recommendation_reason": "Un único encode a K_total + truncado físico codes[:, :K] reproduce exactamente los tokens del método A y el mismo audio (dentro de tolerancia): permite comparar K=1,2,4,8 sobre la MISMA cadena de tokens sin re-codificar.",
+    "not_semantic_evidence": "Esta sonda valida el mecanismo de reducción de codebooks; no demuestra comunicación semántica orientada a tarea."
+  },
+  "errors": []
+}

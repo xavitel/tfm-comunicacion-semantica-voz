@@ -1,0 +1,53 @@
+utc=2026-09-01T20:25:56Z
+cwd=/root/voiceexp-phase0/phase0d-20260901T2015Z/code
+command=/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/bin/python -m pytest tests -q -p no:cacheprovider --basetemp=/root/voiceexp-phase0/phase0d-20260901T2015Z/.pytest-tmp -o cache_dir=/root/voiceexp-phase0/phase0d-20260901T2015Z/.pytest_cache
+interpreter=/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/bin/python
+python=3.11.15
+pytest=9.1.1
+torch=2.7.1+cu126
+moshi=0.2.13
+numpy=2.2.6
+files_under_test:
+scripts/mimi-clean-smoke.py
+scripts/mimi-codebook-probe.py
+scripts/mimi-speech-codebook-matrix.py
+scripts/phase0-verify-run.py
+src/largesc_mimi_lab/__init__.py
+src/largesc_mimi_lab/analysis.py
+src/largesc_mimi_lab/audio.py
+src/largesc_mimi_lab/benchmark.py
+src/largesc_mimi_lab/catalog.py
+src/largesc_mimi_lab/corpus.py
+src/largesc_mimi_lab/evaluation.py
+src/largesc_mimi_lab/identity.py
+src/largesc_mimi_lab/meanvc2.py
+src/largesc_mimi_lab/meanvc2_subprocess.py
+src/largesc_mimi_lab/network.py
+src/largesc_mimi_lab/opus.py
+src/largesc_mimi_lab/phase0.py
+src/largesc_mimi_lab/preflight.py
+src/largesc_mimi_lab/reuse.py
+src/largesc_mimi_lab/runner.py
+src/largesc_mimi_lab/storage.py
+src/largesc_mimi_lab/types.py
+src/largesc_mimi_lab/vad.py
+tests/test_mimi_loss_variant.py
+tests/test_phase0_smoke.py
+tests/test_portrait_runner.py
+tests/test_preflight.py
+=== pytest output ===
+..................................                                       [100%]
+=============================== warnings summary ===============================
+../../../../opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/_pytest/config/__init__.py:1464
+  /opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/_pytest/config/__init__.py:1464: PytestConfigWarning: Unknown config option: cache_dir
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+34 passed, 1 warning in 2.20s
+pytest_exit_code=0
+
+=== EXIT ===
+EXIT=0
+=== STDERR (tail) ===
+

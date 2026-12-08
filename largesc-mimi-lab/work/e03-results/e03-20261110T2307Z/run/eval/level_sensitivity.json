@@ -1,0 +1,358 @@
+{
+  "kind": "e03-level-sensitivity",
+  "amendment_id": "e03-fleurs-enus-test-v1-amendment-01",
+  "created_utc": "2026-11-11T03:36:32Z",
+  "inputs": {
+    "protocol_sha256": "fbb2b4bacfee1570dd26f5d71cfe6c62b1d39627c32261c7cd24c48ddecfe9e9",
+    "amendment_sha256": "64f4b88ca2cbf6dbf9d04cc7cde9dcc0f698e8e33cb421371c6cf09eea0dce7f",
+    "lang_by_sentence_sha256": "b813658a322a2e130c4f039c317f64eeab7bda2802168f27d170313eed8ae2d1",
+    "summary_sha256": "949513df83a0878db3073e888d6acc0c55cf302923565cf1c0123f78d33e1855",
+    "corpus_manifest_sha256": "0c22316a86a8132e637b37bd01c310db5d4a4d69575ab18b4293f91b28c3e373"
+  },
+  "threshold_min_original_rms_dbfs": -32.9,
+  "n_english_samples": 347,
+  "n_english_at_or_above_threshold": 84,
+  "bootstrap": {
+    "n_boot": 2000,
+    "seed": 20261111,
+    "label": "e03-level-sens",
+    "unit": "frase emparejada"
+  },
+  "results": {
+    "whisper": {
+      "L1": {
+        "wer": {
+          "n_sentences": 84,
+          "diff_mean": -0.009047374607367011,
+          "ci95": [
+            -0.024361742817056827,
+            0.004960091607469808
+          ],
+          "p_two_sided": 0.204,
+          "excludes_zero": false,
+          "n_sentences_full": 337,
+          "diff_mean_full": -0.01461779732259138,
+          "n_excluded": 253
+        },
+        "cer": {
+          "n_sentences": 84,
+          "diff_mean": -0.011585711347611447,
+          "ci95": [
+            -0.021682397851290683,
+            -0.0026235778247891456
+          ],
+          "p_two_sided": 0.006,
+          "excludes_zero": true,
+          "n_sentences_full": 337,
+          "diff_mean_full": -0.010330056294473554,
+          "n_excluded": 253
+        },
+        "main_analysis": {
+          "es_minus_en": -0.01461779732259138,
+          "ci95": [
+            -0.02307490368639215,
+            -0.005767587863547043
+          ],
+          "p_holm": 0.01,
+          "n_sentences": 337,
+          "verdict": "diferencia entre lenguas"
+        }
+      },
+      "L2@iid10": {
+        "wer": {
+          "n_sentences": 84,
+          "diff_mean": 0.0374149245368295,
+          "ci95": [
+            -0.06801626362669928,
+            0.14516816520747783
+          ],
+          "p_two_sided": 0.459,
+          "excludes_zero": false,
+          "n_sentences_full": 337,
+          "diff_mean_full": -0.00861546048751056,
+          "n_excluded": 253
+        },
+        "cer": {
+          "n_sentences": 84,
+          "diff_mean": 0.026963227889333988,
+          "ci95": [
+            -0.005555261425308081,
+            0.06240971310219805
+          ],
+          "p_two_sided": 0.121,
+          "excludes_zero": false,
+          "n_sentences_full": 337,
+          "diff_mean_full": 0.004203377261522759,
+          "n_excluded": 253
+        },
+        "main_analysis": {
+          "es_minus_en": -0.00861546048751056,
+          "ci95": [
+            -0.06304238000187712,
+            0.04516126733016899
+          ],
+          "p_holm": 0.761,
+          "n_sentences": 337,
+          "verdict": "inconclusa"
+        }
+      },
+      "L2@ge10": {
+        "wer": {
+          "n_sentences": 84,
+          "diff_mean": -0.04665198588347744,
+          "ci95": [
+            -0.15700614122318324,
+            0.039390433828591795
+          ],
+          "p_two_sided": 0.372,
+          "excludes_zero": false,
+          "n_sentences_full": 337,
+          "diff_mean_full": -0.09086775384362776,
+          "n_excluded": 253
+        },
+        "cer": {
+          "n_sentences": 84,
+          "diff_mean": 0.057181267842809774,
+          "ci95": [
+            -0.01414099905402122,
+            0.1419935631123817
+          ],
+          "p_two_sided": 0.141,
+          "excludes_zero": false,
+          "n_sentences_full": 337,
+          "diff_mean_full": 0.03984419328921632,
+          "n_excluded": 253
+        },
+        "main_analysis": {
+          "es_minus_en": -0.09086775384362776,
+          "ci95": [
+            -0.16665963951502683,
+            -0.019322124572043922
+          ],
+          "p_holm": 0.076,
+          "n_sentences": 337,
+          "verdict": "inconclusa"
+        }
+      },
+      "L3@iid10": {
+        "wer": {
+          "n_sentences": 84,
+          "diff_mean": 0.012577112257958281,
+          "ci95": [
+            -0.02835766994265769,
+            0.04472442449332814
+          ],
+          "p_two_sided": 0.436,
+          "excludes_zero": false,
+          "n_sentences_full": 337,
+          "diff_mean_full": -0.032967350744857335,
+          "n_excluded": 253
+        },
+        "cer": {
+          "n_sentences": 84,
+          "diff_mean": 0.04131342739941929,
+          "ci95": [
+            0.00240251261297451,
+            0.09559164928732503
+          ],
+          "p_two_sided": 0.029,
+          "excludes_zero": true,
+          "n_sentences_full": 337,
+          "diff_mean_full": -0.008911583723183741,
+          "n_excluded": 253
+        },
+        "main_analysis": {
+          "es_minus_en": -0.032967350744857335,
+          "ci95": [
+            -0.07227036451986411,
+            0.0038670923047073465
+          ],
+          "p_holm": 0.154,
+          "n_sentences": 337,
+          "verdict": "inconclusa"
+        }
+      },
+      "L3@ge10": {
+        "wer": {
+          "n_sentences": 84,
+          "diff_mean": -0.16798860184280864,
+          "ci95": [
+            -0.36157981594231453,
+            -0.03329468808188047
+          ],
+          "p_two_sided": 0.0,
+          "excludes_zero": true,
+          "n_sentences_full": 337,
+          "diff_mean_full": -0.08429584327314525,
+          "n_excluded": 253
+        },
+        "cer": {
+          "n_sentences": 84,
+          "diff_mean": -0.11976717392865284,
+          "ci95": [
+            -0.2202383577920139,
+            -0.038740918618206575
+          ],
+          "p_two_sided": 0.0,
+          "excludes_zero": true,
+          "n_sentences_full": 337,
+          "diff_mean_full": 0.0050413976667044915,
+          "n_excluded": 253
+        },
+        "main_analysis": {
+          "es_minus_en": -0.08429584327314525,
+          "ci95": [
+            -0.1563260206758057,
+            -0.011483153900527076
+          ],
+          "p_holm": 0.076,
+          "n_sentences": 337,
+          "verdict": "inconclusa"
+        }
+      }
+    },
+    "w2v": {
+      "L1": {
+        "wer": {
+          "n_sentences": 84,
+          "diff_mean": 0.0030599681429012084,
+          "ci95": [
+            -0.02635504724997217,
+            0.03343330091756121
+          ],
+          "p_two_sided": 0.827,
+          "excludes_zero": false,
+          "n_sentences_full": 337,
+          "diff_mean_full": -0.007493042404867114,
+          "n_excluded": 253
+        },
+        "cer": {
+          "n_sentences": 84,
+          "diff_mean": -0.012033136538334044,
+          "ci95": [
+            -0.024423837929364867,
+            0.0006424521707979384
+          ],
+          "p_two_sided": 0.06,
+          "excludes_zero": false,
+          "n_sentences_full": 337,
+          "diff_mean_full": -0.019917887764791444,
+          "n_excluded": 253
+        }
+      },
+      "L2@iid10": {
+        "wer": {
+          "n_sentences": 84,
+          "diff_mean": 0.06157887824277425,
+          "ci95": [
+            0.02980851572701728,
+            0.09232184194024876
+          ],
+          "p_two_sided": 0.0,
+          "excludes_zero": true,
+          "n_sentences_full": 337,
+          "diff_mean_full": 0.0472628628601418,
+          "n_excluded": 253
+        },
+        "cer": {
+          "n_sentences": 84,
+          "diff_mean": 0.010696810682896435,
+          "ci95": [
+            -0.006947852798464334,
+            0.027681465673536774
+          ],
+          "p_two_sided": 0.243,
+          "excludes_zero": false,
+          "n_sentences_full": 337,
+          "diff_mean_full": 0.007602150305196761,
+          "n_excluded": 253
+        }
+      },
+      "L2@ge10": {
+        "wer": {
+          "n_sentences": 84,
+          "diff_mean": 0.051188940438943335,
+          "ci95": [
+            0.024093765381800993,
+            0.07831878702213083
+          ],
+          "p_two_sided": 0.0,
+          "excludes_zero": true,
+          "n_sentences_full": 337,
+          "diff_mean_full": 0.04328161206229298,
+          "n_excluded": 253
+        },
+        "cer": {
+          "n_sentences": 84,
+          "diff_mean": 0.006394736845438636,
+          "ci95": [
+            -0.01013647268125716,
+            0.023289751554415167
+          ],
+          "p_two_sided": 0.435,
+          "excludes_zero": false,
+          "n_sentences_full": 337,
+          "diff_mean_full": 0.0077409201882953,
+          "n_excluded": 253
+        }
+      },
+      "L3@iid10": {
+        "wer": {
+          "n_sentences": 84,
+          "diff_mean": 0.016636979253829967,
+          "ci95": [
+            -0.004966910560636421,
+            0.03725039381371379
+          ],
+          "p_two_sided": 0.11,
+          "excludes_zero": false,
+          "n_sentences_full": 337,
+          "diff_mean_full": 0.013905704980311797,
+          "n_excluded": 253
+        },
+        "cer": {
+          "n_sentences": 84,
+          "diff_mean": -0.0015792806649424142,
+          "ci95": [
+            -0.014511857915482384,
+            0.01128662961548217
+          ],
+          "p_two_sided": 0.803,
+          "excludes_zero": false,
+          "n_sentences_full": 337,
+          "diff_mean_full": 0.00029760900691760354,
+          "n_excluded": 253
+        }
+      },
+      "L3@ge10": {
+        "wer": {
+          "n_sentences": 84,
+          "diff_mean": -0.005186752684053697,
+          "ci95": [
+            -0.018178688586442185,
+            0.008407393902545229
+          ],
+          "p_two_sided": 0.437,
+          "excludes_zero": false,
+          "n_sentences_full": 337,
+          "diff_mean_full": -0.0021504288162779036,
+          "n_excluded": 253
+        },
+        "cer": {
+          "n_sentences": 84,
+          "diff_mean": -0.005404102938045363,
+          "ci95": [
+            -0.013671169279945584,
+            0.0032582627881269483
+          ],
+          "p_two_sided": 0.208,
+          "excludes_zero": false,
+          "n_sentences_full": 337,
+          "diff_mean_full": -0.0018453839156530969,
+          "n_excluded": 253
+        }
+      }
+    }
+  },
+  "framing": "sensibilidad descriptiva del anexo 01: familia primaria del análisis B en las frases cuya grabación inglesa ya estaba en el rango de nivel del español antes de la ganancia; sin Holm ni veredicto; no sustituye al análisis principal"
+}

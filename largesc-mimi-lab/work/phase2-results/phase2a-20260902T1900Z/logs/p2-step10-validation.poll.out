@@ -1,0 +1,54 @@
+EXIT=0
+=== OUT (tail) ===
+3f5e  corpus/split_manifest.json
+323d814753966d678ea09a75e130a51807996b860a352bf73800d7cdaf2ddc1b  receiver/model.joblib
+baa5ed22a57927264393eb07c0e29e1cf2ee0cc362307a96c46758444a272e97  receiver/receiver_report.json
+02d68f2b3ef69379ecb13b7f6d7128c5c41258c88b1c6da745c7827b911429e0  receiver/gates_report.json
+b62918ab28f522b08bc384102e1117905c3f1e06122e9050b1f803cd30e7187f  asr/validation_original.jsonl
+4cb3aecfeabb0a05d18f23c332666b9e3fc3d9124ee28190646a22ec261a115a  asr/campaign.jsonl
+ae4c9888b062d0a0d39a89223be92f096612184fbc0d0aa7e39eb462cea19aca  variants/generation_report.json
+=== generate validation variants (18:45:02) ===
+{
+  "status": "passed",
+  "counts": {
+    "samples": 85,
+    "ok": 85,
+    "failed": 0,
+    "asr_jobs": 680,
+    "truncation_checks": 4
+  },
+  "truncation_checks": {
+    "checked": 4,
+    "all_equal": 4,
+    "failures": [],
+    "ok": true
+  },
+  "errors": []
+}
+exit=0
+=== ASR jobs (mimi only, role=validation) ===
+jobs 340
+=== ASR x3 (18:46:35) ===
+{
+  "status": "passed",
+  "counts": {
+    "transcribed": 1020,
+    "skipped": 0,
+    "errors": 0
+  },
+  "timing": {
+    "transcriptions": 1020,
+    "seconds_total": 287.47858431801615,
+    "seconds_mean": 0.2818417493313884
+  },
+  "errors": []
+}
+exit=0
+=== package (sin WAV) → S3 listen/phase2a-20260902T1900Z/ ===
+f6e5c1e82901ced7c2ba15634040016cfeaaab6a66250c6d0551bb10a2f9b2ec  /root/voiceexp-phase2/export/phase2a-20260902T1900Z-validation.tgz
+uploaded
+288M	/root/voiceexp-phase2/phase2a-20260902T1900Z
+DONE
+
+=== ERR (tail) ===
+

@@ -1,0 +1,62 @@
+utc=2026-10-15T15:11:31Z RUN_ID=e01-20261015T1504Z R=/root/voiceexp-e01/e01-20261015T1504Z
+pkg.tgz eba0e245a4fe2c39842bebe4a539e4d933db0463fec328e06940f5711feb4ab2
+=== hashes del protocolo principal
+src/largesc_mimi_lab/e01.py: OK
+scripts/e01-prepare-corpus.py: OK
+scripts/e01-plan.py: OK
+scripts/e01-jobs.py: OK
+scripts/e01-evaluate.py: OK
+tests/test_e01.py: OK
+tests/test_e01_scripts.py: OK
+src/largesc_mimi_lab/phase1.py: OK
+src/largesc_mimi_lab/phase2b.py: OK
+src/largesc_mimi_lab/phase2c.py: OK
+src/largesc_mimi_lab/opus.py: OK
+scripts/phase1-prepare-corpus.py: OK
+scripts/phase1-generate-variants.py: OK
+scripts/phase1-asr.py: OK
+scripts/phase2b-generate-lossy.py: OK
+scripts/phase2c-generate.py: OK
+work/phase1-results/phase1-20260902T1630Z/run/corpus/corpus_manifest.jsonl: OK
+work/phase1-results/phase1-20260902T1630Z/run/corpus/split_manifest.json: OK
+work/phase2h0-prep/selection_manifest.csv: OK
+work/phase2h0-prep/reserve_2h1.csv: OK
+work/phase2h0-prep/training_material.csv: OK
+protocol.json: OK
+protocol.md: OK
+RUNBOOK.md: OK
+code.sha256: OK
+=== hashes del anexo 01
+src/largesc_mimi_lab/e01a1.py: OK
+scripts/e01a1-jobs.py: OK
+scripts/e01a1-fetch-model.py: OK
+scripts/e01a1-asr.py: OK
+scripts/e01a1-evaluate.py: OK
+tests/test_e01a1.py: OK
+tests/test_e01a1_scripts.py: OK
+requirements-e01a1-w2v.txt: OK
+amendment.json: OK
+amendment.md: OK
+RUNBOOK.md: OK
+code.sha256: OK
+=== entorno
+ok /root/voiceexp-phase1/envs/venv-aux/bin/python
+ok /opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/bin/python
+ok /root/voiceexp-phase1/envs/venv-asr/bin/python
+Python 3.11.15
+name, memory.total [MiB], memory.used [MiB], driver_version
+NVIDIA L4, 23034 MiB, 0 MiB, 595.91.07
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       146G  111G   35G  77% /
+59M	/root/voiceexp-asr-sensitivity
+3.3M	/root/voiceexp-e01
+66M	/root/voiceexp-phase0
+3.8G	/root/voiceexp-phase1
+15G	/root/voiceexp-phase2
+7.7G	/root/.cache/huggingface
+SETUP_OK 15:11:31
+
+=== EXIT ===
+EXIT=0
+=== STDERR (tail) ===
+

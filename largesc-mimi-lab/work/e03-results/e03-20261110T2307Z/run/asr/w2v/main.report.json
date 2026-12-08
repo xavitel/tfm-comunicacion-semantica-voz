@@ -1,0 +1,270 @@
+{
+  "kind": "e03a1-asr",
+  "amendment_id": "e03-fleurs-enus-test-v1-receiver2",
+  "started_utc": "2026-11-11T02:17:52Z",
+  "config": {
+    "receiver": {
+      "key": "w2v",
+      "label": "wav2vec2",
+      "adapter": "hf-wav2vec2-ctc-greedy",
+      "requirements": "requirements-e01a1-w2v.txt",
+      "license": "Apache-2.0",
+      "family": "codificador autosupervisado wav2vec 2.0 (XLS-R 1B, 48 capas) con cabeza CTC de caracteres; sin decodificador autorregresivo ni modelo de lenguaje",
+      "pretraining": "facebook/wav2vec2-xls-r-1b: VoxPopuli, Multilingual LibriSpeech, Common Voice, VoxLingua107 y BABEL",
+      "ignore_patterns": [
+        "language_model/*",
+        "alphabet.json",
+        "*.msgpack",
+        "flax_model*",
+        "tf_model*",
+        "*.safetensors",
+        "*.h5"
+      ],
+      "decoding": {
+        "type": "ctc_greedy",
+        "rule": "argmax por trama; se funden repeticiones consecutivas; se elimina el blanco CTC; se descartan los demás tokens especiales; el delimitador de palabra pasa a espacio",
+        "blank_token": "<pad>",
+        "word_delimiter": "|",
+        "drop_tokens": [
+          "<s>",
+          "</s>",
+          "<unk>"
+        ],
+        "language_model": null,
+        "note": "sin pyctcdecode ni kenlm: language_model/ y alphabet.json no se descargan"
+      },
+      "preprocessing": {
+        "channels": "mono (media de canales)",
+        "sample_rate": 16000,
+        "resampler": "soxr",
+        "resampler_quality": "VHQ",
+        "feature_extractor": "Wav2Vec2FeatureExtractor de la revisión fijada (preprocessor_config.json)",
+        "do_normalize": true,
+        "batch_size": 1,
+        "padding": false,
+        "chunking": null
+      },
+      "inference": {
+        "dtype": "float32",
+        "tf32": false,
+        "grad": "torch.no_grad()",
+        "cudnn_deterministic": true,
+        "cudnn_benchmark": false,
+        "attn_implementation": "eager",
+        "weights_format": "pytorch_model.bin (use_safetensors=False)",
+        "device": "cuda (L4) en la VM"
+      },
+      "repo_id": "jonatasgrosman/wav2vec2-xls-r-1b-english",
+      "revision": "24ee09749bb6c198a8c90ae24e2d0b5a43efd533",
+      "finetuning": "inglés; la cabecera YAML de la ficha en la revisión fijada declara solo mozilla-foundation/common_voice_8_0; el texto de la misma ficha dice train y validation de Common Voice 8.0, Multilingual LibriSpeech, TED-LIUM v3 y VoxPopuli. Ninguna de las dos menciona FLEURS",
+      "fleurs_independence": "pytorch_model.bin se subió el 7/2/2022 (commit 14359da378fd, 'add model'; mismo oid LFS a89f9eaf… en todos los commits posteriores hasta la revisión fijada); FLEURS se publicó el 25/5/2022 (arXiv 2205.12446), así que el modelo no pudo ver FLEURS",
+      "declared_wer_greedy": {
+        "common_voice_8_0_en_test": 21.05,
+        "robust_speech_event_dev_en": 20.53,
+        "source": "model-index de la ficha (README.md) en la revisión fijada; sin modelo de lenguaje"
+      },
+      "files": {
+        "pytorch_model.bin": {
+          "size": 3850481841,
+          "sha256": "a89f9eaf110691dbb7d717a7dc1ce8a23825ff31404da81abebcda49c8a8ddd3"
+        },
+        "vocab.json": {
+          "size": 300,
+          "sha256": "1ec5eeced764da0e4a4d2e95c1c3470c3235222db0182088beac3e7c67eda8ff"
+        },
+        "config.json": {
+          "size": 2037,
+          "sha256": "4c4537a86a504a859d250a2fae28cc96be4b4be74dc07b9d75235491b2cdb3bf"
+        },
+        "preprocessor_config.json": {
+          "size": 260,
+          "sha256": "8f9f560daa144e525174a9ce159ac4d168e010006d6c3e46cad02cae72a6c5ad"
+        },
+        "special_tokens_map.json": {
+          "size": 85,
+          "sha256": "bb7068de1150661a10b55f9e4b12a0e77af8bf91f5e45e1b58afaf1d0e17f675"
+        }
+      },
+      "files_source": "SHA-256 de pytorch_model.bin = oid LFS del Hub; los demás, de los ficheros de la revisión fijada, cuyo id de blob git coincide con el del Hub (consulta del 10/11/2026). La revisión no tiene tokenizer_config.json: el tokenizador se construye con vocab.json y special_tokens_map.json",
+      "allow_patterns": [
+        "config.json",
+        "preprocessor_config.json",
+        "vocab.json",
+        "special_tokens_map.json",
+        "pytorch_model.bin"
+      ]
+    },
+    "device": "cuda",
+    "repetitions": 1,
+    "pass_order": "todas las muestras por repetición (pasadas completas)"
+  },
+  "jobs_files": [
+    "asr/w2v/jobs_main.jsonl"
+  ],
+  "output": "asr/w2v/main.jsonl",
+  "status": "passed",
+  "errors": [],
+  "jobs_total": 17697,
+  "already_done_pairs": 0,
+  "model": {
+    "repo_id": "jonatasgrosman/wav2vec2-xls-r-1b-english",
+    "revision": "24ee09749bb6c198a8c90ae24e2d0b5a43efd533",
+    "snapshot": {
+      "snapshot_dir": "/root/.cache/huggingface/hub/models--jonatasgrosman--wav2vec2-xls-r-1b-english/snapshots/24ee09749bb6c198a8c90ae24e2d0b5a43efd533",
+      "snapshot_name": "24ee09749bb6c198a8c90ae24e2d0b5a43efd533",
+      "revision_matches": true,
+      "files": {
+        "pytorch_model.bin": {
+          "present": true,
+          "size": 3850481841,
+          "sha256": "a89f9eaf110691dbb7d717a7dc1ce8a23825ff31404da81abebcda49c8a8ddd3",
+          "ok": true
+        },
+        "vocab.json": {
+          "present": true,
+          "size": 300,
+          "sha256": "1ec5eeced764da0e4a4d2e95c1c3470c3235222db0182088beac3e7c67eda8ff",
+          "ok": true
+        },
+        "config.json": {
+          "present": true,
+          "size": 2037,
+          "sha256": "4c4537a86a504a859d250a2fae28cc96be4b4be74dc07b9d75235491b2cdb3bf",
+          "ok": true
+        },
+        "preprocessor_config.json": {
+          "present": true,
+          "size": 260,
+          "sha256": "8f9f560daa144e525174a9ce159ac4d168e010006d6c3e46cad02cae72a6c5ad",
+          "ok": true
+        },
+        "special_tokens_map.json": {
+          "present": true,
+          "size": 85,
+          "sha256": "bb7068de1150661a10b55f9e4b12a0e77af8bf91f5e45e1b58afaf1d0e17f675",
+          "ok": true
+        }
+      },
+      "extra_files": [],
+      "ok": true
+    },
+    "hash_seconds": 2.46930358300051,
+    "load_seconds": 0.9909862479998992,
+    "loading_info": {
+      "missing_keys": [],
+      "unexpected_keys": [],
+      "mismatched_keys": [],
+      "error_msgs": []
+    },
+    "parameters": 962539681,
+    "dtype": "torch.float32",
+    "attn_implementation": "eager",
+    "blank_id": 0,
+    "feature_extractor": {
+      "sampling_rate": 16000,
+      "do_normalize": true,
+      "return_attention_mask": true
+    }
+  },
+  "environment": {
+    "python": "3.11.15",
+    "executable": "/root/voiceexp-phase1/envs/venv-w2v/bin/python",
+    "platform": "Linux-6.8.0-1061-aws-x86_64-with-glibc2.35",
+    "sys_path": [
+      "/root/voiceexp-e03/e03-20261110T2307Z/code/src",
+      "/root/voiceexp-e03/e03-20261110T2307Z/code/src",
+      "/root/voiceexp-e03/e03-20261110T2307Z/code/src",
+      "/root/voiceexp-e03/e03-20261110T2307Z/code/scripts",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python311.zip",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11",
+      "/root/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/lib/python3.11/lib-dynload",
+      "/root/voiceexp-phase1/envs/venv-w2v/lib/python3.11/site-packages",
+      "/root/voiceexp-phase1/envs/venv-w2v/lib/python3.11/site-packages/setuptools/_vendor",
+      "/tmp/tmphm6c8rz2"
+    ],
+    "env": {
+      "PYTHONPATH": null,
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "LD_LIBRARY_PATH": null,
+      "CUDA_VISIBLE_DEVICES": null,
+      "VIRTUAL_ENV": null
+    },
+    "modules": {
+      "torch": {
+        "version": "2.6.0+cu124",
+        "location": "/root/voiceexp-phase1/envs/venv-w2v/lib/python3.11/site-packages/torch"
+      },
+      "transformers": {
+        "version": "4.49.0",
+        "location": "/root/voiceexp-phase1/envs/venv-w2v/lib/python3.11/site-packages/transformers"
+      },
+      "tokenizers": {
+        "version": "0.21.0",
+        "location": "/root/voiceexp-phase1/envs/venv-w2v/lib/python3.11/site-packages/tokenizers"
+      },
+      "safetensors": {
+        "version": "0.5.2",
+        "location": "/root/voiceexp-phase1/envs/venv-w2v/lib/python3.11/site-packages/safetensors"
+      },
+      "huggingface_hub": {
+        "version": "0.28.1",
+        "location": "/root/voiceexp-phase1/envs/venv-w2v/lib/python3.11/site-packages/huggingface_hub"
+      },
+      "numpy": {
+        "version": "2.2.6",
+        "location": "/root/voiceexp-phase1/envs/venv-w2v/lib/python3.11/site-packages/numpy"
+      },
+      "soundfile": {
+        "version": "0.14.0",
+        "location": "/root/voiceexp-phase1/envs/venv-w2v/lib/python3.11/site-packages"
+      },
+      "soxr": {
+        "version": "1.1.0",
+        "location": "/root/voiceexp-phase1/envs/venv-w2v/lib/python3.11/site-packages/soxr"
+      }
+    },
+    "utc": "2026-11-11T02:17:58Z",
+    "shadowing_check": {
+      "forbidden_path_fragments": [
+        "/opt/largesc-web/site-packages"
+      ],
+      "modules_loaded_from_forbidden_paths": [],
+      "ok": true
+    },
+    "runtime": {
+      "device": "cuda",
+      "torch_cuda_version": "12.4",
+      "cudnn_version": 90100,
+      "cuda_available": true,
+      "cuda_device_name": "NVIDIA L4",
+      "cudnn_deterministic": true,
+      "cudnn_benchmark": false,
+      "cudnn_allow_tf32": false,
+      "matmul_allow_tf32": false,
+      "float32_matmul_precision": "highest",
+      "torch_num_threads": 4,
+      "soxr_version": "1.1.0"
+    }
+  },
+  "counts": {
+    "transcribed": 17697,
+    "skipped": 0,
+    "errors": 0
+  },
+  "timing": {
+    "transcriptions": 17697,
+    "seconds_total": 3052.0484461860415,
+    "seconds_mean": 0.17246134634039903
+  },
+  "elapsed_seconds": 3059.185328927999,
+  "finished_utc": "2026-11-11T03:08:51Z",
+  "e03_wrapper": {
+    "protocol_id": "e03-fleurs-enus-test-v1",
+    "receiver_id": "e03-fleurs-enus-test-v1-receiver2",
+    "wrapped_script": "scripts/e01a1-asr.py",
+    "wrapped_sha256": "50bfcc4c40dca8eebdc280611bc024f7bca994e36667d4bdc1ad8d01dccc46a3",
+    "repo_id": "jonatasgrosman/wav2vec2-xls-r-1b-english",
+    "revision": "24ee09749bb6c198a8c90ae24e2d0b5a43efd533"
+  }
+}

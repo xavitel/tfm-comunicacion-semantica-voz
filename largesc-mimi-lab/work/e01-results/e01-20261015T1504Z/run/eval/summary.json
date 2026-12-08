@@ -1,0 +1,907 @@
+{
+  "kind": "e01-evaluation",
+  "protocol_id": "e01-fleurs-es419-test-v1",
+  "created_utc": "2026-10-15T20:10:34Z",
+  "inputs": {
+    "protocol_sha256": "2de8f15f55b8f1adab2890631769bb27018c95cda64406100794934f8b7bcd51",
+    "masks_sha256": "2f5d1c201a16e992864139a9c75f8d1135db14d7c778a6add239b512e4d20f97",
+    "asr_main_sha256": "33f4be607339634c408a8990e84e8d1707829de115fc038b4ee5dc603f4823d7",
+    "code_sha256": {
+      "src/largesc_mimi_lab/e01.py": "6acab6eb140a56e39542682efcaacfc807405c3f6f5d64fe369e606d523b9f43",
+      "scripts/e01-prepare-corpus.py": "f01d94f8ee2484ab81945861abe1ade5c6f82f786bb820d4ca274e9d98914bf3",
+      "scripts/e01-plan.py": "c9d7951935297efd822d32c886609461fda8405114c127128f2f056ba4e7fe74",
+      "scripts/e01-jobs.py": "2b1658eb3fced528bba1087291a792f49298d62f310b7146e48489ce847e512a",
+      "scripts/e01-evaluate.py": "8e91ec0216a161282d2eccbf18e7f551fbe0466f2eca69a063096c4cb345de38",
+      "tests/test_e01.py": "e9a7a22be37cdafaefef21dee8c95e5b24a34e2537fad9421cfab5542d6c9187",
+      "tests/test_e01_scripts.py": "db19800bf354e3df683ed53c6f4ec251f8d21d9e46f61f7054007f8a6c7685c2",
+      "src/largesc_mimi_lab/phase1.py": "2ac03caf2d78943cd065eb39ac5dfe8a8b69505966f2674b2088764ba41d810d",
+      "src/largesc_mimi_lab/phase2b.py": "8b9e2fb23dce20e13967b46dd5446ee0c148b21399dcb67fd833e82c2567bea1",
+      "src/largesc_mimi_lab/phase2c.py": "af079010500340bcf224c2be13f5a6828cbb73070660815e5e86ee9b6ca5306d",
+      "src/largesc_mimi_lab/opus.py": "3198003329d492d38d02e32d104d5e8577022397252faf16abe3d9c24fba0282",
+      "scripts/phase1-prepare-corpus.py": "f835bdc1e0d2bf8323f92fba156986be4eebf38107949e586ff6e9d23a681c21",
+      "scripts/phase1-generate-variants.py": "88e0690021da9ef4b3c14e7a6f819be1f0e9303a998c56d30bebb310e3c94ab1",
+      "scripts/phase1-asr.py": "f40145defd5b33f9cae3e2ec20b97cd9d7f741b07bbf23b744ad74b9db8f021f",
+      "scripts/phase2b-generate-lossy.py": "a4e24a8e597a88e270bc021f0dd76620eb469c9660ffa4a5c6de67f9491e5559",
+      "scripts/phase2c-generate.py": "dec77f428485ec653332b5835910e858e5ab98b8b76cc74cf39ba3e0a8515803"
+    }
+  },
+  "n_samples": 337,
+  "by_gender": {
+    "female": 103,
+    "male": 234
+  },
+  "rows": 29319,
+  "n_missing": 0,
+  "missing": [],
+  "validity_gates": {
+    "lossy_G0": true,
+    "protect_diagnostic_identities": true,
+    "protect_main_generation": true,
+    "r8_u8_same_bytes_and_schedule": true,
+    "asr_coverage_complete": true,
+    "asr_determinism_spot": true
+  },
+  "invalid_arms": [],
+  "H1": {
+    "iid10": {
+      "WER_U8_minus_R8": 0.11826431267057351,
+      "ci95": [
+        0.10341550526806098,
+        0.14183860480347418
+      ],
+      "p_two_sided": 0.0,
+      "p_holm": 0.0,
+      "n_audio": 337,
+      "verdict": "confirmada"
+    },
+    "ge10": {
+      "WER_U8_minus_R8": 0.026221312153614215,
+      "ci95": [
+        -0.032530385506476606,
+        0.07818661995716532
+      ],
+      "p_two_sided": 0.339,
+      "p_holm": 0.339,
+      "n_audio": 337,
+      "verdict": "inconclusa"
+    }
+  },
+  "aggregates": {
+    "clean": {
+      "original": {
+        "n_rows": 337,
+        "wer_mean": 0.03222068246862774,
+        "cer_mean": 0.010432115955299465
+      },
+      "K8_clean": {
+        "n_rows": 337,
+        "wer_mean": 0.048714942200905255,
+        "cer_mean": 0.01894553018330477
+      },
+      "O6_clean": {
+        "n_rows": 337,
+        "wer_mean": 0.04103851730564313,
+        "cer_mean": 0.014799899548329571
+      }
+    },
+    "iid05": {
+      "F8": {
+        "n_rows": 1011,
+        "wer_mean": 0.1508596064230252,
+        "cer_mean": 0.08184983429990826,
+        "wer_per_seed": {
+          "101": 0.13735416903125597,
+          "102": 0.166312813202225,
+          "103": 0.14891183703559466
+        },
+        "app_bytes_sent_mean": 2698.186943620178,
+        "wire_bytes_sent_mean": 11868.038575667655,
+        "wire_bps_aggregate": 7808.453646489199,
+        "hole_slots_after_protection_mean": null
+      },
+      "K2": {
+        "n_rows": 1011,
+        "wer_mean": 0.5193321179370864,
+        "cer_mean": 0.3182581386390791,
+        "wer_per_seed": {
+          "101": 0.5595441391036904,
+          "102": 0.5253718188098129,
+          "103": 0.47308039589775586
+        },
+        "app_bytes_sent_mean": 791.6943620178041,
+        "wire_bytes_sent_mean": 3848.311572700297,
+        "wire_bps_aggregate": 2531.956931306801,
+        "hole_slots_after_protection_mean": null
+      },
+      "K4": {
+        "n_rows": 1011,
+        "wer_mean": 0.2443694620826741,
+        "cer_mean": 0.13393422831571158,
+        "wer_per_seed": {
+          "101": 0.24025203761686661,
+          "102": 0.2145950221767403,
+          "103": 0.2782613264544154
+        },
+        "app_bytes_sent_mean": 1554.3887240356082,
+        "wire_bytes_sent_mean": 7667.623145400594,
+        "wire_bps_aggregate": 5044.8336115422535,
+        "hole_slots_after_protection_mean": null
+      },
+      "O6": {
+        "n_rows": 1011,
+        "wer_mean": 0.07657202292666389,
+        "cer_mean": 0.03366723104558999,
+        "wer_per_seed": {
+          "101": 0.07514094947753937,
+          "102": 0.07670781654208858,
+          "103": 0.0778673027603637
+        },
+        "app_bytes_sent_mean": 9119.376854599406,
+        "wire_bytes_sent_mean": 15213.145400593472,
+        "wire_bps_aggregate": 10009.332200974219,
+        "hole_slots_after_protection_mean": null
+      },
+      "T1P": {
+        "n_rows": 1011,
+        "wer_mean": 0.0607590320467084,
+        "cer_mean": 0.024861244773752483,
+        "wer_per_seed": {
+          "101": 0.060158092754257875,
+          "102": 0.061997313805262355,
+          "103": 0.06012168958060496
+        },
+        "app_bytes_sent_mean": 2698.186943620178,
+        "wire_bytes_sent_mean": 11868.038575667655,
+        "wire_bps_aggregate": 7808.453646489199,
+        "hole_slots_after_protection_mean": null
+      },
+      "R8": {
+        "n_rows": 1011,
+        "wer_mean": 0.0641065171188039,
+        "cer_mean": 0.026952550866031478,
+        "wer_per_seed": {
+          "101": 0.06370473455050885,
+          "102": 0.06608964463761462,
+          "103": 0.06252517216828822
+        },
+        "app_bytes_sent_mean": 3631.172106824926,
+        "wire_bytes_sent_mean": 12841.023738872404,
+        "wire_bps_aggregate": 8448.619205201043,
+        "hole_slots_after_protection_mean": 0.19386745796241345
+      },
+      "U8": {
+        "n_rows": 1011,
+        "wer_mean": 0.12628295739563342,
+        "cer_mean": 0.060188232005834785,
+        "wer_per_seed": {
+          "101": 0.12008181141069899,
+          "102": 0.14902237215367345,
+          "103": 0.10974468862252783
+        },
+        "app_bytes_sent_mean": 3631.172106824926,
+        "wire_bytes_sent_mean": 12841.023738872404,
+        "wire_bps_aggregate": 8448.619205201043,
+        "hole_slots_after_protection_mean": 2.898120672601385
+      }
+    },
+    "iid10": {
+      "F8": {
+        "n_rows": 1011,
+        "wer_mean": 0.28114516096558023,
+        "cer_mean": 0.17751996735073905,
+        "wer_per_seed": {
+          "101": 0.25764108748488396,
+          "102": 0.2786967622043544,
+          "103": 0.3070976332075023
+        },
+        "app_bytes_sent_mean": 2698.186943620178,
+        "wire_bytes_sent_mean": 11868.038575667655,
+        "wire_bps_aggregate": 7808.453646489199,
+        "hole_slots_after_protection_mean": null
+      },
+      "K2": {
+        "n_rows": 1011,
+        "wer_mean": 0.7029662370145137,
+        "cer_mean": 0.4489214540591379,
+        "wer_per_seed": {
+          "101": 0.6944390598100042,
+          "102": 0.7330658229898531,
+          "103": 0.6813938282436837
+        },
+        "app_bytes_sent_mean": 791.6943620178041,
+        "wire_bytes_sent_mean": 3848.311572700297,
+        "wire_bps_aggregate": 2531.956931306801,
+        "hole_slots_after_protection_mean": null
+      },
+      "K4": {
+        "n_rows": 1011,
+        "wer_mean": 0.3845370828632718,
+        "cer_mean": 0.2381782552890175,
+        "wer_per_seed": {
+          "101": 0.36245309999538444,
+          "102": 0.3837624460588816,
+          "103": 0.40739570253554935
+        },
+        "app_bytes_sent_mean": 1554.3887240356082,
+        "wire_bytes_sent_mean": 7667.623145400594,
+        "wire_bps_aggregate": 5044.8336115422535,
+        "hole_slots_after_protection_mean": null
+      },
+      "O6": {
+        "n_rows": 1011,
+        "wer_mean": 0.11633834511936678,
+        "cer_mean": 0.05926658042239887,
+        "wer_per_seed": {
+          "101": 0.11595319121306934,
+          "102": 0.11578783069125877,
+          "103": 0.11727401345377224
+        },
+        "app_bytes_sent_mean": 9119.376854599406,
+        "wire_bytes_sent_mean": 15213.145400593472,
+        "wire_bps_aggregate": 10009.332200974219,
+        "hole_slots_after_protection_mean": null
+      },
+      "T1P": {
+        "n_rows": 1011,
+        "wer_mean": 0.07093089060979377,
+        "cer_mean": 0.030159694749228985,
+        "wer_per_seed": {
+          "101": 0.06993557519254241,
+          "102": 0.06912008986179832,
+          "103": 0.07373700677504058
+        },
+        "app_bytes_sent_mean": 2698.186943620178,
+        "wire_bytes_sent_mean": 11868.038575667655,
+        "wire_bps_aggregate": 7808.453646489199,
+        "hole_slots_after_protection_mean": null
+      },
+      "R8": {
+        "n_rows": 1011,
+        "wer_mean": 0.0855301930734171,
+        "cer_mean": 0.038810058125351106,
+        "wer_per_seed": {
+          "101": 0.08363570686604511,
+          "102": 0.08589668087969224,
+          "103": 0.087058191474514
+        },
+        "app_bytes_sent_mean": 3631.172106824926,
+        "wire_bytes_sent_mean": 12841.023738872404,
+        "wire_bps_aggregate": 8448.619205201043,
+        "hole_slots_after_protection_mean": 0.7596439169139466
+      },
+      "U8": {
+        "n_rows": 1011,
+        "wer_mean": 0.2037945057439906,
+        "cer_mean": 0.11993334229693497,
+        "wer_per_seed": {
+          "101": 0.19283361590114306,
+          "102": 0.23037699707397924,
+          "103": 0.18817290425684952
+        },
+        "app_bytes_sent_mean": 3631.172106824926,
+        "wire_bytes_sent_mean": 12841.023738872404,
+        "wire_bps_aggregate": 8448.619205201043,
+        "hole_slots_after_protection_mean": 5.942631058358061
+      }
+    },
+    "ge05": {
+      "F8": {
+        "n_rows": 1011,
+        "wer_mean": 0.15185286159993944,
+        "cer_mean": 0.11665225659868658,
+        "wer_per_seed": {
+          "101": 0.14924653669229587,
+          "102": 0.144367025401884,
+          "103": 0.16194502270563843
+        },
+        "app_bytes_sent_mean": 2698.186943620178,
+        "wire_bytes_sent_mean": 11868.038575667655,
+        "wire_bps_aggregate": 7808.453646489199,
+        "hole_slots_after_protection_mean": null
+      },
+      "K2": {
+        "n_rows": 1011,
+        "wer_mean": 0.4868579743007263,
+        "cer_mean": 0.30730497143516067,
+        "wer_per_seed": {
+          "101": 0.5276848719472497,
+          "102": 0.49917788301860405,
+          "103": 0.43371116793632525
+        },
+        "app_bytes_sent_mean": 791.6943620178041,
+        "wire_bytes_sent_mean": 3848.311572700297,
+        "wire_bps_aggregate": 2531.956931306801,
+        "hole_slots_after_protection_mean": null
+      },
+      "K4": {
+        "n_rows": 1011,
+        "wer_mean": 0.2280810639436125,
+        "cer_mean": 0.1452944511253216,
+        "wer_per_seed": {
+          "101": 0.2191904159481967,
+          "102": 0.23128659310049637,
+          "103": 0.2337661827821444
+        },
+        "app_bytes_sent_mean": 1554.3887240356082,
+        "wire_bytes_sent_mean": 7667.623145400594,
+        "wire_bps_aggregate": 5044.8336115422535,
+        "hole_slots_after_protection_mean": null
+      },
+      "O6": {
+        "n_rows": 1011,
+        "wer_mean": 0.08840361320353275,
+        "cer_mean": 0.04896627305757772,
+        "wer_per_seed": {
+          "101": 0.08690055473114312,
+          "102": 0.08773501493112539,
+          "103": 0.09057526994832979
+        },
+        "app_bytes_sent_mean": 9119.376854599406,
+        "wire_bytes_sent_mean": 15213.145400593472,
+        "wire_bps_aggregate": 10009.332200974219,
+        "hole_slots_after_protection_mean": null
+      },
+      "T1P": {
+        "n_rows": 1011,
+        "wer_mean": 0.06181918042266369,
+        "cer_mean": 0.025921566644408825,
+        "wer_per_seed": {
+          "101": 0.06220798442793741,
+          "102": 0.06374668657713352,
+          "103": 0.05950287026292013
+        },
+        "app_bytes_sent_mean": 2698.186943620178,
+        "wire_bytes_sent_mean": 11868.038575667655,
+        "wire_bps_aggregate": 7808.453646489199,
+        "hole_slots_after_protection_mean": null
+      },
+      "R8": {
+        "n_rows": 1011,
+        "wer_mean": 0.10080973691459631,
+        "cer_mean": 0.07001011095536011,
+        "wer_per_seed": {
+          "101": 0.0980550451644831,
+          "102": 0.1000420869402622,
+          "103": 0.10433207863904362
+        },
+        "app_bytes_sent_mean": 3631.172106824926,
+        "wire_bytes_sent_mean": 12841.023738872404,
+        "wire_bps_aggregate": 8448.619205201043,
+        "hole_slots_after_protection_mean": 1.8644906033630069
+      },
+      "U8": {
+        "n_rows": 1011,
+        "wer_mean": 0.12656635584033327,
+        "cer_mean": 0.10001242758150534,
+        "wer_per_seed": {
+          "101": 0.12436476579324193,
+          "102": 0.13327200197209121,
+          "103": 0.12206229975566668
+        },
+        "app_bytes_sent_mean": 3631.172106824926,
+        "wire_bytes_sent_mean": 12841.023738872404,
+        "wire_bps_aggregate": 8448.619205201043,
+        "hole_slots_after_protection_mean": 3.264094955489614
+      }
+    },
+    "ge10": {
+      "F8": {
+        "n_rows": 1011,
+        "wer_mean": 0.2587302852014305,
+        "cer_mean": 0.2481924738638527,
+        "wer_per_seed": {
+          "101": 0.2344286326259224,
+          "102": 0.26662141620165986,
+          "103": 0.27514080677670916
+        },
+        "app_bytes_sent_mean": 2698.186943620178,
+        "wire_bytes_sent_mean": 11868.038575667655,
+        "wire_bps_aggregate": 7808.453646489199,
+        "hole_slots_after_protection_mean": null
+      },
+      "K2": {
+        "n_rows": 1011,
+        "wer_mean": 0.6864994530655842,
+        "cer_mean": 0.47775286570461034,
+        "wer_per_seed": {
+          "101": 0.7071960124429234,
+          "102": 0.6733986293810098,
+          "103": 0.6789037173728194
+        },
+        "app_bytes_sent_mean": 791.6943620178041,
+        "wire_bytes_sent_mean": 3848.311572700297,
+        "wire_bps_aggregate": 2531.956931306801,
+        "hole_slots_after_protection_mean": null
+      },
+      "K4": {
+        "n_rows": 1011,
+        "wer_mean": 0.3789287254478179,
+        "cer_mean": 0.29574908086600765,
+        "wer_per_seed": {
+          "101": 0.37973485353583797,
+          "102": 0.3218214833097779,
+          "103": 0.4352298394978379
+        },
+        "app_bytes_sent_mean": 1554.3887240356082,
+        "wire_bytes_sent_mean": 7667.623145400594,
+        "wire_bps_aggregate": 5044.8336115422535,
+        "hole_slots_after_protection_mean": null
+      },
+      "O6": {
+        "n_rows": 1011,
+        "wer_mean": 0.14429120611655616,
+        "cer_mean": 0.08856610238166644,
+        "wer_per_seed": {
+          "101": 0.15619205124123714,
+          "102": 0.13501781889019182,
+          "103": 0.14166374821823952
+        },
+        "app_bytes_sent_mean": 9119.376854599406,
+        "wire_bytes_sent_mean": 15213.145400593472,
+        "wire_bps_aggregate": 10009.332200974219,
+        "hole_slots_after_protection_mean": null
+      },
+      "T1P": {
+        "n_rows": 1011,
+        "wer_mean": 0.07225881682194459,
+        "cer_mean": 0.03144514298239317,
+        "wer_per_seed": {
+          "101": 0.07268022819256463,
+          "102": 0.07438481185494211,
+          "103": 0.06971141041832701
+        },
+        "app_bytes_sent_mean": 2698.186943620178,
+        "wire_bytes_sent_mean": 11868.038575667655,
+        "wire_bps_aggregate": 7808.453646489199,
+        "hole_slots_after_protection_mean": null
+      },
+      "R8": {
+        "n_rows": 1011,
+        "wer_mean": 0.1887289731668636,
+        "cer_mean": 0.13478140679090625,
+        "wer_per_seed": {
+          "101": 0.2394101273539472,
+          "102": 0.14757566978332448,
+          "103": 0.1792011223633191
+        },
+        "app_bytes_sent_mean": 3631.172106824926,
+        "wire_bytes_sent_mean": 12841.023738872404,
+        "wire_bps_aggregate": 8448.619205201043,
+        "hole_slots_after_protection_mean": 3.8664688427299705
+      },
+      "U8": {
+        "n_rows": 1011,
+        "wer_mean": 0.21495028532047783,
+        "cer_mean": 0.2029787804193943,
+        "wer_per_seed": {
+          "101": 0.2045793265719277,
+          "102": 0.19359007316160548,
+          "103": 0.2466814562279003
+        },
+        "app_bytes_sent_mean": 3631.172106824926,
+        "wire_bytes_sent_mean": 12841.023738872404,
+        "wire_bps_aggregate": 8448.619205201043,
+        "hole_slots_after_protection_mean": 6.70326409495549
+      }
+    }
+  },
+  "contrasts": {
+    "iid05": {
+      "U8-R8": {
+        "role": "secundaria",
+        "n_audio": 337,
+        "diff_mean": 0.062176440276829524,
+        "ci95": [
+          0.04858163485611903,
+          0.08527223441319727
+        ],
+        "p_two_sided": 0.0,
+        "excludes_zero": true,
+        "boot_quantiles": {
+          "q0125": 0.04768209743953639,
+          "q9875": 0.09210142873788739
+        },
+        "wire_bytes_ratio_a_over_b": 1.0,
+        "valid": true
+      },
+      "F8-R8": {
+        "role": "secundaria",
+        "n_audio": 337,
+        "diff_mean": 0.08675308930422132,
+        "ci95": [
+          0.06881402872522546,
+          0.11352114938058348
+        ],
+        "p_two_sided": 0.0,
+        "excludes_zero": true,
+        "boot_quantiles": {
+          "q0125": 0.06757180260120324,
+          "q9875": 0.11893564870577913
+        },
+        "wire_bytes_ratio_a_over_b": 0.9242283806189593,
+        "valid": true
+      },
+      "F8-T1P": {
+        "role": "secundaria",
+        "n_audio": 337,
+        "diff_mean": 0.0901005743763168,
+        "ci95": [
+          0.07185555958125207,
+          0.1161736582953302
+        ],
+        "p_two_sided": 0.0,
+        "excludes_zero": true,
+        "boot_quantiles": {
+          "q0125": 0.0705446436549276,
+          "q9875": 0.12068854709494732
+        },
+        "wire_bytes_ratio_a_over_b": 1.0,
+        "valid": true
+      },
+      "R8-T1P": {
+        "role": "secundaria",
+        "n_audio": 337,
+        "diff_mean": 0.003347485072095497,
+        "ci95": [
+          0.0022517960144267106,
+          0.004507220578394501
+        ],
+        "p_two_sided": 0.0,
+        "excludes_zero": true,
+        "boot_quantiles": {
+          "q0125": 0.002086663254906252,
+          "q9875": 0.004699183215436521
+        },
+        "wire_bytes_ratio_a_over_b": 1.0819836535752085,
+        "valid": true
+      },
+      "F8-O6": {
+        "role": "exploratoria",
+        "n_audio": 337,
+        "diff_mean": 0.07428758349636132,
+        "ci95": [
+          0.05634317870978289,
+          0.10177570843309101
+        ],
+        "p_two_sided": 0.0,
+        "excludes_zero": true,
+        "boot_quantiles": {
+          "q0125": 0.05505883677857041,
+          "q9875": 0.10629292290086673
+        },
+        "wire_bytes_ratio_a_over_b": 0.7801173434656503,
+        "valid": true
+      },
+      "R8-O6": {
+        "role": "exploratoria",
+        "n_audio": 337,
+        "diff_mean": -0.012465505807859992,
+        "ci95": [
+          -0.018454575657327613,
+          -0.006668167851010132
+        ],
+        "p_two_sided": 0.0,
+        "excludes_zero": true,
+        "boot_quantiles": {
+          "q0125": -0.01900526862046574,
+          "q9875": -0.005976244113932847
+        },
+        "wire_bytes_ratio_a_over_b": 0.8440742135003502,
+        "valid": true
+      }
+    },
+    "iid10": {
+      "U8-R8": {
+        "role": "primaria",
+        "n_audio": 337,
+        "diff_mean": 0.11826431267057351,
+        "ci95": [
+          0.10341550526806098,
+          0.14183860480347418
+        ],
+        "p_two_sided": 0.0,
+        "excludes_zero": true,
+        "boot_quantiles": {
+          "q0125": 0.1023019257165406,
+          "q9875": 0.14834262961183314
+        },
+        "wire_bytes_ratio_a_over_b": 1.0,
+        "valid": true
+      },
+      "F8-R8": {
+        "role": "secundaria",
+        "n_audio": 337,
+        "diff_mean": 0.19561496789216312,
+        "ci95": [
+          0.1658169554244902,
+          0.23108697194547903
+        ],
+        "p_two_sided": 0.0,
+        "excludes_zero": true,
+        "boot_quantiles": {
+          "q0125": 0.16294305012383892,
+          "q9875": 0.2356587037819611
+        },
+        "wire_bytes_ratio_a_over_b": 0.9242283806189593,
+        "valid": true
+      },
+      "F8-T1P": {
+        "role": "secundaria",
+        "n_audio": 337,
+        "diff_mean": 0.21021427035578646,
+        "ci95": [
+          0.1807188266308215,
+          0.24722270525928772
+        ],
+        "p_two_sided": 0.0,
+        "excludes_zero": true,
+        "boot_quantiles": {
+          "q0125": 0.1776697334812567,
+          "q9875": 0.2532178739240484
+        },
+        "wire_bytes_ratio_a_over_b": 1.0,
+        "valid": true
+      },
+      "R8-T1P": {
+        "role": "secundaria",
+        "n_audio": 337,
+        "diff_mean": 0.014599302463623348,
+        "ci95": [
+          0.012195243607180401,
+          0.017034725281332267
+        ],
+        "p_two_sided": 0.0,
+        "excludes_zero": true,
+        "boot_quantiles": {
+          "q0125": 0.011900338277324302,
+          "q9875": 0.01735233378008779
+        },
+        "wire_bytes_ratio_a_over_b": 1.0819836535752085,
+        "valid": true
+      },
+      "F8-O6": {
+        "role": "exploratoria",
+        "n_audio": 337,
+        "diff_mean": 0.16480681584621346,
+        "ci95": [
+          0.13524414666300746,
+          0.20357268374514292
+        ],
+        "p_two_sided": 0.0,
+        "excludes_zero": true,
+        "boot_quantiles": {
+          "q0125": 0.13224573006665866,
+          "q9875": 0.20946933175824745
+        },
+        "wire_bytes_ratio_a_over_b": 0.7801173434656503,
+        "valid": true
+      },
+      "R8-O6": {
+        "role": "exploratoria",
+        "n_audio": 337,
+        "diff_mean": -0.03080815204594965,
+        "ci95": [
+          -0.037679007499431885,
+          -0.02395524239718125
+        ],
+        "p_two_sided": 0.0,
+        "excludes_zero": true,
+        "boot_quantiles": {
+          "q0125": -0.03877070355068309,
+          "q9875": -0.02310446004746154
+        },
+        "wire_bytes_ratio_a_over_b": 0.8440742135003502,
+        "valid": true
+      }
+    },
+    "ge05": {
+      "U8-R8": {
+        "role": "secundaria",
+        "n_audio": 337,
+        "diff_mean": 0.025756618925736965,
+        "ci95": [
+          0.019135022784193097,
+          0.03299027587469491
+        ],
+        "p_two_sided": 0.0,
+        "excludes_zero": true,
+        "boot_quantiles": {
+          "q0125": 0.018328266678119532,
+          "q9875": 0.03412322907741498
+        },
+        "wire_bytes_ratio_a_over_b": 1.0,
+        "valid": true
+      },
+      "F8-R8": {
+        "role": "secundaria",
+        "n_audio": 337,
+        "diff_mean": 0.05104312468534312,
+        "ci95": [
+          0.03473837257014673,
+          0.07409996153965759
+        ],
+        "p_two_sided": 0.0,
+        "excludes_zero": true,
+        "boot_quantiles": {
+          "q0125": 0.03335984014737404,
+          "q9875": 0.08043495021745893
+        },
+        "wire_bytes_ratio_a_over_b": 0.9242283806189593,
+        "valid": true
+      },
+      "F8-T1P": {
+        "role": "secundaria",
+        "n_audio": 337,
+        "diff_mean": 0.09003368117727574,
+        "ci95": [
+          0.07250899820672088,
+          0.11373711548839392
+        ],
+        "p_two_sided": 0.0,
+        "excludes_zero": true,
+        "boot_quantiles": {
+          "q0125": 0.07151134519753687,
+          "q9875": 0.11701234026374686
+        },
+        "wire_bytes_ratio_a_over_b": 1.0,
+        "valid": true
+      },
+      "R8-T1P": {
+        "role": "secundaria",
+        "n_audio": 337,
+        "diff_mean": 0.03899055649193262,
+        "ci95": [
+          0.033891743135722865,
+          0.0449704325350286
+        ],
+        "p_two_sided": 0.0,
+        "excludes_zero": true,
+        "boot_quantiles": {
+          "q0125": 0.033269799700989006,
+          "q9875": 0.04579873299404449
+        },
+        "wire_bytes_ratio_a_over_b": 1.0819836535752085,
+        "valid": true
+      },
+      "F8-O6": {
+        "role": "exploratoria",
+        "n_audio": 337,
+        "diff_mean": 0.06344924839640667,
+        "ci95": [
+          0.0471044845571681,
+          0.08618165567713389
+        ],
+        "p_two_sided": 0.0,
+        "excludes_zero": true,
+        "boot_quantiles": {
+          "q0125": 0.045942310262442734,
+          "q9875": 0.09057044410770608
+        },
+        "wire_bytes_ratio_a_over_b": 0.7801173434656503,
+        "valid": true
+      },
+      "R8-O6": {
+        "role": "exploratoria",
+        "n_audio": 337,
+        "diff_mean": 0.012406123711063552,
+        "ci95": [
+          0.006233807131636255,
+          0.018331376538202333
+        ],
+        "p_two_sided": 0.0,
+        "excludes_zero": true,
+        "boot_quantiles": {
+          "q0125": 0.005362349204163829,
+          "q9875": 0.019233161536123047
+        },
+        "wire_bytes_ratio_a_over_b": 0.8440742135003502,
+        "valid": true
+      }
+    },
+    "ge10": {
+      "U8-R8": {
+        "role": "primaria",
+        "n_audio": 337,
+        "diff_mean": 0.026221312153614215,
+        "ci95": [
+          -0.032530385506476606,
+          0.07818661995716532
+        ],
+        "p_two_sided": 0.339,
+        "excludes_zero": false,
+        "boot_quantiles": {
+          "q0125": -0.039454892836613985,
+          "q9875": 0.08454150454588533
+        },
+        "wire_bytes_ratio_a_over_b": 1.0,
+        "valid": true
+      },
+      "F8-R8": {
+        "role": "secundaria",
+        "n_audio": 337,
+        "diff_mean": 0.07000131203456687,
+        "ci95": [
+          0.015069182787054755,
+          0.11632903712825157
+        ],
+        "p_two_sided": 0.009,
+        "excludes_zero": true,
+        "boot_quantiles": {
+          "q0125": 0.008992822032703808,
+          "q9875": 0.12322097017310188
+        },
+        "wire_bytes_ratio_a_over_b": 0.9242283806189593,
+        "valid": true
+      },
+      "F8-T1P": {
+        "role": "secundaria",
+        "n_audio": 337,
+        "diff_mean": 0.1864714683794859,
+        "ci95": [
+          0.15698007431629363,
+          0.22671635558788145
+        ],
+        "p_two_sided": 0.0,
+        "excludes_zero": true,
+        "boot_quantiles": {
+          "q0125": 0.15544856020465858,
+          "q9875": 0.23509788725498174
+        },
+        "wire_bytes_ratio_a_over_b": 1.0,
+        "valid": true
+      },
+      "R8-T1P": {
+        "role": "secundaria",
+        "n_audio": 337,
+        "diff_mean": 0.11647015634491899,
+        "ci95": [
+          0.07904408784556653,
+          0.16794738438095239
+        ],
+        "p_two_sided": 0.0,
+        "excludes_zero": true,
+        "boot_quantiles": {
+          "q0125": 0.07644471391505099,
+          "q9875": 0.17765214998653775
+        },
+        "wire_bytes_ratio_a_over_b": 1.0819836535752085,
+        "valid": true
+      },
+      "F8-O6": {
+        "role": "exploratoria",
+        "n_audio": 337,
+        "diff_mean": 0.11443907908487429,
+        "ci95": [
+          0.08010920923948413,
+          0.15423936239240957
+        ],
+        "p_two_sided": 0.0,
+        "excludes_zero": true,
+        "boot_quantiles": {
+          "q0125": 0.0767893239620133,
+          "q9875": 0.16048028319893723
+        },
+        "wire_bytes_ratio_a_over_b": 0.7801173434656503,
+        "valid": true
+      },
+      "R8-O6": {
+        "role": "exploratoria",
+        "n_audio": 337,
+        "diff_mean": 0.04443776705030742,
+        "ci95": [
+          0.0037609858705880835,
+          0.09735900886846541
+        ],
+        "p_two_sided": 0.03,
+        "excludes_zero": true,
+        "boot_quantiles": {
+          "q0125": -0.0007859948357322013,
+          "q9875": 0.11023524542750274
+        },
+        "wire_bytes_ratio_a_over_b": 0.8440742135003502,
+        "valid": true
+      }
+    }
+  },
+  "framing": "evaluación automática independiente de desarrollo sobre FLEURS es_419 test; solo WER en brazos fijos; sin política adaptativa ni intención; unidad de análisis el audio (sin identificador de hablante)"
+}

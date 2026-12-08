@@ -1,0 +1,350 @@
+{
+  "sample_id": "fleurs-01873",
+  "dataset": "fleurs",
+  "status": "ok",
+  "utc": "2026-10-15T15:16:51Z",
+  "files": {
+    "original": {
+      "file": "original.wav",
+      "sha256": "b8c85c3bb8cbd9045c3f3b77c66417c6f4a6f2e08c54674147daa25971bbf85a",
+      "samples": 253440,
+      "duration_seconds": 10.56,
+      "gates": {
+        "finite": true,
+        "non_empty": true,
+        "not_silent": true,
+        "duration_coherent": true
+      },
+      "gates_ok": true,
+      "rms_dbfs": -20.10987170945434,
+      "si_sdr_db_diagnostic": 233.92887980548008,
+      "note": "copia byte a byte del canónico",
+      "identical_to_canonical": true
+    },
+    "mimi_k1": {
+      "file": "mimi_k1.wav",
+      "sha256": "48b5f987cfe7ebe2855e76a29d0ae00e3064cc40bc0432af97674ff0fae08b10",
+      "samples": 253440,
+      "duration_seconds": 10.56,
+      "gates": {
+        "finite": true,
+        "non_empty": true,
+        "not_silent": true,
+        "duration_coherent": true
+      },
+      "gates_ok": true,
+      "rms_dbfs": -26.096422004592764,
+      "si_sdr_db_diagnostic": -47.246260902183785,
+      "note": "decodificado recortado a la longitud del original (se elimina la cola de relleno a múltiplo de frame)",
+      "decoded_samples_before_trim": 253440
+    },
+    "mimi_k2": {
+      "file": "mimi_k2.wav",
+      "sha256": "58c57b88659424404f473e4068843960f30331eb6cad6afabb626f8e9287ae92",
+      "samples": 253440,
+      "duration_seconds": 10.56,
+      "gates": {
+        "finite": true,
+        "non_empty": true,
+        "not_silent": true,
+        "duration_coherent": true
+      },
+      "gates_ok": true,
+      "rms_dbfs": -22.88160787760253,
+      "si_sdr_db_diagnostic": -14.486373069605683,
+      "note": "decodificado recortado a la longitud del original (se elimina la cola de relleno a múltiplo de frame)",
+      "decoded_samples_before_trim": 253440
+    },
+    "mimi_k4": {
+      "file": "mimi_k4.wav",
+      "sha256": "c5e05f1eefbc91773a763f5799e7edca2357a7ab7b53ce6ce3b1b813e4aacf70",
+      "samples": 253440,
+      "duration_seconds": 10.56,
+      "gates": {
+        "finite": true,
+        "non_empty": true,
+        "not_silent": true,
+        "duration_coherent": true
+      },
+      "gates_ok": true,
+      "rms_dbfs": -21.734220169095742,
+      "si_sdr_db_diagnostic": -2.1816871135987066,
+      "note": "decodificado recortado a la longitud del original (se elimina la cola de relleno a múltiplo de frame)",
+      "decoded_samples_before_trim": 253440
+    },
+    "mimi_k8": {
+      "file": "mimi_k8.wav",
+      "sha256": "dc5afce3f21054a9a46e3442721c774f40cad121bae61bc1a3bd8305a9d46674",
+      "samples": 253440,
+      "duration_seconds": 10.56,
+      "gates": {
+        "finite": true,
+        "non_empty": true,
+        "not_silent": true,
+        "duration_coherent": true
+      },
+      "gates_ok": true,
+      "rms_dbfs": -21.203198050351997,
+      "si_sdr_db_diagnostic": 1.7232112356850857,
+      "note": "decodificado recortado a la longitud del original (se elimina la cola de relleno a múltiplo de frame)",
+      "decoded_samples_before_trim": 253440
+    },
+    "opus_6k": {
+      "file": "opus_6k.wav",
+      "sha256": "02e111e56875ec915d9321993a5f18467d0cc4f03ae4a9c762a93ea112410306",
+      "samples": 253440,
+      "duration_seconds": 10.56,
+      "gates": {
+        "finite": true,
+        "non_empty": true,
+        "not_silent": true,
+        "duration_coherent": true
+      },
+      "gates_ok": true,
+      "rms_dbfs": -21.654717349725324,
+      "si_sdr_db_diagnostic": -23.515253193797143,
+      "note": "salida del decodificador Opus (sin compensar el retardo algorítmico del códec)"
+    },
+    "opus_12k": {
+      "file": "opus_12k.wav",
+      "sha256": "9ad5c84abf323767a43505ba8d707ed0b51ae0499ca9b5736145da8353b159a4",
+      "samples": 253440,
+      "duration_seconds": 10.56,
+      "gates": {
+        "finite": true,
+        "non_empty": true,
+        "not_silent": true,
+        "duration_coherent": true
+      },
+      "gates_ok": true,
+      "rms_dbfs": -20.55143855877502,
+      "si_sdr_db_diagnostic": -22.896567944003607,
+      "note": "salida del decodificador Opus (sin compensar el retardo algorítmico del códec)"
+    },
+    "opus_24k": {
+      "file": "opus_24k.wav",
+      "sha256": "4715713bc64cfc14c6e201a989291e78c7e29e538c32aa312bacacfdd277086b",
+      "samples": 253440,
+      "duration_seconds": 10.56,
+      "gates": {
+        "finite": true,
+        "non_empty": true,
+        "not_silent": true,
+        "duration_coherent": true
+      },
+      "gates_ok": true,
+      "rms_dbfs": -20.242636175254646,
+      "si_sdr_db_diagnostic": -22.927709943960423,
+      "note": "salida del decodificador Opus (sin compensar el retardo algorítmico del códec)"
+    }
+  },
+  "errors": [],
+  "duration_seconds": 10.56,
+  "mimi": {
+    "streaming_state_before_encode": {
+      "api": "StreamingModule.is_streaming/_streaming_state; _stop_streaming() si hubiera estado",
+      "streaming_modules_before": [],
+      "streaming_modules_after": [],
+      "stateless": true
+    },
+    "encode_seconds": 0.015657542999974794,
+    "codes8": {
+      "shape": [
+        1,
+        8,
+        132
+      ],
+      "dtype": "torch.int64",
+      "min_index": 3,
+      "max_index": 2047,
+      "frames": 132,
+      "token_count": 1056,
+      "sha256": "98688b6942e843c5136f8720bc6e41fe228a552d01d98cd18254c4831ec80772"
+    },
+    "codes8_file": "variants/fleurs-01873/mimi_codes8.npy",
+    "codes8_file_sha256": "5334608c7c64d4f665631ee62febd1d31f9bff563aab1e70f82279f864638972",
+    "expected_frames": 132,
+    "frames_match_expected": true,
+    "per_k": {
+      "mimi_k1": {
+        "codebooks": 1,
+        "tokens": {
+          "shape": [
+            1,
+            1,
+            132
+          ],
+          "dtype": "torch.int64",
+          "min_index": 3,
+          "max_index": 2044,
+          "frames": 132,
+          "token_count": 132,
+          "sha256": "c571a640424ef5dc407375891bb85455f15e64ba0a1d7807f676cb9000479c8e"
+        },
+        "raw_token_rate_bps": 137.5,
+        "rate_label": "tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión",
+        "decode_seconds": 0.01967856099997789,
+        "rtf_file_level_encode8_plus_decode": 0.003346221969692489
+      },
+      "mimi_k2": {
+        "codebooks": 2,
+        "tokens": {
+          "shape": [
+            1,
+            2,
+            132
+          ],
+          "dtype": "torch.int64",
+          "min_index": 3,
+          "max_index": 2044,
+          "frames": 132,
+          "token_count": 264,
+          "sha256": "086c105b13472ca1deb693c73c9a802e2ce64771c2a837cab9a74e7b9dd81b88"
+        },
+        "raw_token_rate_bps": 275.0,
+        "rate_label": "tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión",
+        "decode_seconds": 0.019807663999927172,
+        "rtf_file_level_encode8_plus_decode": 0.0033584476325664737
+      },
+      "mimi_k4": {
+        "codebooks": 4,
+        "tokens": {
+          "shape": [
+            1,
+            4,
+            132
+          ],
+          "dtype": "torch.int64",
+          "min_index": 3,
+          "max_index": 2044,
+          "frames": 132,
+          "token_count": 528,
+          "sha256": "3d421136b6823e8dae4dbc70af4114c5dad2f16b14e1ccb5f1ba9d41012793a5"
+        },
+        "raw_token_rate_bps": 550.0,
+        "rate_label": "tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión",
+        "decode_seconds": 0.01987632600003053,
+        "rtf_file_level_encode8_plus_decode": 0.003364949715909595
+      },
+      "mimi_k8": {
+        "codebooks": 8,
+        "tokens": {
+          "shape": [
+            1,
+            8,
+            132
+          ],
+          "dtype": "torch.int64",
+          "min_index": 3,
+          "max_index": 2047,
+          "frames": 132,
+          "token_count": 1056,
+          "sha256": "98688b6942e843c5136f8720bc6e41fe228a552d01d98cd18254c4831ec80772"
+        },
+        "raw_token_rate_bps": 1100.0,
+        "rate_label": "tasa teórica bruta de tokens MIMI (12,5 Hz × 11 bit × K); no es bitrate efectivo de transmisión",
+        "decode_seconds": 0.020080640000060157,
+        "rtf_file_level_encode8_plus_decode": 0.0033842976325790673
+      }
+    }
+  },
+  "opus": {
+    "opus_6k": {
+      "bitrate_requested_bps": 6000,
+      "rate_label_requested": "bitrate CBR solicitado a libopus (payload; sin cabeceras RTP/UDP/IP)",
+      "frame_ms": 20,
+      "packets": 528,
+      "payload_bytes_total": 7920,
+      "payload_bytes_per_packet": {
+        "min": 15,
+        "max": 15,
+        "mean": 15.0
+      },
+      "padded_duration_seconds": 10.56,
+      "payload_bps_measured": 6000.0,
+      "rate_label_measured": "bitrate de payload Opus medido (bytes de paquetes × 8 / duración rellenada); sin cabeceras",
+      "toc_first_packet": {
+        "config": 1,
+        "mode": "SILK",
+        "bandwidth": "NB",
+        "frame_duration_ms": 20.0,
+        "stereo": false,
+        "frame_count_code": 3
+      },
+      "encode_seconds": 0.1871067030000404,
+      "decode_seconds": 0.008148168999923655,
+      "rtf_file_level": 0.01849004469696629,
+      "settings": {
+        "application": "VOIP (2048)",
+        "vbr": 0,
+        "complexity": 10,
+        "losses": "none"
+      }
+    },
+    "opus_12k": {
+      "bitrate_requested_bps": 12000,
+      "rate_label_requested": "bitrate CBR solicitado a libopus (payload; sin cabeceras RTP/UDP/IP)",
+      "frame_ms": 20,
+      "packets": 528,
+      "payload_bytes_total": 15840,
+      "payload_bytes_per_packet": {
+        "min": 30,
+        "max": 30,
+        "mean": 30.0
+      },
+      "padded_duration_seconds": 10.56,
+      "payload_bps_measured": 12000.0,
+      "rate_label_measured": "bitrate de payload Opus medido (bytes de paquetes × 8 / duración rellenada); sin cabeceras",
+      "toc_first_packet": {
+        "config": 9,
+        "mode": "SILK",
+        "bandwidth": "WB",
+        "frame_duration_ms": 20.0,
+        "stereo": false,
+        "frame_count_code": 3
+      },
+      "encode_seconds": 0.31496860699996887,
+      "decode_seconds": 0.01132972699997481,
+      "rtf_file_level": 0.030899463446964363,
+      "settings": {
+        "application": "VOIP (2048)",
+        "vbr": 0,
+        "complexity": 10,
+        "losses": "none"
+      }
+    },
+    "opus_24k": {
+      "bitrate_requested_bps": 24000,
+      "rate_label_requested": "bitrate CBR solicitado a libopus (payload; sin cabeceras RTP/UDP/IP)",
+      "frame_ms": 20,
+      "packets": 528,
+      "payload_bytes_total": 31680,
+      "payload_bytes_per_packet": {
+        "min": 60,
+        "max": 60,
+        "mean": 60.0
+      },
+      "padded_duration_seconds": 10.56,
+      "payload_bps_measured": 24000.0,
+      "rate_label_measured": "bitrate de payload Opus medido (bytes de paquetes × 8 / duración rellenada); sin cabeceras",
+      "toc_first_packet": {
+        "config": 13,
+        "mode": "Hybrid",
+        "bandwidth": "SWB",
+        "frame_duration_ms": 20.0,
+        "stereo": false,
+        "frame_count_code": 0
+      },
+      "encode_seconds": 0.32826337199992395,
+      "decode_seconds": 0.012808882999934212,
+      "rtf_file_level": 0.03229850899619869,
+      "settings": {
+        "application": "VOIP (2048)",
+        "vbr": 0,
+        "complexity": 10,
+        "losses": "none"
+      }
+    }
+  },
+  "gates_ok_all": true
+}

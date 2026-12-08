@@ -1,0 +1,99 @@
+{
+  "kind": "phase2c-inventory",
+  "step": "L1 · inventario de entradas, configuración e instrucciones locales",
+  "created_utc": "2026-09-04T15:54:33Z",
+  "root": "C:\\Users\\Javier Espejo\\Downloads\\VoiceExp\\largesc-mimi-lab",
+  "plan": {
+    "path": "C:\\Users\\Javier Espejo\\Documents\\Codex\\2026-09-03\\realtime-voice-chat\\outputs\\planes-voiceexp\\02_PLAN_2C_PROTECCION.md",
+    "version": "1.2",
+    "sha256": "e619be1ed074d146d410f4f22bb25e1e199fb1e1a15f4134ceb770f311534611",
+    "treated_as": "especificación congelada"
+  },
+  "local_instructions": {
+    "CLAUDE.md / AGENTS.md en el repositorio": "no existen; las instrucciones operativas vienen del encargo y de la memoria del proyecto",
+    "pytest.ini": {
+      "pythonpath": "src",
+      "testpaths": "tests",
+      "addopts": "--basetemp=.pytest-tmp (se sustituye por --basetemp en $TEMP para no escribir en el repositorio)"
+    },
+    "python": "../voice-manifold-explorer/.venv/Scripts/python.exe (3.11.15, numpy 2.3.5)"
+  },
+  "inputs_read": {
+    "reports": [
+      "work/claude-runs/phase2b-lite-loss-resilience.md",
+      "work/phase2-results/phase2b-lite-20260902T2150Z/plan/plan.json",
+      "work/phase2-results/phase2b-lite-20260902T2150Z/plan/masks.jsonl",
+      "work/phase2-results/phase2b-lite-20260902T2150Z/eval/by_condition_arm.csv",
+      "work/phase2-results/phase2b-lite-20260902T2150Z/run/generation_report.json",
+      "work/phase2-results/phase2b-lite-20260902T2150Z/run/SHA256SUMS",
+      "src/largesc_mimi_lab/phase2b.py",
+      "src/largesc_mimi_lab/phase2.py",
+      "tests/test_phase2b.py"
+    ],
+    "not_read_because_out_of_scope": [
+      "WAV completos de 2B-Lite (solo en S3; dependencia registrada, no descargada)",
+      "estado real de la VM (no se comprueba: el encargo prohíbe tocarla)",
+      "corpus privado"
+    ]
+  },
+  "masks_inventory": {
+    "lines": 1300,
+    "samples": 100,
+    "conditions": [
+      "clean",
+      "ge05",
+      "ge10",
+      "iid05",
+      "iid10"
+    ],
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "lossy_realizations": 12,
+    "by_dataset": {
+      "fleurs": 30,
+      "minds14": 70
+    },
+    "n_slots": {
+      "min": 19,
+      "max": 125
+    },
+    "sha256": "48e1c066f173efce183acfca0e35366da69c92bb7ed5ca4493b9ea548e881104",
+    "matches_plan_json": true
+  },
+  "existing_phase2c": "no existía ninguna Fase 2C previa: work/phase2c-prep/ y src/largesc_mimi_lab/phase2c.py se crean en esta tarea",
+  "differences_vs_reports": [
+    {
+      "topic": "coste de la protección",
+      "report_says": "informe 2B-Lite §4.3: repetir el tier 1 costaría ≈6 B por slot (≈+17 % app, ≈+4 % red)",
+      "actual": "12 B por portador (6 de cabecera de redundancia + 6 de datos) más un cierre de 16 B: +32,7 % app y +7,9 % red sobre K=8 en MInDS",
+      "why": "la estimación contaba solo la unidad de payload, sin señalización en bytes reales ni paquete de cierre; el plan §7 ya lo advertía"
+    },
+    {
+      "topic": "número de brazos que necesitan audio nuevo",
+      "report_says": "2B-Lite generó 7 WAV por audio y realización (k2, k4, k8, k8wp, opus 6/12/24); la adaptativa se deriva de los WAV por etapa",
+      "actual": "2C necesita 7 variantes nuevas por audio y realización solo en MInDS (R K2/K4/K8, X K2/K4/K8, U8) y 3 en FLEURS",
+      "why": "la política adaptativa protegida necesita el audio de cada etapa con la protección aplicada"
+    },
+    {
+      "topic": "cifras redondeadas del informe",
+      "report_says": "0,845 en IID10 y 0,881 en GE10 como referencias orientativas",
+      "actual": "coinciden con las medias exactas recalculadas desde eval/by_condition_arm.csv (0,8452380952380952 y 0,880952380952381)",
+      "why": "sin discrepancia; se usan los valores exactos como constantes de cálculo"
+    },
+    {
+      "topic": "extensión de las máscaras al cierre",
+      "report_says": "no contempla cierres posteriores al enunciado",
+      "actual": "la continuación determinista del generador base a n_slots+1 franjas conserva el prefijo en 1300/1300 realizaciones, así que el cierre tiene evento de pérdida definido sin tocar las máscaras congeladas",
+      "why": "requisito del plan §6"
+    },
+    {
+      "topic": "WAV de 2B-Lite",
+      "report_says": "almacenados solo en S3 (2,95 GB)",
+      "actual": "no se descargan; run/SHA256SUMS conserva localmente los 9 000 hashes, suficiente para probar identidad regenerando en la VM",
+      "why": "el encargo prohíbe S3 y la VM"
+    }
+  ]
+}

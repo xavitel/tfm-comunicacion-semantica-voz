@@ -1,0 +1,34 @@
+=== A · integridad de los arboles historicos (sha256sum -c de sus propios sellos)
+phase1-20260902T1630Z: ok=1700 not_ok=2
+./logs/step90-package.out: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+phase2a-20260902T1900Z: ok=178 not_ok=2
+./logs/p2-step10-validation.out: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+phase2b-lite-20260902T2150Z: ok=9075 not_ok=3
+./logs/p2bl-step10.err: FAILED
+./logs/p2bl-step10.out: FAILED
+sha256sum: WARNING: 2 computed checksums did NOT match
+phase2c-20260904T1735Z: ok=9761 not_ok=2
+./logs/p2c-step20.out: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+=== B · cobertura y calidad del ASR large-v3
+{
+  "total": {
+    "rows": 22113,
+    "expected_rows": 22113,
+    "complete": true
+  },
+  "verdict": "OK",
+  "issues": []
+}
+  p1_validation    rows=   255/255    err=0 empty=0 det=85/85
+  p1_campaign      rows=  2400/2400   err=0 empty=0 det=800/800
+  p2a_validation   rows=  1020/1020   err=0 empty=0 det=340/340
+  p2a_private      rows=   384/384    err=0 empty=3 det=128/128
+  p2b_lossy        rows=  8400/8400   err=0 empty=2 det=0/0
+  p2c_diagnostic   rows=  1200/1200   err=0 empty=0 det=0/0
+  p2c_main         rows=  8400/8400   err=0 empty=0 det=0/0
+  p2b_spot         rows=    30/30     err=0 empty=0 det=10/10
+  p2c_spot         rows=    24/24     err=0 empty=0 det=8/8
+=== VERIFY_90_DONE

@@ -1,0 +1,33 @@
+EXIT=0
+=== OUT (tail) ===
+=== generate variants (17:15:29) ===
+{
+  "status": "passed",
+  "counts": {
+    "samples": 100,
+    "ok": 100,
+    "failed": 0,
+    "asr_jobs": 800,
+    "truncation_checks": 8
+  },
+  "truncation_checks": {
+    "checked": 8,
+    "all_equal": 8,
+    "failures": [],
+    "ok": true
+  },
+  "errors": []
+}
+exit=0
+=== resumen ===
+status passed counts {'samples': 100, 'ok': 100, 'failed': 0, 'asr_jobs': 800, 'truncation_checks': 8} truncation {'checked': 8, 'all_equal': 8, 'failures': [], 'ok': True}
+model {'frame_rate': 12.5, 'sample_rate': 24000, 'frame_size': 1920, 'cardinality': 2048, 'bits_per_token': 11.0, 'num_codebooks_active': 8, 'total_codebooks': 32, 'quantizer_class': 'SplitResidualVectorQuantizer', 'n_q_semantic': 1, 'rvq_rest_n_q': 7, 'is_streaming': False}
+libopus libopus 1.3.1
+warmup_s 3.1175576850000652
+errors []
+360M	/root/voiceexp-phase1/phase1-20260902T1630Z/variants
+102
+DONE
+
+=== ERR (tail) ===
+

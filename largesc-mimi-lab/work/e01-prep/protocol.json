@@ -1,0 +1,134 @@
+{
+  "kind": "e01-protocol",
+  "protocol_id": "e01-fleurs-es419-test-v1",
+  "status": "FROZEN · congelado antes de descargar audio de test y de generar máscaras",
+  "frozen_utc": "2026-10-11T18:44:12Z",
+  "approved_by": "Javier Espejo Garrido (11/10/2026), protocolo de gestion/EXPERIMENTOS.md del TFM aprobado tal cual",
+  "question": {
+    "primary": "Sobre audio nunca usado en el desarrollo, ¿proteger solo el tier 1 (capas 1-2) con repetición diferida (R8) reduce la WER frente a la misma redundancia repartida de forma uniforme (U8), a igual tráfico y plazo?",
+    "secondary": "¿Cuánto recupera R8 frente a K=8 sin protección (F8) y dónde queda MIMI respecto a Opus 6 kbit/s?",
+    "out_of_scope": "política adaptativa e intención (FLEURS no tiene tarea de intención): quedan como evidencia de desarrollo de 2A-2C"
+  },
+  "corpus": {
+    "repo_id": "google/fleurs",
+    "revision": "437d9e667fa3a2a08a1957f810bf2c3b5050d221",
+    "config": "es_419",
+    "split": "test",
+    "shard": "es_419/test-00000-of-00001.parquet",
+    "shard_sha256": "f1e8b7f6eecb91d16b79d91bc1838d8b0e5ebc0b37b317e2b58eb8694c64d3c0",
+    "shard_size_bytes": 703040007,
+    "rows": 908,
+    "sentences": 350,
+    "sentence_id_range": [
+      1660,
+      2009
+    ],
+    "metadata_source": "API del Hub (árbol de la revisión) y datasets-server de Hugging Face, consulta del 11/10/2026; sin descargar audio",
+    "independence": "FLEURS reparte las frases en train/dev/test (1509/150/350) y separa los hablantes de test de los de train y dev (Conneau et al., 2022, sec. 2.1). Ninguna fase previa descargó test; las frases FLEURS usadas (fase 1 y 2H-0) son 1520-1659, todas de validation (precomprobación del 11/10 con los manifiestos de exclusión: 0 coincidencias en 1660-2009)",
+    "limits": [
+      "sin identificador de hablante: varias frases pueden ser de la misma persona; la unidad de análisis es el audio",
+      "se desconoce si Whisper vio FLEURS en su entrenamiento: afecta por igual a todos los brazos y ya afectaba a los 30 audios de desarrollo"
+    ]
+  },
+  "selection": {
+    "seed": 20261011,
+    "qc": "controles de fase 1 (phase1.QC_THRESHOLDS; duración 1,5-20 s; proporción de habla solo si la política de fiabilidad la aplica)",
+    "rule": "una grabación por frase: la primera que pasa el QC en el orden stable_key(seed, 'fleurs-e01', sentence_id, uid); todas las frases elegibles; una frase con cualquier coincidencia con lo usado antes (sentence_id, uid, hash de audio o texto normalizado) se excluye entera",
+    "size": "lo fija la regla (previsiblemente cerca de 350); no se amplía ni recorta a la vista de resultados; se informan excluidas y reparto por sexo",
+    "exclusion_manifests": {
+      "work/phase1-results/phase1-20260902T1630Z/run/corpus/corpus_manifest.jsonl": "4fdb85967ee8d30c43c3daf29bca3bb15c0fddda78607b8b61aee7006c4ff96f",
+      "work/phase1-results/phase1-20260902T1630Z/run/corpus/split_manifest.json": "e25a04454ff0c6fa72e1dfd6b1bc8ae8f8884a07791a049e94247a4d8dfc3f5e",
+      "work/phase2h0-prep/selection_manifest.csv": "8a48d8463f3f334cb15a2466d387b3970d539d3ae7ab975e634b3d542d634dfa",
+      "work/phase2h0-prep/reserve_2h1.csv": "7c26cf114982065c8e490f69e52b50dbdc6716325209734a55e74bfc68dd70bb",
+      "work/phase2h0-prep/training_material.csv": "0dff0d4562470e5eaee8df0a144ec10360b378f12f1e7dad899af09da3708e3d"
+    }
+  },
+  "arms": {
+    "F8": "MIMI K=8 sin protección (phase2b-generate-lossy, brazo k8; contenedor v3 para la contabilidad)",
+    "R8": "K=8 con repetición diferida del tier 1 (phase2c-generate main, r8)",
+    "U8": "K=8 con control uniforme de bytes y calendario idénticos (u8)",
+    "T1P": "diagnóstico: tier 1 nunca perdido (phase2c-generate diagnostic, t1p)",
+    "O6": "Opus CBR 6 kbit/s, 20 ms, VoIP, complejidad 10, sin FEC, PLC nativo; slot de 160 ms en dos paquetes de 80 ms (opus_6k)",
+    "K2_K4": "descriptivos: K=2 y K=4 fijos (k2, k4)",
+    "clean_references": "original, MIMI K=8 y Opus 6k sin pérdidas (variantes de fase 1), descriptivos",
+    "excluded": "A0, AR, AX (sin tarea de intención en FLEURS), X8 (descartada en 2C); k8wp y Opus 12/24k se generan por los scripts existentes pero no se transcriben ni analizan",
+    "receiver_timing": "receptor causal v3, plazo 320 ms (phase2c.TIMING_MAIN)"
+  },
+  "losses": {
+    "conditions": [
+      "iid05",
+      "iid10",
+      "ge05",
+      "ge10"
+    ],
+    "model": "phase2b.LOSS_CONDITIONS (IID; Gilbert simple, ráfaga media 2 slots, r=0,5); un flujo por tier, el del tier 1 común con Opus",
+    "seeds": [
+      101,
+      102,
+      103
+    ],
+    "generation": "scripts/e01-plan.py una sola vez, antes de cualquier decodificación con pérdidas; hash en plan.json"
+  },
+  "receiver": {
+    "asr": "faster-whisper large-v3-turbo, configuración de phase1-asr.py (language es, beam 5, temperatura 0)",
+    "repetitions": 1,
+    "determinism_spot": "24 trabajos (e01.spot_jobs) con 3 repeticiones; deben ser idénticos y coincidir con la pasada principal",
+    "normalization": "phase1-es-v1"
+  },
+  "metrics": {
+    "primary": "WER por audio (referencia humana de FLEURS)",
+    "secondary": [
+      "CER",
+      "huecos residuales del tier 1 por audio",
+      "bytes de aplicación y de red por audio (v3; +40 B por paquete IPv4/UDP/RTP)"
+    ],
+    "not_compared": "espera: brazos fijos y R8 recupera en un slot por construcción"
+  },
+  "hypotheses": {
+    "H1_primary": "media por audio de WER(U8) − WER(R8) > 0, juzgada por separado en iid10 y ge10 (criterio UEP de 2C aplicado a la WER; D12, sin márgenes nuevos)",
+    "secondary": [
+      "F8 − R8 en las cuatro condiciones",
+      "U8 − R8 en iid05 y ge05",
+      "F8 − T1P y R8 − T1P como cota"
+    ],
+    "exploratory": "F8 − O6 y R8 − O6, sin dirección y con la razón de bytes de red; no se afirma no inferioridad (sin margen)",
+    "development_reference": "2C, 30 audios de validation: R8 − U8 en WER −0,092 [−0,120; −0,067] en iid10 y −0,116 [−0,273; −0,030] en ge10; no se reutiliza como evidencia"
+  },
+  "analysis": {
+    "unit": "audio; diferencia por audio promediando las tres semillas presentes en ambos brazos",
+    "bootstrap": "2000 réplicas por audio; generador por contraste np.random.default_rng(int(stable_key(20261012, cond, a, b)[:16], 16)); IC percentil 95 %",
+    "p_value": "bilateral del bootstrap: min(1, 2·min(P(b ≤ 0), P(b ≥ 0)))",
+    "multiplicity": "Holm sobre H1 en iid10 y ge10; el resto descriptivo con IC",
+    "verdict": "confirmada si la media favorece a R8 y la p de Holm < 0,05; desfavorable si favorece a U8 con p de Holm < 0,05; en otro caso inconclusa (no indica equivalencia)",
+    "script": "scripts/e01-evaluate.py, una sola ejecución; comprueba este protocolo y los hashes de code_sha256 antes de calcular",
+    "reporting": "todos los resultados, también nulos y desfavorables; tabla por condición y brazo, contrastes y puertas"
+  },
+  "validity_gates": [
+    "G0 de 2B-Lite: canal limpio de la ruta con pérdidas idéntico bit a bit a las variantes de fase 1 (K=2/4/8 y Opus)",
+    "identidades de 2C: esquemas protegidos en canal limpio = K=8 de fase 1 (hash PCM16); F8 vía receptor v3 = WAV de la ruta sin protección",
+    "R8 y U8 con bytes, paquetes y calendario idénticos por audio y realización",
+    "cobertura completa de los trabajos ASR esperados",
+    "determinismo del ASR en la muestra"
+  ],
+  "stop_and_rerun_rule": "un fallo técnico invalida el brazo afectado y se informa; solo se repite la ejecución por fallo técnico documentado, nunca por el resultado; las máscaras y la selección no se regeneran",
+  "cost_estimate": "≈ 350 × 12 realizaciones × 7 brazos transcritos ≈ 29 400 WAV más 1 050 limpios; 3-6 h de VM L4 (≈ 3-7 USD), extrapolado de 2B-Lite y 2C; estimación, no medida",
+  "execution": "la lanza Javier en la VM siguiendo RUNBOOK.md; ningún encargo de redacción arranca recursos de pago",
+  "code_sha256": {
+    "src/largesc_mimi_lab/e01.py": "6acab6eb140a56e39542682efcaacfc807405c3f6f5d64fe369e606d523b9f43",
+    "scripts/e01-prepare-corpus.py": "f01d94f8ee2484ab81945861abe1ade5c6f82f786bb820d4ca274e9d98914bf3",
+    "scripts/e01-plan.py": "c9d7951935297efd822d32c886609461fda8405114c127128f2f056ba4e7fe74",
+    "scripts/e01-jobs.py": "2b1658eb3fced528bba1087291a792f49298d62f310b7146e48489ce847e512a",
+    "scripts/e01-evaluate.py": "8e91ec0216a161282d2eccbf18e7f551fbe0466f2eca69a063096c4cb345de38",
+    "tests/test_e01.py": "e9a7a22be37cdafaefef21dee8c95e5b24a34e2537fad9421cfab5542d6c9187",
+    "tests/test_e01_scripts.py": "db19800bf354e3df683ed53c6f4ec251f8d21d9e46f61f7054007f8a6c7685c2",
+    "src/largesc_mimi_lab/phase1.py": "2ac03caf2d78943cd065eb39ac5dfe8a8b69505966f2674b2088764ba41d810d",
+    "src/largesc_mimi_lab/phase2b.py": "8b9e2fb23dce20e13967b46dd5446ee0c148b21399dcb67fd833e82c2567bea1",
+    "src/largesc_mimi_lab/phase2c.py": "af079010500340bcf224c2be13f5a6828cbb73070660815e5e86ee9b6ca5306d",
+    "src/largesc_mimi_lab/opus.py": "3198003329d492d38d02e32d104d5e8577022397252faf16abe3d9c24fba0282",
+    "scripts/phase1-prepare-corpus.py": "f835bdc1e0d2bf8323f92fba156986be4eebf38107949e586ff6e9d23a681c21",
+    "scripts/phase1-generate-variants.py": "88e0690021da9ef4b3c14e7a6f819be1f0e9303a998c56d30bebb310e3c94ab1",
+    "scripts/phase1-asr.py": "f40145defd5b33f9cae3e2ec20b97cd9d7f741b07bbf23b744ad74b9db8f021f",
+    "scripts/phase2b-generate-lossy.py": "a4e24a8e597a88e270bc021f0dd76620eb469c9660ffa4a5c6de67f9491e5559",
+    "scripts/phase2c-generate.py": "dec77f428485ec653332b5835910e858e5ab98b8b76cc74cf39ba3e0a8515803"
+  }
+}

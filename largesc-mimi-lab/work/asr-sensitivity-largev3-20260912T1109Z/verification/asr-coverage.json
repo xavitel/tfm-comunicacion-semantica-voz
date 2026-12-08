@@ -1,0 +1,231 @@
+{
+  "kind": "asr-sensitivity-verification",
+  "blocks": {
+    "p1_validation": {
+      "present": true,
+      "rows": 255,
+      "unique_pairs": 255,
+      "expected_rows": 255,
+      "complete": true,
+      "reps_seen": [
+        1,
+        2,
+        3
+      ],
+      "jobs": 85,
+      "errors": 0,
+      "empty_text": 0,
+      "models": [
+        "large-v3"
+      ],
+      "language_counts": {
+        "es": 255
+      },
+      "determinism": {
+        "jobs_with_multiple_reps": 85,
+        "identical_across_reps": 85
+      }
+    },
+    "p1_campaign": {
+      "present": true,
+      "rows": 2400,
+      "unique_pairs": 2400,
+      "expected_rows": 2400,
+      "complete": true,
+      "reps_seen": [
+        1,
+        2,
+        3
+      ],
+      "jobs": 800,
+      "errors": 0,
+      "empty_text": 0,
+      "models": [
+        "large-v3"
+      ],
+      "language_counts": {
+        "es": 2400
+      },
+      "determinism": {
+        "jobs_with_multiple_reps": 800,
+        "identical_across_reps": 800
+      }
+    },
+    "p2a_validation": {
+      "present": true,
+      "rows": 1020,
+      "unique_pairs": 1020,
+      "expected_rows": 1020,
+      "complete": true,
+      "reps_seen": [
+        1,
+        2,
+        3
+      ],
+      "jobs": 340,
+      "errors": 0,
+      "empty_text": 0,
+      "models": [
+        "large-v3"
+      ],
+      "language_counts": {
+        "es": 1020
+      },
+      "determinism": {
+        "jobs_with_multiple_reps": 340,
+        "identical_across_reps": 340
+      }
+    },
+    "p2a_private": {
+      "present": true,
+      "rows": 384,
+      "unique_pairs": 384,
+      "expected_rows": 384,
+      "complete": true,
+      "reps_seen": [
+        1,
+        2,
+        3
+      ],
+      "jobs": 128,
+      "errors": 0,
+      "empty_text": 3,
+      "models": [
+        "large-v3"
+      ],
+      "language_counts": {
+        "es": 384
+      },
+      "determinism": {
+        "jobs_with_multiple_reps": 128,
+        "identical_across_reps": 128
+      }
+    },
+    "p2b_lossy": {
+      "present": true,
+      "rows": 8400,
+      "unique_pairs": 8400,
+      "expected_rows": 8400,
+      "complete": true,
+      "reps_seen": [
+        1
+      ],
+      "jobs": 8400,
+      "errors": 0,
+      "empty_text": 2,
+      "models": [
+        "large-v3"
+      ],
+      "language_counts": {
+        "es": 8400
+      },
+      "determinism": {
+        "jobs_with_multiple_reps": 0,
+        "identical_across_reps": 0
+      }
+    },
+    "p2c_diagnostic": {
+      "present": true,
+      "rows": 1200,
+      "unique_pairs": 1200,
+      "expected_rows": 1200,
+      "complete": true,
+      "reps_seen": [
+        1
+      ],
+      "jobs": 1200,
+      "errors": 0,
+      "empty_text": 0,
+      "models": [
+        "large-v3"
+      ],
+      "language_counts": {
+        "es": 1200
+      },
+      "determinism": {
+        "jobs_with_multiple_reps": 0,
+        "identical_across_reps": 0
+      }
+    },
+    "p2c_main": {
+      "present": true,
+      "rows": 8400,
+      "unique_pairs": 8400,
+      "expected_rows": 8400,
+      "complete": true,
+      "reps_seen": [
+        1
+      ],
+      "jobs": 8400,
+      "errors": 0,
+      "empty_text": 0,
+      "models": [
+        "large-v3"
+      ],
+      "language_counts": {
+        "es": 8400
+      },
+      "determinism": {
+        "jobs_with_multiple_reps": 0,
+        "identical_across_reps": 0
+      }
+    },
+    "p2b_spot": {
+      "present": true,
+      "rows": 30,
+      "unique_pairs": 30,
+      "expected_rows": 30,
+      "complete": true,
+      "reps_seen": [
+        1,
+        2,
+        3
+      ],
+      "jobs": 10,
+      "errors": 0,
+      "empty_text": 0,
+      "models": [
+        "large-v3"
+      ],
+      "language_counts": {
+        "es": 30
+      },
+      "determinism": {
+        "jobs_with_multiple_reps": 10,
+        "identical_across_reps": 10
+      }
+    },
+    "p2c_spot": {
+      "present": true,
+      "rows": 24,
+      "unique_pairs": 24,
+      "expected_rows": 24,
+      "complete": true,
+      "reps_seen": [
+        1,
+        2,
+        3
+      ],
+      "jobs": 8,
+      "errors": 0,
+      "empty_text": 0,
+      "models": [
+        "large-v3"
+      ],
+      "language_counts": {
+        "es": 24
+      },
+      "determinism": {
+        "jobs_with_multiple_reps": 8,
+        "identical_across_reps": 8
+      }
+    }
+  },
+  "issues": [],
+  "total": {
+    "rows": 22113,
+    "expected_rows": 22113,
+    "complete": true
+  },
+  "verdict": "OK"
+}

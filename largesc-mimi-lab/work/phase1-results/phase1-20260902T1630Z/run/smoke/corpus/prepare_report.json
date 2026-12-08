@@ -1,0 +1,262 @@
+{
+  "kind": "phase1-corpus-preparation",
+  "title": "Benchmark de preservación lingüística y semántica en canal limpio (Fase 1)",
+  "scope_note": "Evaluación orientada a tarea de cuánta información lingüística y de intención queda disponible en distintos puntos de la representación jerárquica de MIMI, con Opus CBR como control clásico y canal limpio. No constituye por sí sola un sistema completo de comunicación semántica.",
+  "started_utc": "2026-09-02T16:59:27Z",
+  "config": {
+    "run_dir": "/root/voiceexp-phase1/phase1-20260902T1630Z/smoke",
+    "hf_cache_dir": "/root/voiceexp-phase1/hf-datasets-cache",
+    "seed": 20260902,
+    "fleurs_per_gender": 1,
+    "minds_per_class": 1,
+    "minds_validation_per_class": 1,
+    "minds_classes": [
+      "abroad",
+      "balance"
+    ],
+    "smoke": true,
+    "fleurs_shard_path": null,
+    "minds_shard_path": null,
+    "speech_ratio_max_reject_fraction": 0.3
+  },
+  "environment": {
+    "python": "3.11.15",
+    "executable": "/root/voiceexp-phase1/envs/venv-aux/bin/python",
+    "platform": "Linux-6.8.0-1061-aws-x86_64-with-glibc2.35",
+    "sys_path": [
+      "/root/voiceexp-phase1/phase1-20260902T1630Z/code/src",
+      "/root/voiceexp-phase1/phase1-20260902T1630Z/code/scripts",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python311.zip",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11",
+      "/root/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/lib/python3.11/lib-dynload",
+      "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages"
+    ],
+    "env": {
+      "PYTHONPATH": null,
+      "HF_HUB_OFFLINE": "0",
+      "TRANSFORMERS_OFFLINE": "0",
+      "LD_LIBRARY_PATH": null,
+      "CUDA_VISIBLE_DEVICES": null,
+      "VIRTUAL_ENV": null
+    },
+    "modules": {
+      "numpy": {
+        "version": "2.2.6",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/numpy"
+      },
+      "soundfile": {
+        "version": "0.14.0",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages"
+      },
+      "soxr": {
+        "version": "1.1.0",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/soxr"
+      },
+      "scipy": {
+        "version": "1.17.1",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/scipy"
+      },
+      "pyarrow": {
+        "version": "24.0.0",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/pyarrow"
+      },
+      "huggingface_hub": {
+        "version": "1.29.0",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/huggingface_hub"
+      }
+    },
+    "utc": "2026-09-02T16:59:27Z",
+    "shadowing_check": {
+      "forbidden_path_fragments": [
+        "/opt/largesc-web/site-packages"
+      ],
+      "modules_loaded_from_forbidden_paths": [],
+      "ok": true
+    }
+  },
+  "qc_thresholds": {
+    "min_seconds": 1.5,
+    "max_seconds": 20.0,
+    "max_clipped_fraction": 0.01,
+    "clip_threshold": 0.999,
+    "min_speech_ratio": 0.5,
+    "silence_dbfs": -60.0
+  },
+  "text_normalization": {
+    "name": "phase1-es-v1",
+    "steps": [
+      "unicodedata.normalize('NFC')",
+      "str.lower()",
+      "sustituir por espacio todo carácter que no sea letra, dígito o espacio (regex [^\\w\\s]); el guion bajo también se sustituye",
+      "colapsar espacios y recortar"
+    ],
+    "keeps": [
+      "tildes, diéresis y ñ",
+      "dígitos tal cual: no se convierten a palabras ni al revés",
+      "palabras negativas y cantidades: nunca se eliminan"
+    ],
+    "removes": [
+      "puntuación, incluidas ¿ y ¡",
+      "mayúsculas"
+    ],
+    "caveat": "Si el ASR escribe una cifra con dígitos y la referencia con palabras (o al revés), cuenta como error de palabra; se documenta y no se corrige."
+  },
+  "datasets": {
+    "fleurs": {
+      "counts": {
+        "pool_rows": 408,
+        "pool_qc_ok": 393,
+        "selected": 2,
+        "by_gender": {
+          "female": 1,
+          "male": 1
+        }
+      },
+      "speech_ratio_policy": {
+        "total": 408,
+        "rejected_only_by_speech_ratio": 306,
+        "fraction": 0.75,
+        "max_reject_fraction": 0.3,
+        "enforced": false
+      },
+      "decisions_summary": {
+        "rejected_qc": 1,
+        "accepted": 2
+      }
+    },
+    "minds14": {
+      "counts": {
+        "pool_rows": 486,
+        "pool_qc_ok": 430,
+        "duplicate_text_groups": 4,
+        "rows_in_duplicate_groups": 10,
+        "eval": 2,
+        "validation": 2,
+        "train": 482,
+        "train_qc_ok": 426,
+        "per_class": {
+          "eval": {
+            "abroad": 1,
+            "address": 0,
+            "app_error": 0,
+            "atm_limit": 0,
+            "balance": 1,
+            "business_loan": 0,
+            "card_issues": 0,
+            "cash_deposit": 0,
+            "direct_debit": 0,
+            "freeze": 0,
+            "high_value_payment": 0,
+            "joint_account": 0,
+            "latest_transactions": 0,
+            "pay_bill": 0
+          },
+          "validation": {
+            "abroad": 1,
+            "address": 0,
+            "app_error": 0,
+            "atm_limit": 0,
+            "balance": 1,
+            "business_loan": 0,
+            "card_issues": 0,
+            "cash_deposit": 0,
+            "direct_debit": 0,
+            "freeze": 0,
+            "high_value_payment": 0,
+            "joint_account": 0,
+            "latest_transactions": 0,
+            "pay_bill": 0
+          },
+          "train": {
+            "abroad": 26,
+            "address": 41,
+            "app_error": 21,
+            "atm_limit": 41,
+            "balance": 41,
+            "business_loan": 37,
+            "card_issues": 36,
+            "cash_deposit": 34,
+            "direct_debit": 34,
+            "freeze": 38,
+            "high_value_payment": 34,
+            "joint_account": 37,
+            "latest_transactions": 29,
+            "pay_bill": 33
+          }
+        }
+      },
+      "speech_ratio_policy": {
+        "total": 486,
+        "rejected_only_by_speech_ratio": 338,
+        "fraction": 0.6954732510288066,
+        "max_reject_fraction": 0.3,
+        "enforced": false
+      },
+      "decisions_eval_summary": {
+        "accepted": 2
+      },
+      "decisions_validation_summary": {
+        "accepted_validation": 2
+      },
+      "overlap_check": {
+        "ok": true,
+        "fields": [
+          "uid",
+          "source_sha256",
+          "norm_text"
+        ],
+        "overlaps": [],
+        "counts": {
+          "eval": 2,
+          "validation": 2,
+          "train": 482
+        }
+      },
+      "reference_caveat": "Según el artículo de MInDS-14, las transcripciones se obtuvieron con Google ASR (1-best); no son transcripciones humanas. Las etiquetas de intención sí son de referencia (tarea asignada al hablante)."
+    }
+  },
+  "status": "passed",
+  "errors": [],
+  "shards": {
+    "fleurs": {
+      "dataset": "fleurs",
+      "repo_id": "google/fleurs",
+      "revision": "437d9e667fa3a2a08a1957f810bf2c3b5050d221",
+      "shard": "es_419/validation-00000-of-00001.parquet",
+      "license": "CC-BY-4.0",
+      "hub_lfs_sha256": "4318ab0fdf28bc413a209b77afc19b1d0b466e9166e5852b217de5fe94225f1c",
+      "source": "hf_hub_download(revision fijada)",
+      "path": "/root/voiceexp-phase1/hf-datasets-cache/datasets--google--fleurs/snapshots/437d9e667fa3a2a08a1957f810bf2c3b5050d221/es_419/validation-00000-of-00001.parquet",
+      "size_bytes": 307966502,
+      "sha256": "4318ab0fdf28bc413a209b77afc19b1d0b466e9166e5852b217de5fe94225f1c",
+      "sha256_matches_hub": true,
+      "expected_sha256": null,
+      "sha256_matches_expected": null
+    },
+    "minds14": {
+      "dataset": "minds14",
+      "repo_id": "PolyAI/minds14",
+      "revision": "40ce77cb32a384e4d50a568e1ec39ac804019d33",
+      "shard": "es-ES/train-00000-of-00001.parquet",
+      "license": "CC-BY-4.0",
+      "hub_lfs_sha256": "989bf2f90676a5eb5852fe785a03b1d9b97763e0febbd0fd0a3f489afd83badf",
+      "source": "hf_hub_download(revision fijada)",
+      "path": "/root/voiceexp-phase1/hf-datasets-cache/datasets--PolyAI--minds14/snapshots/40ce77cb32a384e4d50a568e1ec39ac804019d33/es-ES/train-00000-of-00001.parquet",
+      "size_bytes": 39069577,
+      "sha256": "989bf2f90676a5eb5852fe785a03b1d9b97763e0febbd0fd0a3f489afd83badf",
+      "sha256_matches_hub": true,
+      "expected_sha256": "989bf2f90676a5eb5852fe785a03b1d9b97763e0febbd0fd0a3f489afd83badf",
+      "sha256_matches_expected": true
+    }
+  },
+  "counts": {
+    "manifest_rows": 6,
+    "fleurs_eval": 2,
+    "minds14_eval": 2,
+    "minds14_validation": 2,
+    "minds14_train_text": 482,
+    "exclusions": 72
+  },
+  "elapsed_seconds": 12.721113452999816,
+  "finished_utc": "2026-09-02T16:59:39Z"
+}

@@ -1,0 +1,80 @@
+=== ASR availability (faster-whisper, sys.path appended, local cache only) ===
+numpy 2.2.6 | huggingface_hub 0.36.2 | faster_whisper 1.2.1 | ctranslate2 4.8.1
+large-v3-turbo loaded from local cache: OK
+=== speech matrix ===
+speech exit=0
+{
+  "run_id": "S1",
+  "status": "passed",
+  "exit_code": 0,
+  "cases": [
+    {
+      "id": "s01",
+      "ok": true
+    },
+    {
+      "id": "s02",
+      "ok": true
+    },
+    {
+      "id": "s03",
+      "ok": true
+    },
+    {
+      "id": "s04",
+      "ok": true
+    }
+  ],
+  "asr": {
+    "available": true,
+    "package": "faster-whisper",
+    "version": "1.2.1",
+    "package_location": "/opt/largesc-web/site-packages/faster_whisper",
+    "model": "large-v3-turbo",
+    "device": "cuda",
+    "compute_type": "float16",
+    "local_files_only": true,
+    "numpy_in_process": "2.2.6",
+    "huggingface_hub_in_process": "0.36.2",
+    "reference_note": "Las transcripciones del manifiesto son pseudo-referencias ASR; WER/CER son exploratorios."
+  },
+  "errors": []
+}
+=== listening matrix ===
+# Matriz de escucha exploratoria · MIMI K=1,2,4,8 sobre habla autorizada
+
+- Ejecución: `S1` · método de reducción: B: un único encode a K_total + truncado físico codes[:, :K]
+- Preparar y justificar el experimento lingüístico de la Fase 1; no es evidencia de comunicación semántica.
+- Tasa teórica bruta de tokens MIMI: tasa teórica bruta de tokens MIMI = frame_rate × bits_por_token × K; no es bitrate efectivo de transmisión.
+- ASR: disponible (large-v3-turbo, local)
+
+| Caso | Dur. (s) | K | Archivo | Tasa bruta (bit/s) | SI-SDR (dB) | WER vs pseudo-ref | CER vs pseudo-ref | WER vs ASR(orig) | Gates |
+|---|---|---|---|---|---|---|---|---|---|
+| s01 | 5.27 | 1 | `s01/K1.wav` | 137.5 | -42.64 | 0.750 | 0.594 | 0.750 | OK |
+| s01 | 5.27 | 2 | `s01/K2.wav` | 275.0 | -24.02 | 0.500 | 0.344 | 0.500 | OK |
+| s01 | 5.27 | 4 | `s01/K4.wav` | 550.0 | -4.65 | 0.000 | 0.000 | 0.000 | OK |
+| s01 | 5.27 | 8 | `s01/K8.wav` | 1100.0 | 1.21 | 0.000 | 0.000 | 0.000 | OK |
+| s01 | 5.27 | orig | `s01/original-24k.wav` | — | — | 0.000 | 0.000 | 0.000 | — |
+| s02 | 28.19 | 1 | `s02/K1.wav` | 137.5 | -45.10 | 0.987 | 0.941 | 0.987 | OK |
+| s02 | 28.19 | 2 | `s02/K2.wav` | 275.0 | -34.45 | 0.740 | 0.490 | 0.731 | OK |
+| s02 | 28.19 | 4 | `s02/K4.wav` | 550.0 | -8.27 | 0.338 | 0.273 | 0.346 | OK |
+| s02 | 28.19 | 8 | `s02/K8.wav` | 1100.0 | -0.48 | 0.143 | 0.098 | 0.128 | OK |
+| s02 | 28.19 | orig | `s02/original-24k.wav` | — | — | 0.013 | 0.017 | 0.000 | — |
+| s03 | 6.91 | 1 | `s03/K1.wav` | 137.5 | -35.39 | 0.938 | 0.838 | 0.938 | OK |
+| s03 | 6.91 | 2 | `s03/K2.wav` | 275.0 | -29.07 | 1.250 | 0.811 | 1.250 | OK |
+| s03 | 6.91 | 4 | `s03/K4.wav` | 550.0 | -3.70 | 0.000 | 0.000 | 0.000 | OK |
+| s03 | 6.91 | 8 | `s03/K8.wav` | 1100.0 | 2.88 | 0.000 | 0.000 | 0.000 | OK |
+| s03 | 6.91 | orig | `s03/original-24k.wav` | — | — | 0.000 | 0.000 | 0.000 | — |
+| s04 | 20.13 | 1 | `s04/K1.wav` | 137.5 | -47.78 | 1.000 | 0.922 | 1.000 | OK |
+| s04 | 20.13 | 2 | `s04/K2.wav` | 275.0 | -18.20 | 0.556 | 0.353 | 0.541 | OK |
+| s04 | 20.13 | 4 | `s04/K4.wav` | 550.0 | -0.44 | 0.286 | 0.165 | 0.279 | OK |
+| s04 | 20.13 | 8 | `s04/K8.wav` | 1100.0 | 5.80 | 0.127 | 0.069 | 0.098 | OK |
+| s04 | 20.13 | orig | `s04/original-24k.wav` | — | — | 0.032 | 0.023 | 0.000 | — |
+
+SI-SDR y WER/CER son diagnósticos exploratorios (referencia pseudo-ASR, sin verdad terreno humana). No se afirma nada sobre comunicación semántica.
+=== stderr (tail) ===
+
+=== EXIT ===
+EXIT=0
+=== STDERR (tail) ===
+

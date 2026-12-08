@@ -1,0 +1,920 @@
+{
+  "kind": "phase1-intent-receiver",
+  "title": "Benchmark de preservación lingüística y semántica en canal limpio (Fase 1)",
+  "created_utc": "2026-09-02T17:14:18Z",
+  "environment": {
+    "python": "3.11.15",
+    "executable": "/root/voiceexp-phase1/envs/venv-aux/bin/python",
+    "platform": "Linux-6.8.0-1061-aws-x86_64-with-glibc2.35",
+    "sys_path": [
+      "/root/voiceexp-phase1/phase1-20260902T1630Z/code/src",
+      "/root/voiceexp-phase1/phase1-20260902T1630Z/code/scripts",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python311.zip",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11",
+      "/root/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/lib/python3.11/lib-dynload",
+      "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages"
+    ],
+    "env": {
+      "PYTHONPATH": null,
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "LD_LIBRARY_PATH": null,
+      "CUDA_VISIBLE_DEVICES": null,
+      "VIRTUAL_ENV": null
+    },
+    "modules": {
+      "numpy": {
+        "version": "2.2.6",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/numpy"
+      },
+      "scipy": {
+        "version": "1.17.1",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/scipy"
+      },
+      "sklearn": {
+        "version": "1.9.0",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/sklearn"
+      },
+      "joblib": {
+        "version": "1.6.0",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/joblib"
+      }
+    },
+    "utc": "2026-09-02T17:14:18Z",
+    "shadowing_check": {
+      "forbidden_path_fragments": [
+        "/opt/largesc-web/site-packages"
+      ],
+      "modules_loaded_from_forbidden_paths": [],
+      "ok": true
+    }
+  },
+  "sklearn_version": "1.9.0",
+  "config": {
+    "vectorizer": {
+      "class": "TfidfVectorizer",
+      "analyzer": "char_wb",
+      "ngram_range": [
+        3,
+        5
+      ],
+      "min_df": 2,
+      "sublinear_tf": true
+    },
+    "classifier": {
+      "class": "LogisticRegression",
+      "max_iter": 2000,
+      "class_weight": "balanced",
+      "random_state": 20260902,
+      "solver": "lbfgs (por defecto)"
+    },
+    "input": "texto normalizado (phase1.normalize_text)",
+    "labels": [
+      "abroad",
+      "address",
+      "app_error",
+      "atm_limit",
+      "balance",
+      "business_loan",
+      "card_issues",
+      "cash_deposit",
+      "direct_debit",
+      "freeze",
+      "high_value_payment",
+      "joint_account",
+      "latest_transactions",
+      "pay_bill"
+    ],
+    "seed": 20260902,
+    "gate1_threshold": 0.8,
+    "no_tuning_note": "Sin ajuste de hiperparámetros; configuración fijada a priori. Las muestras de evaluación selladas no se usan aquí."
+  },
+  "data": {
+    "train_rows": 331,
+    "train_per_class": {
+      "abroad": 17,
+      "address": 30,
+      "app_error": 10,
+      "atm_limit": 30,
+      "balance": 31,
+      "business_loan": 26,
+      "card_issues": 25,
+      "cash_deposit": 23,
+      "direct_debit": 23,
+      "freeze": 27,
+      "high_value_payment": 23,
+      "joint_account": 26,
+      "latest_transactions": 18,
+      "pay_bill": 22
+    },
+    "train_rows_without_audio_qc": 56,
+    "validation_rows": 85,
+    "validation_per_class": {
+      "abroad": 6,
+      "address": 6,
+      "app_error": 6,
+      "atm_limit": 6,
+      "balance": 7,
+      "business_loan": 6,
+      "card_issues": 6,
+      "cash_deposit": 6,
+      "direct_debit": 6,
+      "freeze": 6,
+      "high_value_payment": 6,
+      "joint_account": 6,
+      "latest_transactions": 6,
+      "pay_bill": 6
+    },
+    "vocabulary_size": 3975
+  },
+  "validation_text": {
+    "accuracy": 0.9882352941176471,
+    "accuracy_bootstrap_ci95": {
+      "estimate": 0.9882352941176471,
+      "ci_low": 0.9647058823529412,
+      "ci_high": 1.0,
+      "n": 85,
+      "n_boot": 2000,
+      "std": 0.1084652289093281,
+      "median": 1.0
+    },
+    "macro_f1": 0.9887445887445888,
+    "per_class": {
+      "abroad": {
+        "n": 6,
+        "correct": 6,
+        "accuracy": 1.0
+      },
+      "address": {
+        "n": 6,
+        "correct": 6,
+        "accuracy": 1.0
+      },
+      "app_error": {
+        "n": 6,
+        "correct": 6,
+        "accuracy": 1.0
+      },
+      "atm_limit": {
+        "n": 6,
+        "correct": 6,
+        "accuracy": 1.0
+      },
+      "balance": {
+        "n": 7,
+        "correct": 7,
+        "accuracy": 1.0
+      },
+      "business_loan": {
+        "n": 6,
+        "correct": 6,
+        "accuracy": 1.0
+      },
+      "card_issues": {
+        "n": 6,
+        "correct": 6,
+        "accuracy": 1.0
+      },
+      "cash_deposit": {
+        "n": 6,
+        "correct": 5,
+        "accuracy": 0.8333333333333334
+      },
+      "direct_debit": {
+        "n": 6,
+        "correct": 6,
+        "accuracy": 1.0
+      },
+      "freeze": {
+        "n": 6,
+        "correct": 6,
+        "accuracy": 1.0
+      },
+      "high_value_payment": {
+        "n": 6,
+        "correct": 6,
+        "accuracy": 1.0
+      },
+      "joint_account": {
+        "n": 6,
+        "correct": 6,
+        "accuracy": 1.0
+      },
+      "latest_transactions": {
+        "n": 6,
+        "correct": 6,
+        "accuracy": 1.0
+      },
+      "pay_bill": {
+        "n": 6,
+        "correct": 6,
+        "accuracy": 1.0
+      }
+    },
+    "confusion_rows_truth": [
+      "abroad",
+      "address",
+      "app_error",
+      "atm_limit",
+      "balance",
+      "business_loan",
+      "card_issues",
+      "cash_deposit",
+      "direct_debit",
+      "freeze",
+      "high_value_payment",
+      "joint_account",
+      "latest_transactions",
+      "pay_bill"
+    ],
+    "confusion_cols_pred": [
+      "abroad",
+      "address",
+      "app_error",
+      "atm_limit",
+      "balance",
+      "business_loan",
+      "card_issues",
+      "cash_deposit",
+      "direct_debit",
+      "freeze",
+      "high_value_payment",
+      "joint_account",
+      "latest_transactions",
+      "pay_bill"
+    ],
+    "confusion": [
+      [
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6
+      ]
+    ],
+    "predictions": [
+      {
+        "uid": "60265cc9dc3604f481bcb300",
+        "truth": "business_loan",
+        "pred": "business_loan"
+      },
+      {
+        "uid": "60265ddec7abb7f83213813c",
+        "truth": "abroad",
+        "pred": "abroad"
+      },
+      {
+        "uid": "60265e0ec7abb7f83213813f",
+        "truth": "atm_limit",
+        "pred": "atm_limit"
+      },
+      {
+        "uid": "60265fdac7abb7f832138148",
+        "truth": "abroad",
+        "pred": "abroad"
+      },
+      {
+        "uid": "60265fe0dc3604f481bcb32c",
+        "truth": "abroad",
+        "pred": "abroad"
+      },
+      {
+        "uid": "6026607dc7abb7f832138156",
+        "truth": "atm_limit",
+        "pred": "atm_limit"
+      },
+      {
+        "uid": "60266095dc3604f481bcb341",
+        "truth": "app_error",
+        "pred": "app_error"
+      },
+      {
+        "uid": "602660c0c7abb7f832138160",
+        "truth": "app_error",
+        "pred": "app_error"
+      },
+      {
+        "uid": "602660eacfa37e1cf217af51",
+        "truth": "joint_account",
+        "pred": "joint_account"
+      },
+      {
+        "uid": "60266118dc3604f481bcb34d",
+        "truth": "direct_debit",
+        "pred": "direct_debit"
+      },
+      {
+        "uid": "60266157dc3604f481bcb359",
+        "truth": "abroad",
+        "pred": "abroad"
+      },
+      {
+        "uid": "6026615bcfa37e1cf217af58",
+        "truth": "card_issues",
+        "pred": "card_issues"
+      },
+      {
+        "uid": "60266171c7abb7f832138193",
+        "truth": "pay_bill",
+        "pred": "pay_bill"
+      },
+      {
+        "uid": "60266176cfa37e1cf217af5a",
+        "truth": "high_value_payment",
+        "pred": "high_value_payment"
+      },
+      {
+        "uid": "60266198dc3604f481bcb36b",
+        "truth": "business_loan",
+        "pred": "business_loan"
+      },
+      {
+        "uid": "6026619bc7abb7f8321381a0",
+        "truth": "address",
+        "pred": "address"
+      },
+      {
+        "uid": "602661cac421a821df7c16f5",
+        "truth": "freeze",
+        "pred": "freeze"
+      },
+      {
+        "uid": "602661f3c7abb7f8321381c4",
+        "truth": "abroad",
+        "pred": "abroad"
+      },
+      {
+        "uid": "60266206dc3604f481bcb380",
+        "truth": "app_error",
+        "pred": "app_error"
+      },
+      {
+        "uid": "6026621ec7abb7f8321381d3",
+        "truth": "direct_debit",
+        "pred": "direct_debit"
+      },
+      {
+        "uid": "6026623fc7abb7f8321381e0",
+        "truth": "app_error",
+        "pred": "app_error"
+      },
+      {
+        "uid": "60266243dc3604f481bcb383",
+        "truth": "address",
+        "pred": "address"
+      },
+      {
+        "uid": "6026628dc7abb7f832138209",
+        "truth": "joint_account",
+        "pred": "joint_account"
+      },
+      {
+        "uid": "602662aac7abb7f83213821e",
+        "truth": "pay_bill",
+        "pred": "pay_bill"
+      },
+      {
+        "uid": "602662abc7abb7f832138220",
+        "truth": "high_value_payment",
+        "pred": "high_value_payment"
+      },
+      {
+        "uid": "602662d4c7abb7f83213823c",
+        "truth": "joint_account",
+        "pred": "joint_account"
+      },
+      {
+        "uid": "602662ddc7abb7f83213823f",
+        "truth": "atm_limit",
+        "pred": "atm_limit"
+      },
+      {
+        "uid": "6026630ddc3604f481bcb3a5",
+        "truth": "address",
+        "pred": "address"
+      },
+      {
+        "uid": "60266315c7abb7f832138256",
+        "truth": "abroad",
+        "pred": "abroad"
+      },
+      {
+        "uid": "6026632dc7abb7f832138266",
+        "truth": "direct_debit",
+        "pred": "direct_debit"
+      },
+      {
+        "uid": "60266349c7abb7f83213827b",
+        "truth": "atm_limit",
+        "pred": "atm_limit"
+      },
+      {
+        "uid": "6026636ac421a821df7c1716",
+        "truth": "address",
+        "pred": "address"
+      },
+      {
+        "uid": "60266395c7abb7f8321382b3",
+        "truth": "balance",
+        "pred": "balance"
+      },
+      {
+        "uid": "602663a2dc3604f481bcb3bb",
+        "truth": "balance",
+        "pred": "balance"
+      },
+      {
+        "uid": "602663a2dc3604f481bcb3bc",
+        "truth": "balance",
+        "pred": "balance"
+      },
+      {
+        "uid": "602663c1c7abb7f8321382ce",
+        "truth": "cash_deposit",
+        "pred": "cash_deposit"
+      },
+      {
+        "uid": "602663fbc7abb7f8321382ea",
+        "truth": "pay_bill",
+        "pred": "pay_bill"
+      },
+      {
+        "uid": "60266415dc3604f481bcb3f3",
+        "truth": "card_issues",
+        "pred": "card_issues"
+      },
+      {
+        "uid": "60266427c421a821df7c1724",
+        "truth": "atm_limit",
+        "pred": "atm_limit"
+      },
+      {
+        "uid": "60266446dc3604f481bcb410",
+        "truth": "atm_limit",
+        "pred": "atm_limit"
+      },
+      {
+        "uid": "60266469dc3604f481bcb42e",
+        "truth": "address",
+        "pred": "address"
+      },
+      {
+        "uid": "60266482dc3604f481bcb441",
+        "truth": "address",
+        "pred": "address"
+      },
+      {
+        "uid": "60266486dc3604f481bcb444",
+        "truth": "card_issues",
+        "pred": "card_issues"
+      },
+      {
+        "uid": "60266491dc3604f481bcb449",
+        "truth": "app_error",
+        "pred": "app_error"
+      },
+      {
+        "uid": "602664bddc3604f481bcb471",
+        "truth": "cash_deposit",
+        "pred": "cash_deposit"
+      },
+      {
+        "uid": "602664c8dc3604f481bcb47a",
+        "truth": "app_error",
+        "pred": "app_error"
+      },
+      {
+        "uid": "602664fbdc3604f481bcb4ab",
+        "truth": "cash_deposit",
+        "pred": "cash_deposit"
+      },
+      {
+        "uid": "60266532c7abb7f83213834e",
+        "truth": "balance",
+        "pred": "balance"
+      },
+      {
+        "uid": "60266564c7abb7f832138375",
+        "truth": "business_loan",
+        "pred": "business_loan"
+      },
+      {
+        "uid": "6026657dc7abb7f83213838a",
+        "truth": "cash_deposit",
+        "pred": "balance"
+      },
+      {
+        "uid": "60266591c7abb7f83213839f",
+        "truth": "cash_deposit",
+        "pred": "cash_deposit"
+      },
+      {
+        "uid": "602665b4c7abb7f8321383c5",
+        "truth": "latest_transactions",
+        "pred": "latest_transactions"
+      },
+      {
+        "uid": "602665c8c7abb7f8321383d6",
+        "truth": "direct_debit",
+        "pred": "direct_debit"
+      },
+      {
+        "uid": "602665dfc7abb7f8321383f4",
+        "truth": "balance",
+        "pred": "balance"
+      },
+      {
+        "uid": "602665f5c421a821df7c175a",
+        "truth": "business_loan",
+        "pred": "business_loan"
+      },
+      {
+        "uid": "60266601c7abb7f832138419",
+        "truth": "latest_transactions",
+        "pred": "latest_transactions"
+      },
+      {
+        "uid": "60266619c7abb7f832138436",
+        "truth": "balance",
+        "pred": "balance"
+      },
+      {
+        "uid": "60266620c7abb7f832138440",
+        "truth": "direct_debit",
+        "pred": "direct_debit"
+      },
+      {
+        "uid": "60266635c421a821df7c1765",
+        "truth": "business_loan",
+        "pred": "business_loan"
+      },
+      {
+        "uid": "6026663cc7abb7f832138461",
+        "truth": "joint_account",
+        "pred": "joint_account"
+      },
+      {
+        "uid": "60266663cfa37e1cf217afbd",
+        "truth": "cash_deposit",
+        "pred": "cash_deposit"
+      },
+      {
+        "uid": "6026667dc7abb7f8321384bb",
+        "truth": "joint_account",
+        "pred": "joint_account"
+      },
+      {
+        "uid": "6026668cc7abb7f8321384d5",
+        "truth": "business_loan",
+        "pred": "business_loan"
+      },
+      {
+        "uid": "6026668ec7abb7f8321384d9",
+        "truth": "latest_transactions",
+        "pred": "latest_transactions"
+      },
+      {
+        "uid": "6026669bc7abb7f8321384eb",
+        "truth": "high_value_payment",
+        "pred": "high_value_payment"
+      },
+      {
+        "uid": "6026669ddc3604f481bcb58b",
+        "truth": "balance",
+        "pred": "balance"
+      },
+      {
+        "uid": "602666a3c7abb7f8321384f5",
+        "truth": "freeze",
+        "pred": "freeze"
+      },
+      {
+        "uid": "602666a6c7abb7f8321384f7",
+        "truth": "direct_debit",
+        "pred": "direct_debit"
+      },
+      {
+        "uid": "602666a6c7abb7f8321384f8",
+        "truth": "pay_bill",
+        "pred": "pay_bill"
+      },
+      {
+        "uid": "602666b3c7abb7f832138507",
+        "truth": "pay_bill",
+        "pred": "pay_bill"
+      },
+      {
+        "uid": "602666bacfa37e1cf217afcb",
+        "truth": "latest_transactions",
+        "pred": "latest_transactions"
+      },
+      {
+        "uid": "602666cdc7abb7f832138527",
+        "truth": "card_issues",
+        "pred": "card_issues"
+      },
+      {
+        "uid": "602666d2cfa37e1cf217afd0",
+        "truth": "freeze",
+        "pred": "freeze"
+      },
+      {
+        "uid": "602666dacfa37e1cf217afd3",
+        "truth": "freeze",
+        "pred": "freeze"
+      },
+      {
+        "uid": "602666e7c7abb7f832138551",
+        "truth": "card_issues",
+        "pred": "card_issues"
+      },
+      {
+        "uid": "602666e9c7abb7f832138553",
+        "truth": "freeze",
+        "pred": "freeze"
+      },
+      {
+        "uid": "602666efc7abb7f83213855b",
+        "truth": "freeze",
+        "pred": "freeze"
+      },
+      {
+        "uid": "602666f4dc3604f481bcb5aa",
+        "truth": "high_value_payment",
+        "pred": "high_value_payment"
+      },
+      {
+        "uid": "60266705c7abb7f832138579",
+        "truth": "card_issues",
+        "pred": "card_issues"
+      },
+      {
+        "uid": "60266725cfa37e1cf217afdd",
+        "truth": "joint_account",
+        "pred": "joint_account"
+      },
+      {
+        "uid": "6026672ec7abb7f8321385a9",
+        "truth": "high_value_payment",
+        "pred": "high_value_payment"
+      },
+      {
+        "uid": "60266735c7abb7f8321385b3",
+        "truth": "pay_bill",
+        "pred": "pay_bill"
+      },
+      {
+        "uid": "60266774c7abb7f8321385e4",
+        "truth": "latest_transactions",
+        "pred": "latest_transactions"
+      },
+      {
+        "uid": "60266777dc3604f481bcb5c3",
+        "truth": "latest_transactions",
+        "pred": "latest_transactions"
+      },
+      {
+        "uid": "60266a26dc3604f481bcb5d0",
+        "truth": "high_value_payment",
+        "pred": "high_value_payment"
+      }
+    ]
+  },
+  "cross_validation_train": {
+    "folds": 5,
+    "note": "Diagnóstico sobre entrenamiento; no es puerta",
+    "folds_used": 5,
+    "accuracy": 0.972809667673716,
+    "macro_f1": 0.9642495774259805
+  },
+  "gates": {
+    "gate1": {
+      "name": "gate1_reference_text_to_classifier",
+      "value": 0.9882352941176471,
+      "threshold": 0.8,
+      "passed": true,
+      "description": "Accuracy de intención sobre texto de referencia del dataset (validación, no evaluación) → clasificador"
+    }
+  },
+  "model_file": "receiver/model.joblib",
+  "model_sha256": "323d814753966d678ea09a75e130a51807996b860a352bf73800d7cdaf2ddc1b",
+  "elapsed_seconds": 5.4540471299987985,
+  "status": "passed"
+}

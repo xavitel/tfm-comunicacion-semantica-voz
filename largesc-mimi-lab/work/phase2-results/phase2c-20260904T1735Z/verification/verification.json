@@ -1,0 +1,122 @@
+{
+  "kind": "phase2c-verification",
+  "created_utc": "2026-09-04T18:52:07Z",
+  "all_passed": true,
+  "gates": [
+    {
+      "name": "masks_intact_vs_protocol",
+      "passed": true,
+      "details": {
+        "sha256": "48e1c066f173efce183acfca0e35366da69c92bb7ed5ca4493b9ea548e881104"
+      }
+    },
+    {
+      "name": "identity_clean_protected_equals_phase1_k8",
+      "passed": true,
+      "details": {
+        "clean_protected_all_k8": true,
+        "clean_repeat_wav_equals_phase1_k8": 100,
+        "f8_a0_wav_equals_2b_lite": 3600,
+        "f8_a0_kpf_equals_2b_rule": 3600,
+        "expected_per_gate": 3600
+      }
+    },
+    {
+      "name": "identity_f8_a0_equals_2b_lite",
+      "passed": true,
+      "details": {
+        "clean_protected_all_k8": true,
+        "clean_repeat_wav_equals_phase1_k8": 100,
+        "f8_a0_wav_equals_2b_lite": 3600,
+        "f8_a0_kpf_equals_2b_rule": 3600,
+        "expected_per_gate": 3600
+      }
+    },
+    {
+      "name": "identity_ar_k8_r8_and_ax_k8_x8",
+      "passed": true,
+      "details": {
+        "ar_k8_identical_to_r8": 1200,
+        "ax_k8_identical_to_x8": 1200,
+        "expected": 1200
+      }
+    },
+    {
+      "name": "r3_rule_applied_before_main",
+      "passed": true,
+      "details": {
+        "rule": "2",
+        "diag_finished": "2026-09-04T17:41:50Z",
+        "main_started": "2026-09-04T17:49:06Z",
+        "t1p": {
+          "ge05": 0.9571,
+          "ge10": 0.9381,
+          "iid05": 0.9619,
+          "iid10": 0.9238
+        }
+      }
+    },
+    {
+      "name": "main_arms_match_r3_rule",
+      "passed": true,
+      "details": {
+        "skip_adaptive": false
+      }
+    },
+    {
+      "name": "opus_fec_decision_consistent",
+      "passed": true,
+      "details": {
+        "fec_effective": false,
+        "silk": true,
+        "skipped": true
+      }
+    },
+    {
+      "name": "asr_coverage_complete",
+      "passed": true,
+      "details": {
+        "main": "8400/8400",
+        "diagnostic": "1200/1200"
+      }
+    },
+    {
+      "name": "remote_sha256sums_non_wav_verified",
+      "passed": true,
+      "details": {
+        "ok": 105,
+        "bad": 0,
+        "missing": 0
+      }
+    },
+    {
+      "name": "policy_frozen_hash_intact",
+      "passed": true,
+      "details": {
+        "sha256": "a67abb6ba0480fc70ee6c56e08a1dd5bacbcb8c40a065a3c1bcc40c5a77ae25e"
+      }
+    },
+    {
+      "name": "evaluation_inputs_consistent",
+      "passed": true,
+      "details": {}
+    },
+    {
+      "name": "evaluation_no_missing_rows",
+      "passed": true,
+      "details": {
+        "rows": 9720,
+        "missing": 0
+      }
+    },
+    {
+      "name": "asr_determinism_spot",
+      "passed": true,
+      "details": {
+        "jobs": 8,
+        "identical_3_reps": 8,
+        "main_vs_spot_identical": 8
+      }
+    }
+  ]
+}

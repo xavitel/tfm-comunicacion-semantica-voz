@@ -1,0 +1,208 @@
+{
+  "kind": "e03-level-corpus-preparation",
+  "protocol_id": "e03-fleurs-enus-test-v1",
+  "amendment_id": "e03-fleurs-enus-test-v1-amendment-01",
+  "started_utc": "2026-11-10T23:11:23Z",
+  "config": {
+    "run_dir": "/root/voiceexp-e03/e03-20261110T2307Z",
+    "protocol": "work/e03-prep/protocol.json",
+    "e01_manifest": "work/e01-results/e01-20261015T1504Z/run/corpus/corpus_manifest.jsonl",
+    "hf_cache_dir": "/root/voiceexp-phase1/hf-datasets-cache",
+    "test_shard_path": null,
+    "speech_ratio_max_reject_fraction": 0.3,
+    "amendment": "work/e03-prep/amendment-01/amendment.json"
+  },
+  "qc_thresholds": {
+    "min_seconds": 1.5,
+    "max_seconds": 20.0,
+    "max_clipped_fraction": 0.01,
+    "clip_threshold": 0.999,
+    "min_speech_ratio": 0.5,
+    "silence_dbfs": -60.0
+  },
+  "text_normalization": {
+    "name": "phase1-es-v1",
+    "steps": [
+      "unicodedata.normalize('NFC')",
+      "str.lower()",
+      "sustituir por espacio todo carácter que no sea letra, dígito o espacio (regex [^\\w\\s]); el guion bajo también se sustituye",
+      "colapsar espacios y recortar"
+    ],
+    "keeps": [
+      "tildes, diéresis y ñ",
+      "dígitos tal cual: no se convierten a palabras ni al revés",
+      "palabras negativas y cantidades: nunca se eliminan"
+    ],
+    "removes": [
+      "puntuación, incluidas ¿ y ¡",
+      "mayúsculas"
+    ],
+    "caveat": "Si el ASR escribe una cifra con dígitos y la referencia con palabras (o al revés), cuenta como error de palabra; se documenta y no se corrige."
+  },
+  "level": {
+    "target_rms_dbfs": -24.2,
+    "full_scale_limit": 1.0,
+    "measure": "p1.rms_dbfs sobre la señal mono float32 de p1.decode_audio_bytes"
+  },
+  "status": "passed",
+  "errors": [],
+  "protocol_sha256": "fbb2b4bacfee1570dd26f5d71cfe6c62b1d39627c32261c7cd24c48ddecfe9e9",
+  "amendment_sha256": "64f4b88ca2cbf6dbf9d04cc7cde9dcc0f698e8e33cb421371c6cf09eea0dce7f",
+  "environment": {
+    "python": "3.11.15",
+    "executable": "/root/voiceexp-phase1/envs/venv-aux/bin/python",
+    "platform": "Linux-6.8.0-1061-aws-x86_64-with-glibc2.35",
+    "sys_path": [
+      "/root/voiceexp-e03/e03-20261110T2307Z/code/src",
+      "/root/voiceexp-e03/e03-20261110T2307Z/code/src",
+      "/root/voiceexp-e03/e03-20261110T2307Z/code/src",
+      "/root/voiceexp-e03/e03-20261110T2307Z/code/scripts",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python311.zip",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11",
+      "/root/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/lib/python3.11/lib-dynload",
+      "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages"
+    ],
+    "env": {
+      "PYTHONPATH": null,
+      "HF_HUB_OFFLINE": "0",
+      "TRANSFORMERS_OFFLINE": "0",
+      "LD_LIBRARY_PATH": null,
+      "CUDA_VISIBLE_DEVICES": null,
+      "VIRTUAL_ENV": null
+    },
+    "modules": {
+      "numpy": {
+        "version": "2.2.6",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/numpy"
+      },
+      "soundfile": {
+        "version": "0.14.0",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages"
+      },
+      "soxr": {
+        "version": "1.1.0",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/soxr"
+      },
+      "scipy": {
+        "version": "1.17.1",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/scipy"
+      },
+      "pyarrow": {
+        "version": "24.0.0",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/pyarrow"
+      },
+      "huggingface_hub": {
+        "version": "1.29.0",
+        "location": "/root/voiceexp-phase1/envs/venv-aux/lib/python3.11/site-packages/huggingface_hub"
+      }
+    },
+    "utc": "2026-11-10T23:11:23Z",
+    "shadowing_check": {
+      "forbidden_path_fragments": [
+        "/opt/largesc-web/site-packages"
+      ],
+      "modules_loaded_from_forbidden_paths": [],
+      "ok": true
+    }
+  },
+  "shard": {
+    "dataset": "fleurs_en_test",
+    "repo_id": "google/fleurs",
+    "revision": "437d9e667fa3a2a08a1957f810bf2c3b5050d221",
+    "shard": "en_us/test-00000-of-00001.parquet",
+    "license": "CC-BY-4.0",
+    "hub_lfs_sha256": "6428a4d04d3aac29e16b45e039bb1470a8bd7aa334cf92f7984c9c520d1f234d",
+    "source": "hf_hub_download(revision fijada)",
+    "path": "/root/voiceexp-phase1/hf-datasets-cache/datasets--google--fleurs/snapshots/437d9e667fa3a2a08a1957f810bf2c3b5050d221/en_us/test-00000-of-00001.parquet",
+    "size_bytes": 401722686,
+    "sha256": "6428a4d04d3aac29e16b45e039bb1470a8bd7aa334cf92f7984c9c520d1f234d",
+    "sha256_matches_hub": true,
+    "expected_sha256": "6428a4d04d3aac29e16b45e039bb1470a8bd7aa334cf92f7984c9c520d1f234d",
+    "sha256_matches_expected": true
+  },
+  "sentence_id_range_pool": {
+    "range": [
+      1660,
+      2009
+    ],
+    "n_sentences": 350,
+    "min": 1660,
+    "max": 2009,
+    "outside": [],
+    "n_outside": 0,
+    "ok": true
+  },
+  "level_pool": {
+    "n": 647,
+    "female": {
+      "n": 412,
+      "gain_db_median": 37.73049261068292,
+      "rms_original_dbfs_median": -61.93049261068292
+    },
+    "male": {
+      "n": 235,
+      "gain_db_median": 2.9276496153640146,
+      "rms_original_dbfs_median": -27.127649615364014
+    },
+    "n_with_clipped_samples": 9,
+    "clipped_fraction_max": 0.0001228932584269663,
+    "n_with_fullscale_samples": 9,
+    "fullscale_fraction_max": 0.0001228932584269663,
+    "n_below_sensitivity_threshold": 480
+  },
+  "level_selected": {
+    "n": 347,
+    "female": {
+      "n": 227,
+      "gain_db_median": 37.76773832576646,
+      "rms_original_dbfs_median": -61.96773832576646
+    },
+    "male": {
+      "n": 120,
+      "gain_db_median": 2.6533395037435294,
+      "rms_original_dbfs_median": -26.853339503743527
+    },
+    "n_with_clipped_samples": 2,
+    "clipped_fraction_max": 3.837719298245614e-05,
+    "n_with_fullscale_samples": 2,
+    "fullscale_fraction_max": 4.3859649122807014e-05,
+    "n_below_sensitivity_threshold": 263
+  },
+  "counts": {
+    "pool_rows": 647,
+    "pool_sentences": 350,
+    "pool_qc_ok": 637,
+    "sentences_with_eligible_recording": 347,
+    "sentences_without_eligible_recording": 3,
+    "selected": 347,
+    "by_gender": {
+      "female": 227,
+      "male": 120,
+      "other": 0,
+      "unknown": 0
+    },
+    "sentence_id_range_selected": {
+      "range": [
+        1660,
+        2009
+      ],
+      "n_sentences": 347,
+      "min": 1660,
+      "max": 2009,
+      "outside": [],
+      "n_outside": 0,
+      "ok": true
+    },
+    "shared_with_e01": {
+      "n_this": 347,
+      "n_other": 337,
+      "n_shared": 337,
+      "n_only_this": 10,
+      "n_only_other": 0
+    },
+    "selected_below_sensitivity_threshold": 263,
+    "selected_peak_scaled_by_to_canonical": 3
+  },
+  "elapsed_seconds": 12.216358101999987,
+  "finished_utc": "2026-11-10T23:11:35Z"
+}

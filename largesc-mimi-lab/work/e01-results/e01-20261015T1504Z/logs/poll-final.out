@@ -1,0 +1,74 @@
+e01-90-chain: EXIT=0
+e01-10-w2v-env: EXIT=0
+e01-30-asr: EXIT=0
+e01-40-w2v-asr: EXIT=0
+e01-50-package: EXIT=0
+--- chain
+chain start 15:14:31
+generación OK 16:00:01
+asr=0 w2v_env=0 18:30:42
+w2v asr OK 19:36:38
+CHAIN_OK 19:55:50
+--- w2v asr
+=== A2 18:30:43
+exit=0
+{"kind": "e01a1-jobs", "amendment_id": "e01-fleurs-es419-test-v1-amendment-01", "receiver": "jonatasgrosman/wav2vec2-xls-r-1b-spanish@c5a0ece512e3402ce25690ef70d6df66b8fd1ba3", "created_utc": "2026-10-15T18:30:43Z", "source_jobs": "asr/jobs_main.jsonl", "source_jobs_sha256": "7330dd56ca5005cf9916c84edee0d0d34fcde68a053a758bdef1f873ce2495b2", "n_source_jobs": 29319, "n_samples": 337, "jobs": 17187, "expected": 17187, "jobs_per_sample": 51, "duplicates": 0, "missing": [], "n_missing": 0, "unexpected": [], "missing_wav": [], "n_missing_wav": 0, "spot": {"n": 24, "seed": 20261011, "label": "e01a1-spot", "repetitions": 3}, "ok": true}
+=== A3 principal 18:30:43
+exit=0
+{
+  "status": "passed",
+  "counts": {
+    "transcribed": 17187,
+    "skipped": 0,
+    "errors": 0
+  },
+  "timing": {
+    "transcriptions": 17187,
+    "seconds_total": 3922.191741902974,
+    "seconds_mean": 0.22820688554738897
+  },
+  "errors": []
+}
+=== A3 determinismo 19:36:13
+exit=0
+{
+  "status": "passed",
+  "counts": {
+    "transcribed": 72,
+    "skipped": 0,
+    "errors": 0
+  },
+  "timing": {
+    "transcriptions": 72,
+    "seconds_total": 18.499443472996063,
+    "seconds_mean": 0.2569367149027231
+  },
+  "errors": []
+}
+W2V_ASR_OK 19:36:38
+--- package
+=== SHA256SUMS 19:36:38
+33810 SHA256SUMS
+0ed5ebf3e5f1c1582c33e4365e054099c249f100a17201506ff3e3f938ecf882  /root/voiceexp-e01/e01-20261015T1504Z-results.tgz
+-rw-r--r-- 1 root root 9075523 Oct 15 19:38 /root/voiceexp-e01/e01-20261015T1504Z-results.tgz
+subido e01-20261015T1504Z-results.tgz
+subido e01-20261015T1504Z-results.tgz.sha256
+wav=33026 run_GB=19.4 libres_GB=153
+c6643d7db162d6e9ee1e616b56846bcf48bcd79124f6e85b331259faa83058fc  /root/voiceexp-e01/e01-20261015T1504Z-wavs.tgz
+subido e01-20261015T1504Z-wavs.tgz
+subido e01-20261015T1504Z-wavs.tgz.sha256
+wavs en tar: 33026
+2026-10-15 15:05:00     446611 code.tgz
+2026-10-15 15:05:02         75 code.tgz.sha256
+2026-10-15 19:38:15    9075523 e01-20261015T1504Z-results.tgz
+2026-10-15 19:38:16        116 e01-20261015T1504Z-results.tgz.sha256
+2026-10-15 19:53:14 14597235079 e01-20261015T1504Z-wavs.tgz
+2026-10-15 19:53:35        113 e01-20261015T1504Z-wavs.tgz.sha256
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       291G  139G  153G  48% /
+PACKAGE_OK 19:55:50
+
+=== EXIT ===
+EXIT=0
+=== STDERR (tail) ===
+

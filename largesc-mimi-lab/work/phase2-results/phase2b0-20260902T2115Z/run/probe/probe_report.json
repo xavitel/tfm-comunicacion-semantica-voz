@@ -1,0 +1,5836 @@
+{
+  "kind": "phase2b0-latent-mix-probe",
+  "started_utc": "2026-09-02T21:13:36Z",
+  "config": {
+    "run_dir": "/root/voiceexp-phase2/phase2b0-20260902T2115Z",
+    "phase1_run": "/root/voiceexp-phase1/phase1-20260902T1630Z",
+    "n_minds": 6,
+    "n_fleurs": 4,
+    "min_duration": 8.0,
+    "device": "cuda:0",
+    "hole_frames": 5,
+    "block_frames": 10,
+    "crossfade_ms": 20.0,
+    "checkpoint_path": null,
+    "selected": [
+      "minds-60265dd5dc3604f481bcb317",
+      "minds-60265f0ecfa37e1cf217af3e",
+      "minds-60266095dc3604f481bcb342",
+      "minds-60266098c7abb7f832138159",
+      "minds-60266099dc3604f481bcb344",
+      "minds-602660b2c7abb7f83213815d",
+      "fleurs-01520",
+      "fleurs-01521",
+      "fleurs-01526",
+      "fleurs-01538"
+    ]
+  },
+  "samples": [
+    {
+      "sample_id": "minds-60265dd5dc3604f481bcb317",
+      "dataset": "minds14",
+      "duration_seconds": 10.069375,
+      "ok": false,
+      "codes8": {
+        "shape": [
+          1,
+          8,
+          126
+        ],
+        "dtype": "torch.int64",
+        "min_index": 1,
+        "max_index": 2046,
+        "frames": 126,
+        "token_count": 1008,
+        "sha256": "73148d66b09c7803f2ae4ae408d148c5dfbfe24efbc25cc31d12fd1c4b00a5d2"
+      },
+      "codes8_identical_to_phase1": true,
+      "gate1_equivalence": {
+        "K1": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            126
+          ],
+          "audio_samples": 241920
+        },
+        "K2": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            126
+          ],
+          "audio_samples": 241920
+        },
+        "K4": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            126
+          ],
+          "audio_samples": 241920
+        },
+        "K8": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            126
+          ],
+          "audio_samples": 241920
+        }
+      },
+      "gate1_passed": true,
+      "decode_latent_frame_local": {
+        "max_abs_diff": 5.7220458984375e-06,
+        "passed": false,
+        "slice": [
+          42,
+          84
+        ]
+      },
+      "schedules": {
+        "const4": {
+          "schedule_summary": {
+            "n_frames": 126,
+            "transitions": [],
+            "segments": [
+              [
+                0,
+                126,
+                4
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 241920,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -6.467209913685796,
+              "si_sdr_vs_original_db": -11.49266846522095,
+              "max_abs_diff_vs_k8": 1.047672986984253,
+              "exact_equal_k4": true,
+              "max_abs_diff_vs_k4": 0.0,
+              "n_transitions": 0,
+              "lsd_boundary_mean_db": null,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": null,
+              "energy_jump_output_db_mean": null,
+              "energy_jump_reference_db_mean": null
+            }
+          }
+        },
+        "half_2_8": {
+          "schedule_summary": {
+            "n_frames": 126,
+            "transitions": [
+              63
+            ],
+            "segments": [
+              [
+                0,
+                63,
+                2
+              ],
+              [
+                63,
+                126,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 241920,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -8.311011090353814,
+              "si_sdr_vs_original_db": -12.761337633582022,
+              "max_abs_diff_vs_k8": 0.9571110010147095,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 4.57913441172118,
+              "lsd_interior_mean_db": 4.6196420385887205,
+              "lsd_boundary_excess_db": -0.040507626867540836,
+              "energy_jump_output_db_mean": 0.12607030681454034,
+              "energy_jump_reference_db_mean": 0.6824151353434047
+            },
+            "waveform_crossfade": {
+              "samples": 241920,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -7.668573794901931,
+              "si_sdr_vs_original_db": -12.450444245229626,
+              "max_abs_diff_vs_k8": 0.9571484327316284,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 11.944521063924903,
+              "lsd_interior_mean_db": 5.770119676404284,
+              "lsd_boundary_excess_db": 6.174401387520619,
+              "energy_jump_output_db_mean": 2.4223097014334414,
+              "energy_jump_reference_db_mean": 0.6824151353434047
+            }
+          }
+        },
+        "alt_8_2": {
+          "schedule_summary": {
+            "n_frames": 126,
+            "transitions": [
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90,
+              100,
+              110,
+              120
+            ],
+            "segments": [
+              [
+                0,
+                10,
+                8
+              ],
+              [
+                10,
+                20,
+                2
+              ],
+              [
+                20,
+                30,
+                8
+              ],
+              [
+                30,
+                40,
+                2
+              ],
+              [
+                40,
+                50,
+                8
+              ],
+              [
+                50,
+                60,
+                2
+              ],
+              [
+                60,
+                70,
+                8
+              ],
+              [
+                70,
+                80,
+                2
+              ],
+              [
+                80,
+                90,
+                8
+              ],
+              [
+                90,
+                100,
+                2
+              ],
+              [
+                100,
+                110,
+                8
+              ],
+              [
+                110,
+                120,
+                2
+              ],
+              [
+                120,
+                126,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 241920,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -5.945942371288434,
+              "si_sdr_vs_original_db": -12.719771264958109,
+              "max_abs_diff_vs_k8": 0.8111739158630371,
+              "n_transitions": 12,
+              "lsd_boundary_mean_db": 7.94672899603475,
+              "lsd_interior_mean_db": 7.5478765057843535,
+              "lsd_boundary_excess_db": 0.3988524902503965,
+              "energy_jump_output_db_mean": 4.11596534133163,
+              "energy_jump_reference_db_mean": 4.073079887545082
+            },
+            "waveform_crossfade": {
+              "samples": 241920,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -7.37605247510682,
+              "si_sdr_vs_original_db": -12.787813246671796,
+              "max_abs_diff_vs_k8": 0.9610337018966675,
+              "n_transitions": 12,
+              "lsd_boundary_mean_db": 13.44395402730656,
+              "lsd_interior_mean_db": 13.29051428424151,
+              "lsd_boundary_excess_db": 0.15343974306505004,
+              "energy_jump_output_db_mean": 4.532366438093122,
+              "energy_jump_reference_db_mean": 4.073079887545082
+            }
+          }
+        },
+        "hole_mid": {
+          "schedule_summary": {
+            "n_frames": 126,
+            "transitions": [
+              63,
+              68
+            ],
+            "segments": [
+              [
+                0,
+                63,
+                8
+              ],
+              [
+                63,
+                68,
+                0
+              ],
+              [
+                68,
+                126,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "repeat_latent": {
+              "samples": 241920,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 9.941580500653703,
+              "si_sdr_vs_original_db": -4.352796771717068,
+              "max_abs_diff_vs_k8": 0.5999109745025635,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 7.299729232002165,
+              "lsd_interior_mean_db": 2.3908344529626304,
+              "lsd_boundary_excess_db": 4.908894779039535,
+              "energy_jump_output_db_mean": 1.481129777208107,
+              "energy_jump_reference_db_mean": 0.7967085925123119,
+              "hole": {
+                "frames": [
+                  63,
+                  68
+                ],
+                "lsd_in_hole_vs_k8_db": 16.91864510151165,
+                "si_sdr_in_hole_vs_k8_db": -33.14753325885035,
+                "spillover_after_hole_ms": 4135.041666666667,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "zero_latent": {
+              "samples": 241920,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 12.072017091408238,
+              "si_sdr_vs_original_db": -4.037771674527773,
+              "max_abs_diff_vs_k8": 0.5417090654373169,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 8.318962881771101,
+              "lsd_interior_mean_db": 2.601072195994039,
+              "lsd_boundary_excess_db": 5.717890685777062,
+              "energy_jump_output_db_mean": 3.2158008986209268,
+              "energy_jump_reference_db_mean": 0.7967085925123119,
+              "hole": {
+                "frames": [
+                  63,
+                  68
+                ],
+                "lsd_in_hole_vs_k8_db": 27.91713905851482,
+                "si_sdr_in_hole_vs_k8_db": -27.66081353607087,
+                "spillover_after_hole_ms": 4578.541666666667,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "silence_latent": {
+              "samples": 241920,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 13.046190239106526,
+              "si_sdr_vs_original_db": -4.03536074505453,
+              "max_abs_diff_vs_k8": 0.5300790071487427,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 10.12303437558481,
+              "lsd_interior_mean_db": 2.4013634292161297,
+              "lsd_boundary_excess_db": 7.721670946368681,
+              "energy_jump_output_db_mean": 21.81862489797842,
+              "energy_jump_reference_db_mean": 0.7967085925123119,
+              "hole": {
+                "frames": [
+                  63,
+                  68
+                ],
+                "lsd_in_hole_vs_k8_db": 37.554000348908986,
+                "si_sdr_in_hole_vs_k8_db": -19.912063414650145,
+                "spillover_after_hole_ms": 4624.5,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "wave_mute": {
+              "samples": 241920,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 14.114168821130562,
+              "si_sdr_vs_original_db": -3.987689460001114,
+              "max_abs_diff_vs_k8": 0.5302994847297668,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 79.51150415858143,
+              "energy_jump_reference_db_mean": 0.7967085925123119,
+              "hole": {
+                "frames": [
+                  63,
+                  68
+                ],
+                "lsd_in_hole_vs_k8_db": 51.953058870524316,
+                "si_sdr_in_hole_vs_k8_db": 0.0,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "wave_repeat_neighbor": {
+              "samples": 241920,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 9.631812461941863,
+              "si_sdr_vs_original_db": -4.37578346729599,
+              "max_abs_diff_vs_k8": 0.7277753353118896,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 2.748786320282175,
+              "energy_jump_reference_db_mean": 0.7967085925123119,
+              "hole": {
+                "frames": [
+                  63,
+                  68
+                ],
+                "lsd_in_hole_vs_k8_db": 19.143448534044584,
+                "si_sdr_in_hole_vs_k8_db": -25.920588215487186,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": 0.0
+              }
+            }
+          }
+        },
+        "hole_start": {
+          "schedule_summary": {
+            "n_frames": 126,
+            "transitions": [
+              5
+            ],
+            "segments": [
+              [
+                0,
+                5,
+                0
+              ],
+              [
+                5,
+                126,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "repeat_latent": {
+              "samples": 241920,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 18.777256926044302,
+              "si_sdr_vs_original_db": -3.8812698698520753,
+              "max_abs_diff_vs_k8": 0.3637043833732605,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 12.069823916434137,
+              "lsd_interior_mean_db": 4.9843248203115005,
+              "lsd_boundary_excess_db": 7.0854990961226365,
+              "energy_jump_output_db_mean": 3.7926224226473124,
+              "energy_jump_reference_db_mean": 0.011236694105917877,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 33.99299705694226,
+                "si_sdr_in_hole_vs_k8_db": -29.1029652231642,
+                "spillover_after_hole_ms": 9671.166666666666,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "zero_latent": {
+              "samples": 241920,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 14.313147570944778,
+              "si_sdr_vs_original_db": -3.8520458909930797,
+              "max_abs_diff_vs_k8": 0.37902286648750305,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 12.987216987363013,
+              "lsd_interior_mean_db": 8.166690056653803,
+              "lsd_boundary_excess_db": 4.82052693070921,
+              "energy_jump_output_db_mean": 11.989901236285874,
+              "energy_jump_reference_db_mean": 0.011236694105917877,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 33.24678209889924,
+                "si_sdr_in_hole_vs_k8_db": -34.63868718278998,
+                "spillover_after_hole_ms": 9671.708333333334,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "silence_latent": {
+              "samples": 241920,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 18.777256926044302,
+              "si_sdr_vs_original_db": -3.8812698698520753,
+              "max_abs_diff_vs_k8": 0.3637043833732605,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 12.069823916434137,
+              "lsd_interior_mean_db": 4.9843248203115005,
+              "lsd_boundary_excess_db": 7.0854990961226365,
+              "energy_jump_output_db_mean": 3.7926224226473124,
+              "energy_jump_reference_db_mean": 0.011236694105917877,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 33.99299705694226,
+                "si_sdr_in_hole_vs_k8_db": -29.1029652231642,
+                "spillover_after_hole_ms": 9671.166666666666,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "wave_mute": {
+              "samples": 241920,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 38.04108394256075,
+              "si_sdr_vs_original_db": -3.7940256228490608,
+              "max_abs_diff_vs_k8": 0.03900199756026268,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 47.3924128078834,
+              "energy_jump_reference_db_mean": 0.011236694105917877,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 45.45538094341388,
+                "si_sdr_in_hole_vs_k8_db": 0.0,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "wave_repeat_neighbor": {
+              "samples": 241920,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 9.355622023880073,
+              "si_sdr_vs_original_db": -4.451556825136717,
+              "max_abs_diff_vs_k8": 0.7706676721572876,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 32.10259961264911,
+              "energy_jump_reference_db_mean": 0.011236694105917877,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 20.137738912294246,
+                "si_sdr_in_hole_vs_k8_db": -38.682202680929095,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "minds-60265f0ecfa37e1cf217af3e",
+      "dataset": "minds14",
+      "duration_seconds": 17.749375,
+      "ok": false,
+      "codes8": {
+        "shape": [
+          1,
+          8,
+          222
+        ],
+        "dtype": "torch.int64",
+        "min_index": 0,
+        "max_index": 2046,
+        "frames": 222,
+        "token_count": 1776,
+        "sha256": "62bee1864393f9a05f0b7b6baeda135bdfb7ab90237daaf69238c9af9ad6e4e6"
+      },
+      "codes8_identical_to_phase1": true,
+      "gate1_equivalence": {
+        "K1": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            222
+          ],
+          "audio_samples": 426240
+        },
+        "K2": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            222
+          ],
+          "audio_samples": 426240
+        },
+        "K4": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            222
+          ],
+          "audio_samples": 426240
+        },
+        "K8": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            222
+          ],
+          "audio_samples": 426240
+        }
+      },
+      "gate1_passed": true,
+      "decode_latent_frame_local": {
+        "max_abs_diff": 2.47955322265625e-05,
+        "passed": false,
+        "slice": [
+          74,
+          148
+        ]
+      },
+      "schedules": {
+        "const4": {
+          "schedule_summary": {
+            "n_frames": 222,
+            "transitions": [],
+            "segments": [
+              [
+                0,
+                222,
+                4
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 426240,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -0.5891148052706658,
+              "si_sdr_vs_original_db": -3.2608988676504898,
+              "max_abs_diff_vs_k8": 1.1859979629516602,
+              "exact_equal_k4": true,
+              "max_abs_diff_vs_k4": 0.0,
+              "n_transitions": 0,
+              "lsd_boundary_mean_db": null,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": null,
+              "energy_jump_output_db_mean": null,
+              "energy_jump_reference_db_mean": null
+            }
+          }
+        },
+        "half_2_8": {
+          "schedule_summary": {
+            "n_frames": 222,
+            "transitions": [
+              111
+            ],
+            "segments": [
+              [
+                0,
+                111,
+                2
+              ],
+              [
+                111,
+                222,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 426240,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -4.764518537426442,
+              "si_sdr_vs_original_db": -6.781835382950253,
+              "max_abs_diff_vs_k8": 1.126336693763733,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 4.220538780702224,
+              "lsd_interior_mean_db": 3.047074882825671,
+              "lsd_boundary_excess_db": 1.173463897876553,
+              "energy_jump_output_db_mean": 1.6404769009905387,
+              "energy_jump_reference_db_mean": 0.22242927935593393
+            },
+            "waveform_crossfade": {
+              "samples": 426240,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -4.439875151420014,
+              "si_sdr_vs_original_db": -6.49278462484904,
+              "max_abs_diff_vs_k8": 1.1262096166610718,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 10.692602498539326,
+              "lsd_interior_mean_db": 4.731028872888863,
+              "lsd_boundary_excess_db": 5.9615736256504634,
+              "energy_jump_output_db_mean": 0.07415479341128872,
+              "energy_jump_reference_db_mean": 0.22242927935593393
+            }
+          }
+        },
+        "alt_8_2": {
+          "schedule_summary": {
+            "n_frames": 222,
+            "transitions": [
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90,
+              100,
+              110,
+              120,
+              130,
+              140,
+              150,
+              160,
+              170,
+              180,
+              190,
+              200,
+              210,
+              220
+            ],
+            "segments": [
+              [
+                0,
+                10,
+                8
+              ],
+              [
+                10,
+                20,
+                2
+              ],
+              [
+                20,
+                30,
+                8
+              ],
+              [
+                30,
+                40,
+                2
+              ],
+              [
+                40,
+                50,
+                8
+              ],
+              [
+                50,
+                60,
+                2
+              ],
+              [
+                60,
+                70,
+                8
+              ],
+              [
+                70,
+                80,
+                2
+              ],
+              [
+                80,
+                90,
+                8
+              ],
+              [
+                90,
+                100,
+                2
+              ],
+              [
+                100,
+                110,
+                8
+              ],
+              [
+                110,
+                120,
+                2
+              ],
+              [
+                120,
+                130,
+                8
+              ],
+              [
+                130,
+                140,
+                2
+              ],
+              [
+                140,
+                150,
+                8
+              ],
+              [
+                150,
+                160,
+                2
+              ],
+              [
+                160,
+                170,
+                8
+              ],
+              [
+                170,
+                180,
+                2
+              ],
+              [
+                180,
+                190,
+                8
+              ],
+              [
+                190,
+                200,
+                2
+              ],
+              [
+                200,
+                210,
+                8
+              ],
+              [
+                210,
+                220,
+                2
+              ],
+              [
+                220,
+                222,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 426240,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -1.7757170280364956,
+              "si_sdr_vs_original_db": -4.073375036659511,
+              "max_abs_diff_vs_k8": 1.190370798110962,
+              "n_transitions": 22,
+              "lsd_boundary_mean_db": 7.098753984182003,
+              "lsd_interior_mean_db": 6.561829144308601,
+              "lsd_boundary_excess_db": 0.5369248398734019,
+              "energy_jump_output_db_mean": 5.6625775146097235,
+              "energy_jump_reference_db_mean": 5.669116470508182
+            },
+            "waveform_crossfade": {
+              "samples": 426240,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -1.7146309651676854,
+              "si_sdr_vs_original_db": -4.235059660038846,
+              "max_abs_diff_vs_k8": 1.0360647439956665,
+              "n_transitions": 22,
+              "lsd_boundary_mean_db": 10.224265526538353,
+              "lsd_interior_mean_db": 9.466468702456313,
+              "lsd_boundary_excess_db": 0.7577968240820407,
+              "energy_jump_output_db_mean": 5.739152702494783,
+              "energy_jump_reference_db_mean": 5.669116470508182
+            }
+          }
+        },
+        "hole_mid": {
+          "schedule_summary": {
+            "n_frames": 222,
+            "transitions": [
+              111,
+              116
+            ],
+            "segments": [
+              [
+                0,
+                111,
+                8
+              ],
+              [
+                111,
+                116,
+                0
+              ],
+              [
+                116,
+                222,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "repeat_latent": {
+              "samples": 426240,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 10.826452358486351,
+              "si_sdr_vs_original_db": 2.397930736257948,
+              "max_abs_diff_vs_k8": 0.6430807113647461,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 4.611487211505379,
+              "lsd_interior_mean_db": 1.396373367353892,
+              "lsd_boundary_excess_db": 3.215113844151487,
+              "energy_jump_output_db_mean": 4.156481181525396,
+              "energy_jump_reference_db_mean": 3.489473258655628,
+              "hole": {
+                "frames": [
+                  111,
+                  116
+                ],
+                "lsd_in_hole_vs_k8_db": 13.925333798268175,
+                "si_sdr_in_hole_vs_k8_db": -31.014527621559047,
+                "spillover_after_hole_ms": 7522.708333333333,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "zero_latent": {
+              "samples": 426240,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 15.619914900216438,
+              "si_sdr_vs_original_db": 3.0278463187428732,
+              "max_abs_diff_vs_k8": 0.5088469982147217,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 12.481948114807148,
+              "lsd_interior_mean_db": 1.910115151525643,
+              "lsd_boundary_excess_db": 10.571832963281505,
+              "energy_jump_output_db_mean": 2.4434508057252815,
+              "energy_jump_reference_db_mean": 3.489473258655628,
+              "hole": {
+                "frames": [
+                  111,
+                  116
+                ],
+                "lsd_in_hole_vs_k8_db": 24.89499918744336,
+                "si_sdr_in_hole_vs_k8_db": -14.982841529647299,
+                "spillover_after_hole_ms": 7926.291666666667,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "silence_latent": {
+              "samples": 426240,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 15.890885343742056,
+              "si_sdr_vs_original_db": 3.057450349763041,
+              "max_abs_diff_vs_k8": 0.4499584436416626,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 7.937526926043527,
+              "lsd_interior_mean_db": 1.5134588390419534,
+              "lsd_boundary_excess_db": 6.424068087001574,
+              "energy_jump_output_db_mean": 10.386394912730779,
+              "energy_jump_reference_db_mean": 3.489473258655628,
+              "hole": {
+                "frames": [
+                  111,
+                  116
+                ],
+                "lsd_in_hole_vs_k8_db": 34.945587392380666,
+                "si_sdr_in_hole_vs_k8_db": -14.533493201553815,
+                "spillover_after_hole_ms": 7512.291666666667,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "wave_mute": {
+              "samples": 426240,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 15.835001263203797,
+              "si_sdr_vs_original_db": 3.0612682802952085,
+              "max_abs_diff_vs_k8": 0.4497371315956116,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 77.61957046131137,
+              "energy_jump_reference_db_mean": 3.489473258655628,
+              "hole": {
+                "frames": [
+                  111,
+                  116
+                ],
+                "lsd_in_hole_vs_k8_db": 50.72651026660595,
+                "si_sdr_in_hole_vs_k8_db": 0.0,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "wave_repeat_neighbor": {
+              "samples": 426240,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 12.654866862670179,
+              "si_sdr_vs_original_db": 2.7066916474880394,
+              "max_abs_diff_vs_k8": 0.8425681591033936,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 7.236991395949098,
+              "energy_jump_reference_db_mean": 3.489473258655628,
+              "hole": {
+                "frames": [
+                  111,
+                  116
+                ],
+                "lsd_in_hole_vs_k8_db": 15.490267224235774,
+                "si_sdr_in_hole_vs_k8_db": -26.554820739888278,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": 0.0
+              }
+            }
+          }
+        },
+        "hole_start": {
+          "schedule_summary": {
+            "n_frames": 222,
+            "transitions": [
+              5
+            ],
+            "segments": [
+              [
+                0,
+                5,
+                0
+              ],
+              [
+                5,
+                222,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "repeat_latent": {
+              "samples": 426240,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 31.643940156439257,
+              "si_sdr_vs_original_db": 3.4352677837699024,
+              "max_abs_diff_vs_k8": 0.08655261993408203,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 19.397468250936075,
+              "lsd_interior_mean_db": 4.936548778086599,
+              "lsd_boundary_excess_db": 14.460919472849476,
+              "energy_jump_output_db_mean": 0.17546511683633526,
+              "energy_jump_reference_db_mean": 6.122224378679768,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 20.812943472637315,
+                "si_sdr_in_hole_vs_k8_db": -24.58029615503405,
+                "spillover_after_hole_ms": 17111.958333333332,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "zero_latent": {
+              "samples": 426240,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 24.537848137916267,
+              "si_sdr_vs_original_db": 3.4113887437137436,
+              "max_abs_diff_vs_k8": 0.22977182269096375,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 11.378239031407293,
+              "lsd_interior_mean_db": 4.839704244683806,
+              "lsd_boundary_excess_db": 6.5385347867234875,
+              "energy_jump_output_db_mean": 13.866254258926205,
+              "energy_jump_reference_db_mean": 6.122224378679768,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 39.060056743600754,
+                "si_sdr_in_hole_vs_k8_db": -45.723604885081755,
+                "spillover_after_hole_ms": 17111.666666666668,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "silence_latent": {
+              "samples": 426240,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 31.643940156439257,
+              "si_sdr_vs_original_db": 3.4352677837699024,
+              "max_abs_diff_vs_k8": 0.08655261993408203,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 19.397468250936075,
+              "lsd_interior_mean_db": 4.936548778086599,
+              "lsd_boundary_excess_db": 14.460919472849476,
+              "energy_jump_output_db_mean": 0.17546511683633526,
+              "energy_jump_reference_db_mean": 6.122224378679768,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 20.812943472637315,
+                "si_sdr_in_hole_vs_k8_db": -24.58029615503405,
+                "spillover_after_hole_ms": 17111.958333333332,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "wave_mute": {
+              "samples": 426240,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 52.26721642373771,
+              "si_sdr_vs_original_db": 3.4354125169321446,
+              "max_abs_diff_vs_k8": 0.012510196305811405,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 36.04821082462978,
+              "energy_jump_reference_db_mean": 6.122224378679768,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 32.8275357809453,
+                "si_sdr_in_hole_vs_k8_db": 0.0,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "wave_repeat_neighbor": {
+              "samples": 426240,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 51.76345688836312,
+              "si_sdr_vs_original_db": 3.435395327279785,
+              "max_abs_diff_vs_k8": 0.013446568511426449,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 1.6187554659062613,
+              "energy_jump_reference_db_mean": 6.122224378679768,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 8.736049204025859,
+                "si_sdr_in_hole_vs_k8_db": -21.043684190078295,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "minds-60266095dc3604f481bcb342",
+      "dataset": "minds14",
+      "duration_seconds": 11.776,
+      "ok": false,
+      "codes8": {
+        "shape": [
+          1,
+          8,
+          148
+        ],
+        "dtype": "torch.int64",
+        "min_index": 2,
+        "max_index": 2046,
+        "frames": 148,
+        "token_count": 1184,
+        "sha256": "d8ce88d8837bf26e712ec7808fbf4c3cc4664f249a53cab661126266de244c8a"
+      },
+      "codes8_identical_to_phase1": true,
+      "gate1_equivalence": {
+        "K1": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            148
+          ],
+          "audio_samples": 284160
+        },
+        "K2": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            148
+          ],
+          "audio_samples": 284160
+        },
+        "K4": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            148
+          ],
+          "audio_samples": 284160
+        },
+        "K8": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            148
+          ],
+          "audio_samples": 284160
+        }
+      },
+      "gate1_passed": true,
+      "decode_latent_frame_local": {
+        "max_abs_diff": 0.0056168437004089355,
+        "passed": false,
+        "slice": [
+          49,
+          98
+        ]
+      },
+      "schedules": {
+        "const4": {
+          "schedule_summary": {
+            "n_frames": 148,
+            "transitions": [],
+            "segments": [
+              [
+                0,
+                148,
+                4
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 284160,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -2.3399245916637037,
+              "si_sdr_vs_original_db": -4.920729946485462,
+              "max_abs_diff_vs_k8": 1.2382526397705078,
+              "exact_equal_k4": true,
+              "max_abs_diff_vs_k4": 0.0,
+              "n_transitions": 0,
+              "lsd_boundary_mean_db": null,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": null,
+              "energy_jump_output_db_mean": null,
+              "energy_jump_reference_db_mean": null
+            }
+          }
+        },
+        "half_2_8": {
+          "schedule_summary": {
+            "n_frames": 148,
+            "transitions": [
+              74
+            ],
+            "segments": [
+              [
+                0,
+                74,
+                2
+              ],
+              [
+                74,
+                148,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 284160,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -1.502497612182505,
+              "si_sdr_vs_original_db": -5.091262602971024,
+              "max_abs_diff_vs_k8": 1.2632570266723633,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 3.207338203284256,
+              "lsd_interior_mean_db": 2.485886238250706,
+              "lsd_boundary_excess_db": 0.72145196503355,
+              "energy_jump_output_db_mean": 2.819724094478339,
+              "energy_jump_reference_db_mean": 1.429141107447748
+            },
+            "waveform_crossfade": {
+              "samples": 284160,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -1.0088601436086595,
+              "si_sdr_vs_original_db": -4.7081342250516975,
+              "max_abs_diff_vs_k8": 1.263211965560913,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 12.552606718828457,
+              "lsd_interior_mean_db": 4.325598223208413,
+              "lsd_boundary_excess_db": 8.227008495620044,
+              "energy_jump_output_db_mean": 3.3340947494252617,
+              "energy_jump_reference_db_mean": 1.429141107447748
+            }
+          }
+        },
+        "alt_8_2": {
+          "schedule_summary": {
+            "n_frames": 148,
+            "transitions": [
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90,
+              100,
+              110,
+              120,
+              130,
+              140
+            ],
+            "segments": [
+              [
+                0,
+                10,
+                8
+              ],
+              [
+                10,
+                20,
+                2
+              ],
+              [
+                20,
+                30,
+                8
+              ],
+              [
+                30,
+                40,
+                2
+              ],
+              [
+                40,
+                50,
+                8
+              ],
+              [
+                50,
+                60,
+                2
+              ],
+              [
+                60,
+                70,
+                8
+              ],
+              [
+                70,
+                80,
+                2
+              ],
+              [
+                80,
+                90,
+                8
+              ],
+              [
+                90,
+                100,
+                2
+              ],
+              [
+                100,
+                110,
+                8
+              ],
+              [
+                110,
+                120,
+                2
+              ],
+              [
+                120,
+                130,
+                8
+              ],
+              [
+                130,
+                140,
+                2
+              ],
+              [
+                140,
+                148,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 284160,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -0.8825437314384548,
+              "si_sdr_vs_original_db": -5.134309491763761,
+              "max_abs_diff_vs_k8": 0.9475560188293457,
+              "n_transitions": 14,
+              "lsd_boundary_mean_db": 7.3814770909400425,
+              "lsd_interior_mean_db": 7.473121565911155,
+              "lsd_boundary_excess_db": -0.09164447497111272,
+              "energy_jump_output_db_mean": 6.670198362830848,
+              "energy_jump_reference_db_mean": 6.617534534469979
+            },
+            "waveform_crossfade": {
+              "samples": 284160,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -1.1406126834507728,
+              "si_sdr_vs_original_db": -4.884476309553958,
+              "max_abs_diff_vs_k8": 1.2073471546173096,
+              "n_transitions": 14,
+              "lsd_boundary_mean_db": 11.901815726099448,
+              "lsd_interior_mean_db": 13.515837708151759,
+              "lsd_boundary_excess_db": -1.6140219820523107,
+              "energy_jump_output_db_mean": 5.345388722453962,
+              "energy_jump_reference_db_mean": 6.617534534469979
+            }
+          }
+        },
+        "hole_mid": {
+          "schedule_summary": {
+            "n_frames": 148,
+            "transitions": [
+              74,
+              79
+            ],
+            "segments": [
+              [
+                0,
+                74,
+                8
+              ],
+              [
+                74,
+                79,
+                0
+              ],
+              [
+                79,
+                148,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "repeat_latent": {
+              "samples": 284160,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 48.87483027999074,
+              "si_sdr_vs_original_db": 0.9271911821155294,
+              "max_abs_diff_vs_k8": 0.011279582977294922,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 2.74618018367763,
+              "lsd_interior_mean_db": 1.0831009809657295,
+              "lsd_boundary_excess_db": 1.6630792027119004,
+              "energy_jump_output_db_mean": 3.0471252907965543,
+              "energy_jump_reference_db_mean": 2.8596053350660924,
+              "hole": {
+                "frames": [
+                  74,
+                  79
+                ],
+                "lsd_in_hole_vs_k8_db": 6.43823985812702,
+                "si_sdr_in_hole_vs_k8_db": 2.955994588973569,
+                "spillover_after_hole_ms": 4096.166666666667,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "zero_latent": {
+              "samples": 284160,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 21.154465664008143,
+              "si_sdr_vs_original_db": 0.909448608034845,
+              "max_abs_diff_vs_k8": 0.12882590293884277,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 13.710273277745507,
+              "lsd_interior_mean_db": 2.4161058681453045,
+              "lsd_boundary_excess_db": 11.294167409600202,
+              "energy_jump_output_db_mean": 10.992862153458614,
+              "energy_jump_reference_db_mean": 2.8596053350660924,
+              "hole": {
+                "frames": [
+                  74,
+                  79
+                ],
+                "lsd_in_hole_vs_k8_db": 36.485006424246976,
+                "si_sdr_in_hole_vs_k8_db": -9.240992966313438,
+                "spillover_after_hole_ms": 4249.333333333333,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "silence_latent": {
+              "samples": 284160,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 45.19212330431304,
+              "si_sdr_vs_original_db": 0.9246907948479512,
+              "max_abs_diff_vs_k8": 0.01121638622134924,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 11.230870113779307,
+              "lsd_interior_mean_db": 1.0703148554594077,
+              "lsd_boundary_excess_db": 10.1605552583199,
+              "energy_jump_output_db_mean": 3.9337300018897565,
+              "energy_jump_reference_db_mean": 2.8596053350660924,
+              "hole": {
+                "frames": [
+                  74,
+                  79
+                ],
+                "lsd_in_hole_vs_k8_db": 27.692490108813782,
+                "si_sdr_in_hole_vs_k8_db": -14.982676474695618,
+                "spillover_after_hole_ms": 4067.0416666666665,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "wave_mute": {
+              "samples": 284160,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 50.537854749232245,
+              "si_sdr_vs_original_db": 0.9256220769565854,
+              "max_abs_diff_vs_k8": 0.0069195362739264965,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 39.49867626388013,
+              "energy_jump_reference_db_mean": 2.8596053350660924,
+              "hole": {
+                "frames": [
+                  74,
+                  79
+                ],
+                "lsd_in_hole_vs_k8_db": 39.681826001914025,
+                "si_sdr_in_hole_vs_k8_db": 0.0,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "wave_repeat_neighbor": {
+              "samples": 284160,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 48.59162020955557,
+              "si_sdr_vs_original_db": 0.9255740863172419,
+              "max_abs_diff_vs_k8": 0.00787079893052578,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 5.0894413309038455,
+              "energy_jump_reference_db_mean": 2.8596053350660924,
+              "hole": {
+                "frames": [
+                  74,
+                  79
+                ],
+                "lsd_in_hole_vs_k8_db": 8.941345638609018,
+                "si_sdr_in_hole_vs_k8_db": -31.04437555964524,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": 0.0
+              }
+            }
+          }
+        },
+        "hole_start": {
+          "schedule_summary": {
+            "n_frames": 148,
+            "transitions": [
+              5
+            ],
+            "segments": [
+              [
+                0,
+                5,
+                0
+              ],
+              [
+                5,
+                148,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "repeat_latent": {
+              "samples": 284160,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 25.13892361069802,
+              "si_sdr_vs_original_db": 0.9267508336371432,
+              "max_abs_diff_vs_k8": 0.13392718136310577,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 12.45603934329341,
+              "lsd_interior_mean_db": 4.965029120858471,
+              "lsd_boundary_excess_db": 7.491010222434939,
+              "energy_jump_output_db_mean": 0.3331395892085567,
+              "energy_jump_reference_db_mean": 4.430118158353977,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 14.826898144363636,
+                "si_sdr_in_hole_vs_k8_db": -3.134882725408858,
+                "spillover_after_hole_ms": 10169.541666666666,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "zero_latent": {
+              "samples": 284160,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 20.817807278429164,
+              "si_sdr_vs_original_db": 0.9102134846821818,
+              "max_abs_diff_vs_k8": 0.13487614691257477,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 15.374188015977705,
+              "lsd_interior_mean_db": 7.305048856599584,
+              "lsd_boundary_excess_db": 8.069139159378121,
+              "energy_jump_output_db_mean": 11.629166034128332,
+              "energy_jump_reference_db_mean": 4.430118158353977,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 44.23203425788702,
+                "si_sdr_in_hole_vs_k8_db": -44.63548909185683,
+                "spillover_after_hole_ms": 10169.458333333334,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "silence_latent": {
+              "samples": 284160,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 25.13892361069802,
+              "si_sdr_vs_original_db": 0.9267508336371432,
+              "max_abs_diff_vs_k8": 0.13392718136310577,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 12.45603934329341,
+              "lsd_interior_mean_db": 4.965029120858471,
+              "lsd_boundary_excess_db": 7.491010222434939,
+              "energy_jump_output_db_mean": 0.3331395892085567,
+              "energy_jump_reference_db_mean": 4.430118158353977,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 14.826898144363636,
+                "si_sdr_in_hole_vs_k8_db": -3.134882725408858,
+                "spillover_after_hole_ms": 10169.541666666666,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "wave_mute": {
+              "samples": 284160,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 62.1709860314368,
+              "si_sdr_vs_original_db": 0.9255352699387012,
+              "max_abs_diff_vs_k8": 0.012380028143525124,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 31.010323263377046,
+              "energy_jump_reference_db_mean": 4.430118158353977,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 25.47632468455815,
+                "si_sdr_in_hole_vs_k8_db": 0.0,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "wave_repeat_neighbor": {
+              "samples": 284160,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 17.413761596720875,
+              "si_sdr_vs_original_db": 0.7527446794354957,
+              "max_abs_diff_vs_k8": 0.45811691880226135,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 48.11539132856797,
+              "energy_jump_reference_db_mean": 4.430118158353977,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 18.653457358327955,
+                "si_sdr_in_hole_vs_k8_db": -55.69142897987174,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "minds-60266098c7abb7f832138159",
+      "dataset": "minds14",
+      "duration_seconds": 12.544,
+      "ok": true,
+      "codes8": {
+        "shape": [
+          1,
+          8,
+          157
+        ],
+        "dtype": "torch.int64",
+        "min_index": 0,
+        "max_index": 2047,
+        "frames": 157,
+        "token_count": 1256,
+        "sha256": "6a815c31688cb671399bb6076f0c590eb512d6bb7180ecdabb60b220bd21eb1d"
+      },
+      "codes8_identical_to_phase1": true,
+      "gate1_equivalence": {
+        "K1": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            157
+          ],
+          "audio_samples": 301440
+        },
+        "K2": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            157
+          ],
+          "audio_samples": 301440
+        },
+        "K4": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            157
+          ],
+          "audio_samples": 301440
+        },
+        "K8": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            157
+          ],
+          "audio_samples": 301440
+        }
+      },
+      "gate1_passed": true,
+      "decode_latent_frame_local": {
+        "max_abs_diff": 0.0,
+        "passed": true,
+        "slice": [
+          52,
+          104
+        ]
+      },
+      "schedules": {
+        "const4": {
+          "schedule_summary": {
+            "n_frames": 157,
+            "transitions": [],
+            "segments": [
+              [
+                0,
+                157,
+                4
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 301440,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -3.135234831081827,
+              "si_sdr_vs_original_db": -5.705267681537669,
+              "max_abs_diff_vs_k8": 0.8983205556869507,
+              "exact_equal_k4": true,
+              "max_abs_diff_vs_k4": 0.0,
+              "n_transitions": 0,
+              "lsd_boundary_mean_db": null,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": null,
+              "energy_jump_output_db_mean": null,
+              "energy_jump_reference_db_mean": null
+            }
+          }
+        },
+        "half_2_8": {
+          "schedule_summary": {
+            "n_frames": 157,
+            "transitions": [
+              78
+            ],
+            "segments": [
+              [
+                0,
+                78,
+                2
+              ],
+              [
+                78,
+                157,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 301440,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 2.4709852490208255,
+              "si_sdr_vs_original_db": -2.361274164780043,
+              "max_abs_diff_vs_k8": 0.804495096206665,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 3.5872104270793113,
+              "lsd_interior_mean_db": 2.661933716276526,
+              "lsd_boundary_excess_db": 0.9252767108027853,
+              "energy_jump_output_db_mean": 3.1065399911551346,
+              "energy_jump_reference_db_mean": 1.4051830058926793
+            },
+            "waveform_crossfade": {
+              "samples": 301440,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 3.636901465920368,
+              "si_sdr_vs_original_db": -1.7170923829314533,
+              "max_abs_diff_vs_k8": 0.8830358982086182,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 6.138167701935003,
+              "lsd_interior_mean_db": 4.790443060506279,
+              "lsd_boundary_excess_db": 1.3477246414287238,
+              "energy_jump_output_db_mean": 2.5190275472769237,
+              "energy_jump_reference_db_mean": 1.4051830058926793
+            }
+          }
+        },
+        "alt_8_2": {
+          "schedule_summary": {
+            "n_frames": 157,
+            "transitions": [
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90,
+              100,
+              110,
+              120,
+              130,
+              140,
+              150
+            ],
+            "segments": [
+              [
+                0,
+                10,
+                8
+              ],
+              [
+                10,
+                20,
+                2
+              ],
+              [
+                20,
+                30,
+                8
+              ],
+              [
+                30,
+                40,
+                2
+              ],
+              [
+                40,
+                50,
+                8
+              ],
+              [
+                50,
+                60,
+                2
+              ],
+              [
+                60,
+                70,
+                8
+              ],
+              [
+                70,
+                80,
+                2
+              ],
+              [
+                80,
+                90,
+                8
+              ],
+              [
+                90,
+                100,
+                2
+              ],
+              [
+                100,
+                110,
+                8
+              ],
+              [
+                110,
+                120,
+                2
+              ],
+              [
+                120,
+                130,
+                8
+              ],
+              [
+                130,
+                140,
+                2
+              ],
+              [
+                140,
+                150,
+                8
+              ],
+              [
+                150,
+                157,
+                2
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 301440,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -0.9712200013183431,
+              "si_sdr_vs_original_db": -4.676589036030856,
+              "max_abs_diff_vs_k8": 0.8562015295028687,
+              "n_transitions": 15,
+              "lsd_boundary_mean_db": 7.64400781228983,
+              "lsd_interior_mean_db": 6.526912196408388,
+              "lsd_boundary_excess_db": 1.1170956158814427,
+              "energy_jump_output_db_mean": 3.5745994980351203,
+              "energy_jump_reference_db_mean": 3.462687529026446
+            },
+            "waveform_crossfade": {
+              "samples": 301440,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -1.5148443372752687,
+              "si_sdr_vs_original_db": -4.882754038783369,
+              "max_abs_diff_vs_k8": 0.8467333912849426,
+              "n_transitions": 15,
+              "lsd_boundary_mean_db": 12.824988296369607,
+              "lsd_interior_mean_db": 11.83746268918578,
+              "lsd_boundary_excess_db": 0.9875256071838265,
+              "energy_jump_output_db_mean": 4.571248008760756,
+              "energy_jump_reference_db_mean": 3.462687529026446
+            }
+          }
+        },
+        "hole_mid": {
+          "schedule_summary": {
+            "n_frames": 157,
+            "transitions": [
+              78,
+              83
+            ],
+            "segments": [
+              [
+                0,
+                78,
+                8
+              ],
+              [
+                78,
+                83,
+                0
+              ],
+              [
+                83,
+                157,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "repeat_latent": {
+              "samples": 301440,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 6.053466033515428,
+              "si_sdr_vs_original_db": -1.178874572438686,
+              "max_abs_diff_vs_k8": 0.8693867325782776,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 4.042164542336472,
+              "lsd_interior_mean_db": 2.4249107285324016,
+              "lsd_boundary_excess_db": 1.6172538138040706,
+              "energy_jump_output_db_mean": 2.0237271912836725,
+              "energy_jump_reference_db_mean": 0.8306010494494034,
+              "hole": {
+                "frames": [
+                  78,
+                  83
+                ],
+                "lsd_in_hole_vs_k8_db": 11.76467421658872,
+                "si_sdr_in_hole_vs_k8_db": -33.98124992408765,
+                "spillover_after_hole_ms": 4178.375,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "zero_latent": {
+              "samples": 301440,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 9.066452406008557,
+              "si_sdr_vs_original_db": -0.28979374546136977,
+              "max_abs_diff_vs_k8": 0.7666986584663391,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 9.665752510406906,
+              "lsd_interior_mean_db": 2.5626059068556746,
+              "lsd_boundary_excess_db": 7.103146603551231,
+              "energy_jump_output_db_mean": 4.7789673263678925,
+              "energy_jump_reference_db_mean": 0.8306010494494034,
+              "hole": {
+                "frames": [
+                  78,
+                  83
+                ],
+                "lsd_in_hole_vs_k8_db": 21.269381067446343,
+                "si_sdr_in_hole_vs_k8_db": -23.261515265955257,
+                "spillover_after_hole_ms": 5655.0,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "silence_latent": {
+              "samples": 301440,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 9.34086944672871,
+              "si_sdr_vs_original_db": -0.2435786247892072,
+              "max_abs_diff_vs_k8": 0.7277800440788269,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 7.509053654551543,
+              "lsd_interior_mean_db": 2.4020978786517504,
+              "lsd_boundary_excess_db": 5.106955775899793,
+              "energy_jump_output_db_mean": 24.91796236197861,
+              "energy_jump_reference_db_mean": 0.8306010494494034,
+              "hole": {
+                "frames": [
+                  78,
+                  83
+                ],
+                "lsd_in_hole_vs_k8_db": 44.19727121728786,
+                "si_sdr_in_hole_vs_k8_db": -16.07574139798578,
+                "spillover_after_hole_ms": 4329.25,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "wave_mute": {
+              "samples": 301440,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 9.672263659838718,
+              "si_sdr_vs_original_db": -0.2507641250845078,
+              "max_abs_diff_vs_k8": 0.7275770306587219,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 82.22601032285293,
+              "energy_jump_reference_db_mean": 0.8306010494494034,
+              "hole": {
+                "frames": [
+                  78,
+                  83
+                ],
+                "lsd_in_hole_vs_k8_db": 61.43818838004022,
+                "si_sdr_in_hole_vs_k8_db": 0.0,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "wave_repeat_neighbor": {
+              "samples": 301440,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 7.789712324886377,
+              "si_sdr_vs_original_db": -0.6558497756958205,
+              "max_abs_diff_vs_k8": 0.788031280040741,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 2.0062405402443755,
+              "energy_jump_reference_db_mean": 0.8306010494494034,
+              "hole": {
+                "frames": [
+                  78,
+                  83
+                ],
+                "lsd_in_hole_vs_k8_db": 14.420295354316314,
+                "si_sdr_in_hole_vs_k8_db": -20.67411070474716,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": 0.0
+              }
+            }
+          }
+        },
+        "hole_start": {
+          "schedule_summary": {
+            "n_frames": 157,
+            "transitions": [
+              5
+            ],
+            "segments": [
+              [
+                0,
+                5,
+                0
+              ],
+              [
+                5,
+                157,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "repeat_latent": {
+              "samples": 301440,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 29.743387470703713,
+              "si_sdr_vs_original_db": 0.8115252853247292,
+              "max_abs_diff_vs_k8": 0.051263414323329926,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 15.843757693988621,
+              "lsd_interior_mean_db": 4.4857039100332505,
+              "lsd_boundary_excess_db": 11.35805378395537,
+              "energy_jump_output_db_mean": 0.010234238887406377,
+              "energy_jump_reference_db_mean": 1.0952014172757742,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 12.588768892405433,
+                "si_sdr_in_hole_vs_k8_db": -2.9617890173438473,
+                "spillover_after_hole_ms": 12153.708333333334,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "zero_latent": {
+              "samples": 301440,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 21.161073737112716,
+              "si_sdr_vs_original_db": 0.8073821648251771,
+              "max_abs_diff_vs_k8": 0.11405713856220245,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 12.991777829674815,
+              "lsd_interior_mean_db": 4.9083857483552835,
+              "lsd_boundary_excess_db": 8.08339208131953,
+              "energy_jump_output_db_mean": 15.47376378310721,
+              "energy_jump_reference_db_mean": 1.0952014172757742,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 46.21249224762127,
+                "si_sdr_in_hole_vs_k8_db": -42.909859231659624,
+                "spillover_after_hole_ms": 12157.583333333334,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "silence_latent": {
+              "samples": 301440,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 29.743387470703713,
+              "si_sdr_vs_original_db": 0.8115252853247292,
+              "max_abs_diff_vs_k8": 0.051263414323329926,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 15.843757693988621,
+              "lsd_interior_mean_db": 4.4857039100332505,
+              "lsd_boundary_excess_db": 11.35805378395537,
+              "energy_jump_output_db_mean": 0.010234238887406377,
+              "energy_jump_reference_db_mean": 1.0952014172757742,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 12.588768892405433,
+                "si_sdr_in_hole_vs_k8_db": -2.9617890173438473,
+                "spillover_after_hole_ms": 12153.708333333334,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "wave_mute": {
+              "samples": 301440,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 62.103885442357566,
+              "si_sdr_vs_original_db": 0.8191812693676306,
+              "max_abs_diff_vs_k8": 0.012394399382174015,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 27.5587777012897,
+              "energy_jump_reference_db_mean": 1.0952014172757742,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 23.030644302669554,
+                "si_sdr_in_hole_vs_k8_db": 0.0,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "wave_repeat_neighbor": {
+              "samples": 301440,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 51.766196924635466,
+              "si_sdr_vs_original_db": 0.8191187323493854,
+              "max_abs_diff_vs_k8": 0.012488562613725662,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 7.901933115423944,
+              "energy_jump_reference_db_mean": 1.0952014172757742,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 11.223603633278767,
+                "si_sdr_in_hole_vs_k8_db": -35.43210654977866,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "minds-60266099dc3604f481bcb344",
+      "dataset": "minds14",
+      "duration_seconds": 19.029375,
+      "ok": false,
+      "codes8": {
+        "shape": [
+          1,
+          8,
+          238
+        ],
+        "dtype": "torch.int64",
+        "min_index": 2,
+        "max_index": 2047,
+        "frames": 238,
+        "token_count": 1904,
+        "sha256": "6a80034d02355a7a312d2029d5c34b9c40f74d7aa1e1e138070db6bc2008de9d"
+      },
+      "codes8_identical_to_phase1": true,
+      "gate1_equivalence": {
+        "K1": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            238
+          ],
+          "audio_samples": 456960
+        },
+        "K2": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            238
+          ],
+          "audio_samples": 456960
+        },
+        "K4": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            238
+          ],
+          "audio_samples": 456960
+        },
+        "K8": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            238
+          ],
+          "audio_samples": 456960
+        }
+      },
+      "gate1_passed": true,
+      "decode_latent_frame_local": {
+        "max_abs_diff": 2.288818359375e-05,
+        "passed": false,
+        "slice": [
+          79,
+          158
+        ]
+      },
+      "schedules": {
+        "const4": {
+          "schedule_summary": {
+            "n_frames": 238,
+            "transitions": [],
+            "segments": [
+              [
+                0,
+                238,
+                4
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 456960,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -3.732951043788116,
+              "si_sdr_vs_original_db": -7.540466397880215,
+              "max_abs_diff_vs_k8": 0.8393381834030151,
+              "exact_equal_k4": true,
+              "max_abs_diff_vs_k4": 0.0,
+              "n_transitions": 0,
+              "lsd_boundary_mean_db": null,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": null,
+              "energy_jump_output_db_mean": null,
+              "energy_jump_reference_db_mean": null
+            }
+          }
+        },
+        "half_2_8": {
+          "schedule_summary": {
+            "n_frames": 238,
+            "transitions": [
+              119
+            ],
+            "segments": [
+              [
+                0,
+                119,
+                2
+              ],
+              [
+                119,
+                238,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 456960,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -5.906536703281242,
+              "si_sdr_vs_original_db": -10.751742062133594,
+              "max_abs_diff_vs_k8": 0.8797545433044434,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 3.8837921278489516,
+              "lsd_interior_mean_db": 3.3321359716088828,
+              "lsd_boundary_excess_db": 0.5516561562400688,
+              "energy_jump_output_db_mean": 0.3831218579269233,
+              "energy_jump_reference_db_mean": 0.13130561623668768
+            },
+            "waveform_crossfade": {
+              "samples": 456960,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -5.02417677943626,
+              "si_sdr_vs_original_db": -9.881965904800666,
+              "max_abs_diff_vs_k8": 0.5244225859642029,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 7.850712220630803,
+              "lsd_interior_mean_db": 4.974042824823185,
+              "lsd_boundary_excess_db": 2.8766693958076184,
+              "energy_jump_output_db_mean": 0.6091473272084755,
+              "energy_jump_reference_db_mean": 0.13130561623668768
+            }
+          }
+        },
+        "alt_8_2": {
+          "schedule_summary": {
+            "n_frames": 238,
+            "transitions": [
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90,
+              100,
+              110,
+              120,
+              130,
+              140,
+              150,
+              160,
+              170,
+              180,
+              190,
+              200,
+              210,
+              220,
+              230
+            ],
+            "segments": [
+              [
+                0,
+                10,
+                8
+              ],
+              [
+                10,
+                20,
+                2
+              ],
+              [
+                20,
+                30,
+                8
+              ],
+              [
+                30,
+                40,
+                2
+              ],
+              [
+                40,
+                50,
+                8
+              ],
+              [
+                50,
+                60,
+                2
+              ],
+              [
+                60,
+                70,
+                8
+              ],
+              [
+                70,
+                80,
+                2
+              ],
+              [
+                80,
+                90,
+                8
+              ],
+              [
+                90,
+                100,
+                2
+              ],
+              [
+                100,
+                110,
+                8
+              ],
+              [
+                110,
+                120,
+                2
+              ],
+              [
+                120,
+                130,
+                8
+              ],
+              [
+                130,
+                140,
+                2
+              ],
+              [
+                140,
+                150,
+                8
+              ],
+              [
+                150,
+                160,
+                2
+              ],
+              [
+                160,
+                170,
+                8
+              ],
+              [
+                170,
+                180,
+                2
+              ],
+              [
+                180,
+                190,
+                8
+              ],
+              [
+                190,
+                200,
+                2
+              ],
+              [
+                200,
+                210,
+                8
+              ],
+              [
+                210,
+                220,
+                2
+              ],
+              [
+                220,
+                230,
+                8
+              ],
+              [
+                230,
+                238,
+                2
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 456960,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -1.1088426699827032,
+              "si_sdr_vs_original_db": -5.419054720627416,
+              "max_abs_diff_vs_k8": 0.707656979560852,
+              "n_transitions": 23,
+              "lsd_boundary_mean_db": 7.090691737029411,
+              "lsd_interior_mean_db": 6.321997310090874,
+              "lsd_boundary_excess_db": 0.768694426938537,
+              "energy_jump_output_db_mean": 4.02880933647556,
+              "energy_jump_reference_db_mean": 3.46922837699599
+            },
+            "waveform_crossfade": {
+              "samples": 456960,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -1.5808091913484288,
+              "si_sdr_vs_original_db": -5.440867226549509,
+              "max_abs_diff_vs_k8": 0.6910491585731506,
+              "n_transitions": 23,
+              "lsd_boundary_mean_db": 12.934909758558964,
+              "lsd_interior_mean_db": 11.88619319187442,
+              "lsd_boundary_excess_db": 1.0487165666845435,
+              "energy_jump_output_db_mean": 3.692299421105705,
+              "energy_jump_reference_db_mean": 3.46922837699599
+            }
+          }
+        },
+        "hole_mid": {
+          "schedule_summary": {
+            "n_frames": 238,
+            "transitions": [
+              119,
+              124
+            ],
+            "segments": [
+              [
+                0,
+                119,
+                8
+              ],
+              [
+                119,
+                124,
+                0
+              ],
+              [
+                124,
+                238,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "repeat_latent": {
+              "samples": 456960,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 49.143241739098464,
+              "si_sdr_vs_original_db": -0.045603584382643184,
+              "max_abs_diff_vs_k8": 0.003148820251226425,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 2.515397528571176,
+              "lsd_interior_mean_db": 2.244644968624353,
+              "lsd_boundary_excess_db": 0.270752559946823,
+              "energy_jump_output_db_mean": 1.748240956019778,
+              "energy_jump_reference_db_mean": 0.944952027100932,
+              "hole": {
+                "frames": [
+                  119,
+                  124
+                ],
+                "lsd_in_hole_vs_k8_db": 6.2507454365782475,
+                "si_sdr_in_hole_vs_k8_db": -5.202459661377229,
+                "spillover_after_hole_ms": 7089.375,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "zero_latent": {
+              "samples": 456960,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 17.014148844776734,
+              "si_sdr_vs_original_db": -0.2049881780830837,
+              "max_abs_diff_vs_k8": 0.09770163148641586,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 16.22022173914582,
+              "lsd_interior_mean_db": 2.5065142132940363,
+              "lsd_boundary_excess_db": 13.713707525851785,
+              "energy_jump_output_db_mean": 13.429463274480671,
+              "energy_jump_reference_db_mean": 0.944952027100932,
+              "hole": {
+                "frames": [
+                  119,
+                  124
+                ],
+                "lsd_in_hole_vs_k8_db": 40.48539079171828,
+                "si_sdr_in_hole_vs_k8_db": -17.991395200229135,
+                "spillover_after_hole_ms": 7245.375,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "silence_latent": {
+              "samples": 456960,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 47.2952057900215,
+              "si_sdr_vs_original_db": -0.04347036625617884,
+              "max_abs_diff_vs_k8": 0.011714890599250793,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 6.16214559513657,
+              "lsd_interior_mean_db": 2.1590168992474084,
+              "lsd_boundary_excess_db": 4.003128695889162,
+              "energy_jump_output_db_mean": 0.5049565902982494,
+              "energy_jump_reference_db_mean": 0.944952027100932,
+              "hole": {
+                "frames": [
+                  119,
+                  124
+                ],
+                "lsd_in_hole_vs_k8_db": 19.618185213848662,
+                "si_sdr_in_hole_vs_k8_db": -12.900985151543047,
+                "spillover_after_hole_ms": 7137.583333333333,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "wave_mute": {
+              "samples": 456960,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 57.2297630902746,
+              "si_sdr_vs_original_db": -0.04580639374600576,
+              "max_abs_diff_vs_k8": 0.002068526577204466,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 29.00701826740709,
+              "energy_jump_reference_db_mean": 0.944952027100932,
+              "hole": {
+                "frames": [
+                  119,
+                  124
+                ],
+                "lsd_in_hole_vs_k8_db": 29.79730538327452,
+                "si_sdr_in_hole_vs_k8_db": 0.0,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "wave_repeat_neighbor": {
+              "samples": 456960,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 34.59939720679768,
+              "si_sdr_vs_original_db": -0.04877845987125273,
+              "max_abs_diff_vs_k8": 0.04563241824507713,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 15.092814310127903,
+              "energy_jump_reference_db_mean": 0.944952027100932,
+              "hole": {
+                "frames": [
+                  119,
+                  124
+                ],
+                "lsd_in_hole_vs_k8_db": 11.036465900901582,
+                "si_sdr_in_hole_vs_k8_db": -34.67453883570003,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": 0.0
+              }
+            }
+          }
+        },
+        "hole_start": {
+          "schedule_summary": {
+            "n_frames": 238,
+            "transitions": [
+              5
+            ],
+            "segments": [
+              [
+                0,
+                5,
+                0
+              ],
+              [
+                5,
+                238,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "repeat_latent": {
+              "samples": 456960,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 22.623300316078527,
+              "si_sdr_vs_original_db": 0.019730733464896406,
+              "max_abs_diff_vs_k8": 0.06200600787997246,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 15.292888603197724,
+              "lsd_interior_mean_db": 5.887795129353502,
+              "lsd_boundary_excess_db": 9.405093473844222,
+              "energy_jump_output_db_mean": 0.06591286625301507,
+              "energy_jump_reference_db_mean": 1.0054353477622158,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 13.53569170406699,
+                "si_sdr_in_hole_vs_k8_db": -2.9956560004830273,
+                "spillover_after_hole_ms": 16790.166666666668,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "zero_latent": {
+              "samples": 456960,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 16.892515980659052,
+              "si_sdr_vs_original_db": -0.05229058346566073,
+              "max_abs_diff_vs_k8": 0.11976318061351776,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 13.634110155425581,
+              "lsd_interior_mean_db": 5.918862651597887,
+              "lsd_boundary_excess_db": 7.715247503827695,
+              "energy_jump_output_db_mean": 15.295114754610886,
+              "energy_jump_reference_db_mean": 1.0054353477622158,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 45.70983177483941,
+                "si_sdr_in_hole_vs_k8_db": -44.21072891841235,
+                "spillover_after_hole_ms": 16871.666666666668,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "silence_latent": {
+              "samples": 456960,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 22.623300316078527,
+              "si_sdr_vs_original_db": 0.019730733464896406,
+              "max_abs_diff_vs_k8": 0.06200600787997246,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 15.292888603197724,
+              "lsd_interior_mean_db": 5.887795129353502,
+              "lsd_boundary_excess_db": 9.405093473844222,
+              "energy_jump_output_db_mean": 0.06591286625301507,
+              "energy_jump_reference_db_mean": 1.0054353477622158,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 13.53569170406699,
+                "si_sdr_in_hole_vs_k8_db": -2.9956560004830273,
+                "spillover_after_hole_ms": 16790.166666666668,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "wave_mute": {
+              "samples": 456960,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 57.285370480840655,
+              "si_sdr_vs_original_db": -0.045808573828901994,
+              "max_abs_diff_vs_k8": 0.012395589612424374,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 27.52207644518765,
+              "energy_jump_reference_db_mean": 1.0054353477622158,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 23.766204669749015,
+                "si_sdr_in_hole_vs_k8_db": 0.0,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "wave_repeat_neighbor": {
+              "samples": 456960,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 59.00279893917249,
+              "si_sdr_vs_original_db": -0.04580398605540208,
+              "max_abs_diff_vs_k8": 0.012491615489125252,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 0.2512578834603545,
+              "energy_jump_reference_db_mean": 1.0054353477622158,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 7.741426880803947,
+                "si_sdr_in_hole_vs_k8_db": -24.042630919151932,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "minds-602660b2c7abb7f83213815d",
+      "dataset": "minds14",
+      "duration_seconds": 9.984,
+      "ok": false,
+      "codes8": {
+        "shape": [
+          1,
+          8,
+          125
+        ],
+        "dtype": "torch.int64",
+        "min_index": 3,
+        "max_index": 2046,
+        "frames": 125,
+        "token_count": 1000,
+        "sha256": "72f98068b036df956761cf94e7f38e9317ea4a9021137bec50561dc17c59ebdc"
+      },
+      "codes8_identical_to_phase1": true,
+      "gate1_equivalence": {
+        "K1": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            125
+          ],
+          "audio_samples": 240000
+        },
+        "K2": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            125
+          ],
+          "audio_samples": 240000
+        },
+        "K4": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            125
+          ],
+          "audio_samples": 240000
+        },
+        "K8": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            125
+          ],
+          "audio_samples": 240000
+        }
+      },
+      "gate1_passed": true,
+      "decode_latent_frame_local": {
+        "max_abs_diff": 5.7220458984375e-06,
+        "passed": false,
+        "slice": [
+          41,
+          83
+        ]
+      },
+      "schedules": {
+        "const4": {
+          "schedule_summary": {
+            "n_frames": 125,
+            "transitions": [],
+            "segments": [
+              [
+                0,
+                125,
+                4
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 240000,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -8.888857417552915,
+              "si_sdr_vs_original_db": -12.861164871856783,
+              "max_abs_diff_vs_k8": 0.989701509475708,
+              "exact_equal_k4": true,
+              "max_abs_diff_vs_k4": 0.0,
+              "n_transitions": 0,
+              "lsd_boundary_mean_db": null,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": null,
+              "energy_jump_output_db_mean": null,
+              "energy_jump_reference_db_mean": null
+            }
+          }
+        },
+        "half_2_8": {
+          "schedule_summary": {
+            "n_frames": 125,
+            "transitions": [
+              62
+            ],
+            "segments": [
+              [
+                0,
+                62,
+                2
+              ],
+              [
+                62,
+                125,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 240000,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -10.376844124576914,
+              "si_sdr_vs_original_db": -13.970347260102683,
+              "max_abs_diff_vs_k8": 1.0978600978851318,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 3.6619016993961715,
+              "lsd_interior_mean_db": 4.38196362483886,
+              "lsd_boundary_excess_db": -0.7200619254426881,
+              "energy_jump_output_db_mean": 0.3703458961253645,
+              "energy_jump_reference_db_mean": 0.18636334678046396
+            },
+            "waveform_crossfade": {
+              "samples": 240000,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -9.710676353398256,
+              "si_sdr_vs_original_db": -13.092868420342672,
+              "max_abs_diff_vs_k8": 1.097926139831543,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 9.389216711437163,
+              "lsd_interior_mean_db": 4.345158971822622,
+              "lsd_boundary_excess_db": 5.044057739614541,
+              "energy_jump_output_db_mean": 0.12420749522170738,
+              "energy_jump_reference_db_mean": 0.18636334678046396
+            }
+          }
+        },
+        "alt_8_2": {
+          "schedule_summary": {
+            "n_frames": 125,
+            "transitions": [
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90,
+              100,
+              110,
+              120
+            ],
+            "segments": [
+              [
+                0,
+                10,
+                8
+              ],
+              [
+                10,
+                20,
+                2
+              ],
+              [
+                20,
+                30,
+                8
+              ],
+              [
+                30,
+                40,
+                2
+              ],
+              [
+                40,
+                50,
+                8
+              ],
+              [
+                50,
+                60,
+                2
+              ],
+              [
+                60,
+                70,
+                8
+              ],
+              [
+                70,
+                80,
+                2
+              ],
+              [
+                80,
+                90,
+                8
+              ],
+              [
+                90,
+                100,
+                2
+              ],
+              [
+                100,
+                110,
+                8
+              ],
+              [
+                110,
+                120,
+                2
+              ],
+              [
+                120,
+                125,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 240000,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -5.7183088654809655,
+              "si_sdr_vs_original_db": -11.050230182304437,
+              "max_abs_diff_vs_k8": 0.891452968120575,
+              "n_transitions": 12,
+              "lsd_boundary_mean_db": 8.674521159435734,
+              "lsd_interior_mean_db": 7.522803316451097,
+              "lsd_boundary_excess_db": 1.1517178429846373,
+              "energy_jump_output_db_mean": 6.177718310072353,
+              "energy_jump_reference_db_mean": 5.238178502201659
+            },
+            "waveform_crossfade": {
+              "samples": 240000,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -6.718525897714365,
+              "si_sdr_vs_original_db": -11.982424644058561,
+              "max_abs_diff_vs_k8": 0.8285176157951355,
+              "n_transitions": 12,
+              "lsd_boundary_mean_db": 14.165974115391032,
+              "lsd_interior_mean_db": 13.84512073205561,
+              "lsd_boundary_excess_db": 0.3208533833354217,
+              "energy_jump_output_db_mean": 7.600824852956379,
+              "energy_jump_reference_db_mean": 5.238178502201659
+            }
+          }
+        },
+        "hole_mid": {
+          "schedule_summary": {
+            "n_frames": 125,
+            "transitions": [
+              62,
+              67
+            ],
+            "segments": [
+              [
+                0,
+                62,
+                8
+              ],
+              [
+                62,
+                67,
+                0
+              ],
+              [
+                67,
+                125,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "repeat_latent": {
+              "samples": 240000,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 7.354149488816012,
+              "si_sdr_vs_original_db": -3.922592481629416,
+              "max_abs_diff_vs_k8": 0.5455809235572815,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 5.806779103426847,
+              "lsd_interior_mean_db": 2.5978092516812032,
+              "lsd_boundary_excess_db": 3.208969851745644,
+              "energy_jump_output_db_mean": 7.384373675453984,
+              "energy_jump_reference_db_mean": 0.9887818898364511,
+              "hole": {
+                "frames": [
+                  62,
+                  67
+                ],
+                "lsd_in_hole_vs_k8_db": 17.040310721095448,
+                "si_sdr_in_hole_vs_k8_db": -44.277305798784035,
+                "spillover_after_hole_ms": 4595.708333333333,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "zero_latent": {
+              "samples": 240000,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 12.441746723381094,
+              "si_sdr_vs_original_db": -3.163217570003094,
+              "max_abs_diff_vs_k8": 0.38657820224761963,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 15.166311464263224,
+              "lsd_interior_mean_db": 2.9438769574440915,
+              "lsd_boundary_excess_db": 12.222434506819132,
+              "energy_jump_output_db_mean": 5.561851197948718,
+              "energy_jump_reference_db_mean": 0.9887818898364511,
+              "hole": {
+                "frames": [
+                  62,
+                  67
+                ],
+                "lsd_in_hole_vs_k8_db": 27.271890056197346,
+                "si_sdr_in_hole_vs_k8_db": -14.824277595872758,
+                "spillover_after_hole_ms": 4603.708333333333,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "silence_latent": {
+              "samples": 240000,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 13.141056563512663,
+              "si_sdr_vs_original_db": -3.1524560709221117,
+              "max_abs_diff_vs_k8": 0.34367433190345764,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 6.721958901078487,
+              "lsd_interior_mean_db": 2.610776384863344,
+              "lsd_boundary_excess_db": 4.111182516215143,
+              "energy_jump_output_db_mean": 10.323693870232328,
+              "energy_jump_reference_db_mean": 0.9887818898364511,
+              "hole": {
+                "frames": [
+                  62,
+                  67
+                ],
+                "lsd_in_hole_vs_k8_db": 38.0966249648351,
+                "si_sdr_in_hole_vs_k8_db": -13.232702169266075,
+                "spillover_after_hole_ms": 4596.541666666667,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "wave_mute": {
+              "samples": 240000,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 13.100566160991889,
+              "si_sdr_vs_original_db": -3.154354926121977,
+              "max_abs_diff_vs_k8": 0.34390127658843994,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 65.41288865286622,
+              "energy_jump_reference_db_mean": 0.9887818898364511,
+              "hole": {
+                "frames": [
+                  62,
+                  67
+                ],
+                "lsd_in_hole_vs_k8_db": 53.5270665133111,
+                "si_sdr_in_hole_vs_k8_db": 0.0,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "wave_repeat_neighbor": {
+              "samples": 240000,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 9.348079046097023,
+              "si_sdr_vs_original_db": -3.543755735865993,
+              "max_abs_diff_vs_k8": 0.6296150088310242,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 16.49038049389866,
+              "energy_jump_reference_db_mean": 0.9887818898364511,
+              "hole": {
+                "frames": [
+                  62,
+                  67
+                ],
+                "lsd_in_hole_vs_k8_db": 17.615314718462894,
+                "si_sdr_in_hole_vs_k8_db": -25.799655371989758,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": 0.0
+              }
+            }
+          }
+        },
+        "hole_start": {
+          "schedule_summary": {
+            "n_frames": 125,
+            "transitions": [
+              5
+            ],
+            "segments": [
+              [
+                0,
+                5,
+                0
+              ],
+              [
+                5,
+                125,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "repeat_latent": {
+              "samples": 240000,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 22.455694423406896,
+              "si_sdr_vs_original_db": -2.6990360924295813,
+              "max_abs_diff_vs_k8": 0.1579877734184265,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 14.78295540542165,
+              "lsd_interior_mean_db": 3.4676740845805245,
+              "lsd_boundary_excess_db": 11.315281320841125,
+              "energy_jump_output_db_mean": 0.5559215286397006,
+              "energy_jump_reference_db_mean": 2.1782891326564737,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 26.841869313721304,
+                "si_sdr_in_hole_vs_k8_db": -14.498113835520105,
+                "spillover_after_hole_ms": 9576.083333333334,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "zero_latent": {
+              "samples": 240000,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 16.980034378137503,
+              "si_sdr_vs_original_db": -2.6392422592167115,
+              "max_abs_diff_vs_k8": 0.202193021774292,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 13.20695904259726,
+              "lsd_interior_mean_db": 4.085310793369027,
+              "lsd_boundary_excess_db": 9.121648249228233,
+              "energy_jump_output_db_mean": 14.681187833010192,
+              "energy_jump_reference_db_mean": 2.1782891326564737,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 36.92427026436043,
+                "si_sdr_in_hole_vs_k8_db": -27.514927571326623,
+                "spillover_after_hole_ms": 9598.458333333334,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "silence_latent": {
+              "samples": 240000,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 22.455694423406896,
+              "si_sdr_vs_original_db": -2.6990360924295813,
+              "max_abs_diff_vs_k8": 0.1579877734184265,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 14.78295540542165,
+              "lsd_interior_mean_db": 3.4676740845805245,
+              "lsd_boundary_excess_db": 11.315281320841125,
+              "energy_jump_output_db_mean": 0.5559215286397006,
+              "energy_jump_reference_db_mean": 2.1782891326564737,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 26.841869313721304,
+                "si_sdr_in_hole_vs_k8_db": -14.498113835520105,
+                "spillover_after_hole_ms": 9576.083333333334,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "wave_mute": {
+              "samples": 240000,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 52.14562540804564,
+              "si_sdr_vs_original_db": -2.587843107742196,
+              "max_abs_diff_vs_k8": 0.012485864572227001,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 36.07331553672958,
+              "energy_jump_reference_db_mean": 2.1782891326564737,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 38.05723473183533,
+                "si_sdr_in_hole_vs_k8_db": 0.0,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "wave_repeat_neighbor": {
+              "samples": 240000,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 39.34967890767514,
+              "si_sdr_vs_original_db": -2.5885946834276012,
+              "max_abs_diff_vs_k8": 0.018705978989601135,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 19.49368033872664,
+              "energy_jump_reference_db_mean": 2.1782891326564737,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 11.885360663585763,
+                "si_sdr_in_hole_vs_k8_db": -35.34505923756242,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "fleurs-01520",
+      "dataset": "fleurs",
+      "duration_seconds": 13.86,
+      "ok": false,
+      "codes8": {
+        "shape": [
+          1,
+          8,
+          174
+        ],
+        "dtype": "torch.int64",
+        "min_index": 0,
+        "max_index": 2047,
+        "frames": 174,
+        "token_count": 1392,
+        "sha256": "8c8effc6e01c46cb58905ca59b31b8260665ecca8ce526b6f9e1292cbd2e2171"
+      },
+      "codes8_identical_to_phase1": true,
+      "gate1_equivalence": {
+        "K1": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            174
+          ],
+          "audio_samples": 334080
+        },
+        "K2": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            174
+          ],
+          "audio_samples": 334080
+        },
+        "K4": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            174
+          ],
+          "audio_samples": 334080
+        },
+        "K8": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            174
+          ],
+          "audio_samples": 334080
+        }
+      },
+      "gate1_passed": true,
+      "decode_latent_frame_local": {
+        "max_abs_diff": 1.811981201171875e-05,
+        "passed": false,
+        "slice": [
+          58,
+          116
+        ]
+      },
+      "schedules": {
+        "const4": {
+          "schedule_summary": {
+            "n_frames": 174,
+            "transitions": [],
+            "segments": [
+              [
+                0,
+                174,
+                4
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 334080,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -1.5021335459723755,
+              "si_sdr_vs_original_db": -4.065560685479799,
+              "max_abs_diff_vs_k8": 0.7290173768997192,
+              "exact_equal_k4": true,
+              "max_abs_diff_vs_k4": 0.0,
+              "n_transitions": 0,
+              "lsd_boundary_mean_db": null,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": null,
+              "energy_jump_output_db_mean": null,
+              "energy_jump_reference_db_mean": null
+            }
+          }
+        },
+        "half_2_8": {
+          "schedule_summary": {
+            "n_frames": 174,
+            "transitions": [
+              87
+            ],
+            "segments": [
+              [
+                0,
+                87,
+                2
+              ],
+              [
+                87,
+                174,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 334080,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -4.904433666873388,
+              "si_sdr_vs_original_db": -6.683685603559671,
+              "max_abs_diff_vs_k8": 1.0400686264038086,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 2.611827404932491,
+              "lsd_interior_mean_db": 2.8479480750635293,
+              "lsd_boundary_excess_db": -0.23612067013103832,
+              "energy_jump_output_db_mean": 0.9229601416610294,
+              "energy_jump_reference_db_mean": 1.9609302167522955
+            },
+            "waveform_crossfade": {
+              "samples": 334080,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -4.745750944098357,
+              "si_sdr_vs_original_db": -6.511172607130391,
+              "max_abs_diff_vs_k8": 1.0401562452316284,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 9.69123206929007,
+              "lsd_interior_mean_db": 6.03210248942632,
+              "lsd_boundary_excess_db": 3.65912957986375,
+              "energy_jump_output_db_mean": 4.089963606506942,
+              "energy_jump_reference_db_mean": 1.9609302167522955
+            }
+          }
+        },
+        "alt_8_2": {
+          "schedule_summary": {
+            "n_frames": 174,
+            "transitions": [
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90,
+              100,
+              110,
+              120,
+              130,
+              140,
+              150,
+              160,
+              170
+            ],
+            "segments": [
+              [
+                0,
+                10,
+                8
+              ],
+              [
+                10,
+                20,
+                2
+              ],
+              [
+                20,
+                30,
+                8
+              ],
+              [
+                30,
+                40,
+                2
+              ],
+              [
+                40,
+                50,
+                8
+              ],
+              [
+                50,
+                60,
+                2
+              ],
+              [
+                60,
+                70,
+                8
+              ],
+              [
+                70,
+                80,
+                2
+              ],
+              [
+                80,
+                90,
+                8
+              ],
+              [
+                90,
+                100,
+                2
+              ],
+              [
+                100,
+                110,
+                8
+              ],
+              [
+                110,
+                120,
+                2
+              ],
+              [
+                120,
+                130,
+                8
+              ],
+              [
+                130,
+                140,
+                2
+              ],
+              [
+                140,
+                150,
+                8
+              ],
+              [
+                150,
+                160,
+                2
+              ],
+              [
+                160,
+                170,
+                8
+              ],
+              [
+                170,
+                174,
+                2
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 334080,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -5.216393574187608,
+              "si_sdr_vs_original_db": -6.876263972983895,
+              "max_abs_diff_vs_k8": 0.9996798038482666,
+              "n_transitions": 17,
+              "lsd_boundary_mean_db": 6.543652905213736,
+              "lsd_interior_mean_db": 6.447720480497165,
+              "lsd_boundary_excess_db": 0.09593242471657071,
+              "energy_jump_output_db_mean": 2.3338118230514664,
+              "energy_jump_reference_db_mean": 2.462660058629305
+            },
+            "waveform_crossfade": {
+              "samples": 334080,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -5.446296482184197,
+              "si_sdr_vs_original_db": -6.936019385209031,
+              "max_abs_diff_vs_k8": 1.02329421043396,
+              "n_transitions": 17,
+              "lsd_boundary_mean_db": 11.987106702125352,
+              "lsd_interior_mean_db": 11.788859735595048,
+              "lsd_boundary_excess_db": 0.19824696653030394,
+              "energy_jump_output_db_mean": 3.087114125993117,
+              "energy_jump_reference_db_mean": 2.462660058629305
+            }
+          }
+        },
+        "hole_mid": {
+          "schedule_summary": {
+            "n_frames": 174,
+            "transitions": [
+              87,
+              92
+            ],
+            "segments": [
+              [
+                0,
+                87,
+                8
+              ],
+              [
+                87,
+                92,
+                0
+              ],
+              [
+                92,
+                174,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "repeat_latent": {
+              "samples": 334080,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 16.873042600892816,
+              "si_sdr_vs_original_db": 2.3892486682891634,
+              "max_abs_diff_vs_k8": 0.38327980041503906,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 5.507816285034416,
+              "lsd_interior_mean_db": 1.9293427043386877,
+              "lsd_boundary_excess_db": 3.5784735806957277,
+              "energy_jump_output_db_mean": 9.288095012201435,
+              "energy_jump_reference_db_mean": 1.4912222864747413,
+              "hole": {
+                "frames": [
+                  87,
+                  92
+                ],
+                "lsd_in_hole_vs_k8_db": 8.881829371514991,
+                "si_sdr_in_hole_vs_k8_db": -34.77035556799075,
+                "spillover_after_hole_ms": 5802.791666666667,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "zero_latent": {
+              "samples": 334080,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 15.821635214091652,
+              "si_sdr_vs_original_db": 2.3291838881806557,
+              "max_abs_diff_vs_k8": 0.3822942078113556,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 5.603547631204213,
+              "lsd_interior_mean_db": 1.940785371053875,
+              "lsd_boundary_excess_db": 3.6627622601503385,
+              "energy_jump_output_db_mean": 7.686833155816434,
+              "energy_jump_reference_db_mean": 1.4912222864747413,
+              "hole": {
+                "frames": [
+                  87,
+                  92
+                ],
+                "lsd_in_hole_vs_k8_db": 16.23547369413975,
+                "si_sdr_in_hole_vs_k8_db": -26.39877296455353,
+                "spillover_after_hole_ms": 6487.416666666667,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "silence_latent": {
+              "samples": 334080,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 16.677611737197566,
+              "si_sdr_vs_original_db": 2.3812463977619,
+              "max_abs_diff_vs_k8": 0.3812978267669678,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 7.527507184375506,
+              "lsd_interior_mean_db": 1.8463632125803293,
+              "lsd_boundary_excess_db": 5.681143971795176,
+              "energy_jump_output_db_mean": 22.560121728394137,
+              "energy_jump_reference_db_mean": 1.4912222864747413,
+              "hole": {
+                "frames": [
+                  87,
+                  92
+                ],
+                "lsd_in_hole_vs_k8_db": 35.86870398164055,
+                "si_sdr_in_hole_vs_k8_db": -35.5943879275173,
+                "spillover_after_hole_ms": 6556.625,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "wave_mute": {
+              "samples": 334080,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 17.993917261426994,
+              "si_sdr_vs_original_db": 2.452900272218381,
+              "max_abs_diff_vs_k8": 0.3815626800060272,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 69.24008752558416,
+              "energy_jump_reference_db_mean": 1.4912222864747413,
+              "hole": {
+                "frames": [
+                  87,
+                  92
+                ],
+                "lsd_in_hole_vs_k8_db": 52.93627075238031,
+                "si_sdr_in_hole_vs_k8_db": 0.0,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "wave_repeat_neighbor": {
+              "samples": 334080,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 18.511575230922666,
+              "si_sdr_vs_original_db": 2.4855077547208593,
+              "max_abs_diff_vs_k8": 0.2904450297355652,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 12.178640608179064,
+              "energy_jump_reference_db_mean": 1.4912222864747413,
+              "hole": {
+                "frames": [
+                  87,
+                  92
+                ],
+                "lsd_in_hole_vs_k8_db": 11.532965626181316,
+                "si_sdr_in_hole_vs_k8_db": -7.960906671880249,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": 0.0
+              }
+            }
+          }
+        },
+        "hole_start": {
+          "schedule_summary": {
+            "n_frames": 174,
+            "transitions": [
+              5
+            ],
+            "segments": [
+              [
+                0,
+                5,
+                0
+              ],
+              [
+                5,
+                174,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "repeat_latent": {
+              "samples": 334080,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 24.012892075857827,
+              "si_sdr_vs_original_db": 2.607047213546725,
+              "max_abs_diff_vs_k8": 0.08678346872329712,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 18.692111991073606,
+              "lsd_interior_mean_db": 7.992001484324782,
+              "lsd_boundary_excess_db": 10.700110506748825,
+              "energy_jump_output_db_mean": 12.1331595459041,
+              "energy_jump_reference_db_mean": 1.1836643378979588,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 17.696501329308244,
+                "si_sdr_in_hole_vs_k8_db": -25.84616892013109,
+                "spillover_after_hole_ms": 13462.041666666666,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "zero_latent": {
+              "samples": 334080,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 19.346750014722538,
+              "si_sdr_vs_original_db": 2.5677555363171587,
+              "max_abs_diff_vs_k8": 0.1715511828660965,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 8.098233115839479,
+              "lsd_interior_mean_db": 7.689429971007558,
+              "lsd_boundary_excess_db": 0.4088031448319205,
+              "energy_jump_output_db_mean": 1.829227319326506,
+              "energy_jump_reference_db_mean": 1.1836643378979588,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 40.97051265687124,
+                "si_sdr_in_hole_vs_k8_db": -26.29068121073097,
+                "spillover_after_hole_ms": 13469.041666666666,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "silence_latent": {
+              "samples": 334080,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 24.012892075857827,
+              "si_sdr_vs_original_db": 2.607047213546725,
+              "max_abs_diff_vs_k8": 0.08678346872329712,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 18.692111991073606,
+              "lsd_interior_mean_db": 7.992001484324782,
+              "lsd_boundary_excess_db": 10.700110506748825,
+              "energy_jump_output_db_mean": 12.1331595459041,
+              "energy_jump_reference_db_mean": 1.1836643378979588,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 17.696501329308244,
+                "si_sdr_in_hole_vs_k8_db": -25.84616892013109,
+                "spillover_after_hole_ms": 13462.041666666666,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "wave_mute": {
+              "samples": 334080,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 41.185758970360304,
+              "si_sdr_vs_original_db": 2.5828532060130174,
+              "max_abs_diff_vs_k8": 0.08063868433237076,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 55.68495464742192,
+              "energy_jump_reference_db_mean": 1.1836643378979588,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 29.238040134563605,
+                "si_sdr_in_hole_vs_k8_db": 0.0,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "wave_repeat_neighbor": {
+              "samples": 334080,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 33.97610750145166,
+              "si_sdr_vs_original_db": 2.578559818798137,
+              "max_abs_diff_vs_k8": 0.08618902415037155,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 11.987648048378105,
+              "energy_jump_reference_db_mean": 1.1836643378979588,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 29.52991791900287,
+                "si_sdr_in_hole_vs_k8_db": -22.107366661197748,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "fleurs-01521",
+      "dataset": "fleurs",
+      "duration_seconds": 9.66,
+      "ok": false,
+      "codes8": {
+        "shape": [
+          1,
+          8,
+          121
+        ],
+        "dtype": "torch.int64",
+        "min_index": 0,
+        "max_index": 2044,
+        "frames": 121,
+        "token_count": 968,
+        "sha256": "b08540b668d44c9feb3bc380b6386001cf24600ee612cae75bf736088f283437"
+      },
+      "codes8_identical_to_phase1": true,
+      "gate1_equivalence": {
+        "K1": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            121
+          ],
+          "audio_samples": 232320
+        },
+        "K2": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            121
+          ],
+          "audio_samples": 232320
+        },
+        "K4": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            121
+          ],
+          "audio_samples": 232320
+        },
+        "K8": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            121
+          ],
+          "audio_samples": 232320
+        }
+      },
+      "gate1_passed": true,
+      "decode_latent_frame_local": {
+        "max_abs_diff": 4.76837158203125e-06,
+        "passed": false,
+        "slice": [
+          40,
+          80
+        ]
+      },
+      "schedules": {
+        "const4": {
+          "schedule_summary": {
+            "n_frames": 121,
+            "transitions": [],
+            "segments": [
+              [
+                0,
+                121,
+                4
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 232320,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -0.033793882332282865,
+              "si_sdr_vs_original_db": -2.19011808630356,
+              "max_abs_diff_vs_k8": 1.045135736465454,
+              "exact_equal_k4": true,
+              "max_abs_diff_vs_k4": 0.0,
+              "n_transitions": 0,
+              "lsd_boundary_mean_db": null,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": null,
+              "energy_jump_output_db_mean": null,
+              "energy_jump_reference_db_mean": null
+            }
+          }
+        },
+        "half_2_8": {
+          "schedule_summary": {
+            "n_frames": 121,
+            "transitions": [
+              60
+            ],
+            "segments": [
+              [
+                0,
+                60,
+                2
+              ],
+              [
+                60,
+                121,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 232320,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -2.1541826837311384,
+              "si_sdr_vs_original_db": -3.9103021973540693,
+              "max_abs_diff_vs_k8": 1.3054795265197754,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 10.416254814130818,
+              "lsd_interior_mean_db": 9.23088295177363,
+              "lsd_boundary_excess_db": 1.1853718623571883,
+              "energy_jump_output_db_mean": 0.6767593778601366,
+              "energy_jump_reference_db_mean": 0.17802232300303444
+            },
+            "waveform_crossfade": {
+              "samples": 232320,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -2.0240796178119576,
+              "si_sdr_vs_original_db": -3.827394485286754,
+              "max_abs_diff_vs_k8": 1.3057267665863037,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 8.683494347911905,
+              "lsd_interior_mean_db": 5.417068836098897,
+              "lsd_boundary_excess_db": 3.266425511813008,
+              "energy_jump_output_db_mean": 1.3250806499907597,
+              "energy_jump_reference_db_mean": 0.17802232300303444
+            }
+          }
+        },
+        "alt_8_2": {
+          "schedule_summary": {
+            "n_frames": 121,
+            "transitions": [
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90,
+              100,
+              110,
+              120
+            ],
+            "segments": [
+              [
+                0,
+                10,
+                8
+              ],
+              [
+                10,
+                20,
+                2
+              ],
+              [
+                20,
+                30,
+                8
+              ],
+              [
+                30,
+                40,
+                2
+              ],
+              [
+                40,
+                50,
+                8
+              ],
+              [
+                50,
+                60,
+                2
+              ],
+              [
+                60,
+                70,
+                8
+              ],
+              [
+                70,
+                80,
+                2
+              ],
+              [
+                80,
+                90,
+                8
+              ],
+              [
+                90,
+                100,
+                2
+              ],
+              [
+                100,
+                110,
+                8
+              ],
+              [
+                110,
+                120,
+                2
+              ],
+              [
+                120,
+                121,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 232320,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 0.4567119553568139,
+              "si_sdr_vs_original_db": -1.8825650527098552,
+              "max_abs_diff_vs_k8": 0.676598072052002,
+              "n_transitions": 12,
+              "lsd_boundary_mean_db": 13.06263370923333,
+              "lsd_interior_mean_db": 10.643328055366785,
+              "lsd_boundary_excess_db": 2.4193056538665445,
+              "energy_jump_output_db_mean": 2.9147571169826523,
+              "energy_jump_reference_db_mean": 2.228424771102222
+            },
+            "waveform_crossfade": {
+              "samples": 232320,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -0.48161425903220856,
+              "si_sdr_vs_original_db": -2.4301998414285646,
+              "max_abs_diff_vs_k8": 0.7271349430084229,
+              "n_transitions": 12,
+              "lsd_boundary_mean_db": 10.263711457389922,
+              "lsd_interior_mean_db": 9.948619732471213,
+              "lsd_boundary_excess_db": 0.31509172491870885,
+              "energy_jump_output_db_mean": 3.658271416974635,
+              "energy_jump_reference_db_mean": 2.228424771102222
+            }
+          }
+        },
+        "hole_mid": {
+          "schedule_summary": {
+            "n_frames": 121,
+            "transitions": [
+              60,
+              65
+            ],
+            "segments": [
+              [
+                0,
+                60,
+                8
+              ],
+              [
+                60,
+                65,
+                0
+              ],
+              [
+                65,
+                121,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "repeat_latent": {
+              "samples": 232320,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 19.73759201311236,
+              "si_sdr_vs_original_db": 4.041741616660381,
+              "max_abs_diff_vs_k8": 0.17894156277179718,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 4.641007128534566,
+              "lsd_interior_mean_db": 1.256296596846712,
+              "lsd_boundary_excess_db": 3.3847105316878543,
+              "energy_jump_output_db_mean": 2.9855749607260407,
+              "energy_jump_reference_db_mean": 0.8267009896706519,
+              "hole": {
+                "frames": [
+                  60,
+                  65
+                ],
+                "lsd_in_hole_vs_k8_db": 12.469142105219987,
+                "si_sdr_in_hole_vs_k8_db": -29.37554594316201,
+                "spillover_after_hole_ms": 3207.0,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "zero_latent": {
+              "samples": 232320,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 16.93500446361464,
+              "si_sdr_vs_original_db": 3.9212020797852123,
+              "max_abs_diff_vs_k8": 0.26084083318710327,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 11.1031328473651,
+              "lsd_interior_mean_db": 1.322618838875399,
+              "lsd_boundary_excess_db": 9.7805140084897,
+              "energy_jump_output_db_mean": 6.7205306790997845,
+              "energy_jump_reference_db_mean": 0.8267009896706519,
+              "hole": {
+                "frames": [
+                  60,
+                  65
+                ],
+                "lsd_in_hole_vs_k8_db": 21.6132419204576,
+                "si_sdr_in_hole_vs_k8_db": -49.02728558783936,
+                "spillover_after_hole_ms": 3265.5833333333335,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "silence_latent": {
+              "samples": 232320,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 19.79862449526315,
+              "si_sdr_vs_original_db": 4.0500926424002435,
+              "max_abs_diff_vs_k8": 0.1788991242647171,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 5.826297925058231,
+              "lsd_interior_mean_db": 1.237308132331517,
+              "lsd_boundary_excess_db": 4.588989792726714,
+              "energy_jump_output_db_mean": 7.238538208324776,
+              "energy_jump_reference_db_mean": 0.8267009896706519,
+              "hole": {
+                "frames": [
+                  60,
+                  65
+                ],
+                "lsd_in_hole_vs_k8_db": 36.42061769090313,
+                "si_sdr_in_hole_vs_k8_db": -36.55548843768686,
+                "spillover_after_hole_ms": 4462.125,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "wave_mute": {
+              "samples": 232320,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 19.863023190404064,
+              "si_sdr_vs_original_db": 4.056600277590031,
+              "max_abs_diff_vs_k8": 0.17891345918178558,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 50.68587233164786,
+              "energy_jump_reference_db_mean": 0.8267009896706519,
+              "hole": {
+                "frames": [
+                  60,
+                  65
+                ],
+                "lsd_in_hole_vs_k8_db": 53.44292328474083,
+                "si_sdr_in_hole_vs_k8_db": 0.0,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "wave_repeat_neighbor": {
+              "samples": 232320,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 11.443670093371763,
+              "si_sdr_vs_original_db": 3.21055682375416,
+              "max_abs_diff_vs_k8": 0.5716846585273743,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 8.0059355051364,
+              "energy_jump_reference_db_mean": 0.8267009896706519,
+              "hole": {
+                "frames": [
+                  60,
+                  65
+                ],
+                "lsd_in_hole_vs_k8_db": 16.34536485294562,
+                "si_sdr_in_hole_vs_k8_db": -41.025415478599605,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": 0.0
+              }
+            }
+          }
+        },
+        "hole_start": {
+          "schedule_summary": {
+            "n_frames": 121,
+            "transitions": [
+              5
+            ],
+            "segments": [
+              [
+                0,
+                5,
+                0
+              ],
+              [
+                5,
+                121,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "repeat_latent": {
+              "samples": 232320,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 27.286934341481633,
+              "si_sdr_vs_original_db": 4.209936976099971,
+              "max_abs_diff_vs_k8": 0.0778530091047287,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 14.959685857997242,
+              "lsd_interior_mean_db": 4.1604189762432044,
+              "lsd_boundary_excess_db": 10.799266881754036,
+              "energy_jump_output_db_mean": 6.562178497635614,
+              "energy_jump_reference_db_mean": 3.5219541834209522,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 33.87788058327362,
+                "si_sdr_in_hole_vs_k8_db": -23.844076645036093,
+                "spillover_after_hole_ms": 9272.666666666666,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "zero_latent": {
+              "samples": 232320,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 20.907204631959537,
+              "si_sdr_vs_original_db": 4.071055114795729,
+              "max_abs_diff_vs_k8": 0.14215919375419617,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 9.017227921993324,
+              "lsd_interior_mean_db": 7.884679482390699,
+              "lsd_boundary_excess_db": 1.1325484396026253,
+              "energy_jump_output_db_mean": 3.44619945212785,
+              "energy_jump_reference_db_mean": 3.5219541834209522,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 24.69290665049926,
+                "si_sdr_in_hole_vs_k8_db": -31.210917834655074,
+                "spillover_after_hole_ms": 9273.5,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "silence_latent": {
+              "samples": 232320,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 27.286934341481633,
+              "si_sdr_vs_original_db": 4.209936976099971,
+              "max_abs_diff_vs_k8": 0.0778530091047287,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 14.959685857997242,
+              "lsd_interior_mean_db": 4.1604189762432044,
+              "lsd_boundary_excess_db": 10.799266881754036,
+              "energy_jump_output_db_mean": 6.562178497635614,
+              "energy_jump_reference_db_mean": 3.5219541834209522,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 33.87788058327362,
+                "si_sdr_in_hole_vs_k8_db": -23.844076645036093,
+                "spillover_after_hole_ms": 9272.666666666666,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "wave_mute": {
+              "samples": 232320,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 44.15994078658491,
+              "si_sdr_vs_original_db": 4.233903826998763,
+              "max_abs_diff_vs_k8": 0.012463095597922802,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 50.01173477258597,
+              "energy_jump_reference_db_mean": 3.5219541834209522,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 46.19315227789532,
+                "si_sdr_in_hole_vs_k8_db": 0.0,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "wave_repeat_neighbor": {
+              "samples": 232320,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 42.46406310899382,
+              "si_sdr_vs_original_db": 4.233644195025047,
+              "max_abs_diff_vs_k8": 0.013182984665036201,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 2.8831419550642465,
+              "energy_jump_reference_db_mean": 3.5219541834209522,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 9.40588982327984,
+                "si_sdr_in_hole_vs_k8_db": -16.643645100139565,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "fleurs-01526",
+      "dataset": "fleurs",
+      "duration_seconds": 13.2,
+      "ok": false,
+      "codes8": {
+        "shape": [
+          1,
+          8,
+          165
+        ],
+        "dtype": "torch.int64",
+        "min_index": 0,
+        "max_index": 2047,
+        "frames": 165,
+        "token_count": 1320,
+        "sha256": "60c286fa235ad742cd5dc9e5e2ec07b206f4c9b809ee334229deecdfe05db8cc"
+      },
+      "codes8_identical_to_phase1": true,
+      "gate1_equivalence": {
+        "K1": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            165
+          ],
+          "audio_samples": 316800
+        },
+        "K2": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            165
+          ],
+          "audio_samples": 316800
+        },
+        "K4": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            165
+          ],
+          "audio_samples": 316800
+        },
+        "K8": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            165
+          ],
+          "audio_samples": 316800
+        }
+      },
+      "gate1_passed": true,
+      "decode_latent_frame_local": {
+        "max_abs_diff": 2.47955322265625e-05,
+        "passed": false,
+        "slice": [
+          55,
+          110
+        ]
+      },
+      "schedules": {
+        "const4": {
+          "schedule_summary": {
+            "n_frames": 165,
+            "transitions": [],
+            "segments": [
+              [
+                0,
+                165,
+                4
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 316800,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 0.2041756739891234,
+              "si_sdr_vs_original_db": -1.6689837466314452,
+              "max_abs_diff_vs_k8": 0.6850385665893555,
+              "exact_equal_k4": true,
+              "max_abs_diff_vs_k4": 0.0,
+              "n_transitions": 0,
+              "lsd_boundary_mean_db": null,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": null,
+              "energy_jump_output_db_mean": null,
+              "energy_jump_reference_db_mean": null
+            }
+          }
+        },
+        "half_2_8": {
+          "schedule_summary": {
+            "n_frames": 165,
+            "transitions": [
+              82
+            ],
+            "segments": [
+              [
+                0,
+                82,
+                2
+              ],
+              [
+                82,
+                165,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 316800,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -7.82917279337891,
+              "si_sdr_vs_original_db": -8.0276592773682,
+              "max_abs_diff_vs_k8": 0.6110140085220337,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 5.727882067515173,
+              "lsd_interior_mean_db": 1.9163941826927509,
+              "lsd_boundary_excess_db": 3.811487884822422,
+              "energy_jump_output_db_mean": 7.794871971518255,
+              "energy_jump_reference_db_mean": 8.467502059809792
+            },
+            "waveform_crossfade": {
+              "samples": 316800,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -7.8396796333781165,
+              "si_sdr_vs_original_db": -8.052059052877741,
+              "max_abs_diff_vs_k8": 0.6110439300537109,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 9.74665698191146,
+              "lsd_interior_mean_db": 4.36116743927985,
+              "lsd_boundary_excess_db": 5.3854895426316105,
+              "energy_jump_output_db_mean": 8.37200448744376,
+              "energy_jump_reference_db_mean": 8.467502059809792
+            }
+          }
+        },
+        "alt_8_2": {
+          "schedule_summary": {
+            "n_frames": 165,
+            "transitions": [
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90,
+              100,
+              110,
+              120,
+              130,
+              140,
+              150,
+              160
+            ],
+            "segments": [
+              [
+                0,
+                10,
+                8
+              ],
+              [
+                10,
+                20,
+                2
+              ],
+              [
+                20,
+                30,
+                8
+              ],
+              [
+                30,
+                40,
+                2
+              ],
+              [
+                40,
+                50,
+                8
+              ],
+              [
+                50,
+                60,
+                2
+              ],
+              [
+                60,
+                70,
+                8
+              ],
+              [
+                70,
+                80,
+                2
+              ],
+              [
+                80,
+                90,
+                8
+              ],
+              [
+                90,
+                100,
+                2
+              ],
+              [
+                100,
+                110,
+                8
+              ],
+              [
+                110,
+                120,
+                2
+              ],
+              [
+                120,
+                130,
+                8
+              ],
+              [
+                130,
+                140,
+                2
+              ],
+              [
+                140,
+                150,
+                8
+              ],
+              [
+                150,
+                160,
+                2
+              ],
+              [
+                160,
+                165,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 316800,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -6.358391972628327,
+              "si_sdr_vs_original_db": -7.397718946570694,
+              "max_abs_diff_vs_k8": 0.6103542447090149,
+              "n_transitions": 16,
+              "lsd_boundary_mean_db": 9.214460770894863,
+              "lsd_interior_mean_db": 7.5629960313972955,
+              "lsd_boundary_excess_db": 1.651464739497568,
+              "energy_jump_output_db_mean": 2.5691299060599713,
+              "energy_jump_reference_db_mean": 2.252243486386369
+            },
+            "waveform_crossfade": {
+              "samples": 316800,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -5.453163486532281,
+              "si_sdr_vs_original_db": -6.592344274431589,
+              "max_abs_diff_vs_k8": 0.6219522356987,
+              "n_transitions": 16,
+              "lsd_boundary_mean_db": 11.888195488691377,
+              "lsd_interior_mean_db": 12.006259844839308,
+              "lsd_boundary_excess_db": -0.1180643561479311,
+              "energy_jump_output_db_mean": 3.6798921120288792,
+              "energy_jump_reference_db_mean": 2.252243486386369
+            }
+          }
+        },
+        "hole_mid": {
+          "schedule_summary": {
+            "n_frames": 165,
+            "transitions": [
+              82,
+              87
+            ],
+            "segments": [
+              [
+                0,
+                82,
+                8
+              ],
+              [
+                82,
+                87,
+                0
+              ],
+              [
+                87,
+                165,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "repeat_latent": {
+              "samples": 316800,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 13.330985789207336,
+              "si_sdr_vs_original_db": 4.518807484644633,
+              "max_abs_diff_vs_k8": 0.14819495379924774,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 4.421075461909538,
+              "lsd_interior_mean_db": 1.7326867701162632,
+              "lsd_boundary_excess_db": 2.688388691793275,
+              "energy_jump_output_db_mean": 9.030527491982062,
+              "energy_jump_reference_db_mean": 6.887653123395149,
+              "hole": {
+                "frames": [
+                  82,
+                  87
+                ],
+                "lsd_in_hole_vs_k8_db": 13.476419225150376,
+                "si_sdr_in_hole_vs_k8_db": -64.05463518152919,
+                "spillover_after_hole_ms": 4559.75,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "zero_latent": {
+              "samples": 316800,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 12.992596548356632,
+              "si_sdr_vs_original_db": 4.45389306092139,
+              "max_abs_diff_vs_k8": 0.1449929028749466,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 11.684768495057085,
+              "lsd_interior_mean_db": 4.094981389400759,
+              "lsd_boundary_excess_db": 7.589787105656326,
+              "energy_jump_output_db_mean": 5.3344793248057805,
+              "energy_jump_reference_db_mean": 6.887653123395149,
+              "hole": {
+                "frames": [
+                  82,
+                  87
+                ],
+                "lsd_in_hole_vs_k8_db": 25.725548929203683,
+                "si_sdr_in_hole_vs_k8_db": -58.95370006775426,
+                "spillover_after_hole_ms": 5962.458333333333,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "silence_latent": {
+              "samples": 316800,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 17.65437016441908,
+              "si_sdr_vs_original_db": 4.9920231010029585,
+              "max_abs_diff_vs_k8": 0.10275408625602722,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 10.272178150864876,
+              "lsd_interior_mean_db": 1.8042688333567496,
+              "lsd_boundary_excess_db": 8.467909317508127,
+              "energy_jump_output_db_mean": 7.0506758518501425,
+              "energy_jump_reference_db_mean": 6.887653123395149,
+              "hole": {
+                "frames": [
+                  82,
+                  87
+                ],
+                "lsd_in_hole_vs_k8_db": 33.7190664702586,
+                "si_sdr_in_hole_vs_k8_db": -19.610749236824155,
+                "spillover_after_hole_ms": 4567.125,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "wave_mute": {
+              "samples": 316800,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 17.63089490954368,
+              "si_sdr_vs_original_db": 4.990835903505816,
+              "max_abs_diff_vs_k8": 0.10253219306468964,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 57.90823477322975,
+              "energy_jump_reference_db_mean": 6.887653123395149,
+              "hole": {
+                "frames": [
+                  82,
+                  87
+                ],
+                "lsd_in_hole_vs_k8_db": 47.61252415005453,
+                "si_sdr_in_hole_vs_k8_db": 0.0,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "wave_repeat_neighbor": {
+              "samples": 316800,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 14.176900169436099,
+              "si_sdr_vs_original_db": 4.631651175628449,
+              "max_abs_diff_vs_k8": 0.13061527907848358,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 13.983747701507838,
+              "energy_jump_reference_db_mean": 6.887653123395149,
+              "hole": {
+                "frames": [
+                  82,
+                  87
+                ],
+                "lsd_in_hole_vs_k8_db": 13.672024714352329,
+                "si_sdr_in_hole_vs_k8_db": -22.501497750932064,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": 0.0
+              }
+            }
+          }
+        },
+        "hole_start": {
+          "schedule_summary": {
+            "n_frames": 165,
+            "transitions": [
+              5
+            ],
+            "segments": [
+              [
+                0,
+                5,
+                0
+              ],
+              [
+                5,
+                165,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "repeat_latent": {
+              "samples": 316800,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 26.578499717403897,
+              "si_sdr_vs_original_db": 5.201864454041792,
+              "max_abs_diff_vs_k8": 0.06018321216106415,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 24.96573508637881,
+              "lsd_interior_mean_db": 4.296443172485703,
+              "lsd_boundary_excess_db": 20.669291913893108,
+              "energy_jump_output_db_mean": 0.018410367751883427,
+              "energy_jump_reference_db_mean": 6.427350994977942,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 26.17632914456007,
+                "si_sdr_in_hole_vs_k8_db": -12.925155636233203,
+                "spillover_after_hole_ms": 12799.791666666666,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "zero_latent": {
+              "samples": 316800,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 17.97348366887783,
+              "si_sdr_vs_original_db": 4.927566476655613,
+              "max_abs_diff_vs_k8": 0.12930753827095032,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 12.375316755071482,
+              "lsd_interior_mean_db": 4.306862671591513,
+              "lsd_boundary_excess_db": 8.06845408347997,
+              "energy_jump_output_db_mean": 14.404766564096768,
+              "energy_jump_reference_db_mean": 6.427350994977942,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 29.96116471515406,
+                "si_sdr_in_hole_vs_k8_db": -31.417472892488867,
+                "spillover_after_hole_ms": 12799.791666666666,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "silence_latent": {
+              "samples": 316800,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 26.578499717403897,
+              "si_sdr_vs_original_db": 5.201864454041792,
+              "max_abs_diff_vs_k8": 0.06018321216106415,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 24.96573508637881,
+              "lsd_interior_mean_db": 4.296443172485703,
+              "lsd_boundary_excess_db": 20.669291913893108,
+              "energy_jump_output_db_mean": 0.018410367751883427,
+              "energy_jump_reference_db_mean": 6.427350994977942,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 26.17632914456007,
+                "si_sdr_in_hole_vs_k8_db": -12.925155636233203,
+                "spillover_after_hole_ms": 12799.791666666666,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "wave_mute": {
+              "samples": 316800,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 47.96545926554487,
+              "si_sdr_vs_original_db": 5.284627099872663,
+              "max_abs_diff_vs_k8": 0.01250850036740303,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 31.118551993826003,
+              "energy_jump_reference_db_mean": 6.427350994977942,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 38.95653609611273,
+                "si_sdr_in_hole_vs_k8_db": 0.0,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "wave_repeat_neighbor": {
+              "samples": 316800,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 44.83699262426504,
+              "si_sdr_vs_original_db": 5.284451015190587,
+              "max_abs_diff_vs_k8": 0.013193613849580288,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 3.470349106129845,
+              "energy_jump_reference_db_mean": 6.427350994977942,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 8.839148148223806,
+                "si_sdr_in_hole_vs_k8_db": -14.190395170269474,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "sample_id": "fleurs-01538",
+      "dataset": "fleurs",
+      "duration_seconds": 14.82,
+      "ok": false,
+      "codes8": {
+        "shape": [
+          1,
+          8,
+          186
+        ],
+        "dtype": "torch.int64",
+        "min_index": 0,
+        "max_index": 2046,
+        "frames": 186,
+        "token_count": 1488,
+        "sha256": "0af1ff3a9013e4e44054dbfd46924766c46e1d7a214dbfd2d66fffcce9bb4c40"
+      },
+      "codes8_identical_to_phase1": true,
+      "gate1_equivalence": {
+        "K1": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            186
+          ],
+          "audio_samples": 357120
+        },
+        "K2": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            186
+          ],
+          "audio_samples": 357120
+        },
+        "K4": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            186
+          ],
+          "audio_samples": 357120
+        },
+        "K8": {
+          "max_abs_diff": 0.0,
+          "exact": true,
+          "latent_shape": [
+            1,
+            512,
+            186
+          ],
+          "audio_samples": 357120
+        }
+      },
+      "gate1_passed": true,
+      "decode_latent_frame_local": {
+        "max_abs_diff": 1.811981201171875e-05,
+        "passed": false,
+        "slice": [
+          62,
+          124
+        ]
+      },
+      "schedules": {
+        "const4": {
+          "schedule_summary": {
+            "n_frames": 186,
+            "transitions": [],
+            "segments": [
+              [
+                0,
+                186,
+                4
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 357120,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -2.4956507535073453,
+              "si_sdr_vs_original_db": -5.219213466858843,
+              "max_abs_diff_vs_k8": 1.1255122423171997,
+              "exact_equal_k4": true,
+              "max_abs_diff_vs_k4": 0.0,
+              "n_transitions": 0,
+              "lsd_boundary_mean_db": null,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": null,
+              "energy_jump_output_db_mean": null,
+              "energy_jump_reference_db_mean": null
+            }
+          }
+        },
+        "half_2_8": {
+          "schedule_summary": {
+            "n_frames": 186,
+            "transitions": [
+              93
+            ],
+            "segments": [
+              [
+                0,
+                93,
+                2
+              ],
+              [
+                93,
+                186,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 357120,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -6.490613393790312,
+              "si_sdr_vs_original_db": -8.267234251483629,
+              "max_abs_diff_vs_k8": 1.008707880973816,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 2.504407704566143,
+              "lsd_interior_mean_db": 3.295131137820141,
+              "lsd_boundary_excess_db": -0.7907234332539983,
+              "energy_jump_output_db_mean": 3.6489541522948628,
+              "energy_jump_reference_db_mean": 1.1469007631207475
+            },
+            "waveform_crossfade": {
+              "samples": 357120,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -6.561902408444318,
+              "si_sdr_vs_original_db": -8.350506302896752,
+              "max_abs_diff_vs_k8": 1.008644461631775,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 5.79055877005128,
+              "lsd_interior_mean_db": 5.086471252255377,
+              "lsd_boundary_excess_db": 0.7040875177959034,
+              "energy_jump_output_db_mean": 4.6417943712996745,
+              "energy_jump_reference_db_mean": 1.1469007631207475
+            }
+          }
+        },
+        "alt_8_2": {
+          "schedule_summary": {
+            "n_frames": 186,
+            "transitions": [
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90,
+              100,
+              110,
+              120,
+              130,
+              140,
+              150,
+              160,
+              170,
+              180
+            ],
+            "segments": [
+              [
+                0,
+                10,
+                8
+              ],
+              [
+                10,
+                20,
+                2
+              ],
+              [
+                20,
+                30,
+                8
+              ],
+              [
+                30,
+                40,
+                2
+              ],
+              [
+                40,
+                50,
+                8
+              ],
+              [
+                50,
+                60,
+                2
+              ],
+              [
+                60,
+                70,
+                8
+              ],
+              [
+                70,
+                80,
+                2
+              ],
+              [
+                80,
+                90,
+                8
+              ],
+              [
+                90,
+                100,
+                2
+              ],
+              [
+                100,
+                110,
+                8
+              ],
+              [
+                110,
+                120,
+                2
+              ],
+              [
+                120,
+                130,
+                8
+              ],
+              [
+                130,
+                140,
+                2
+              ],
+              [
+                140,
+                150,
+                8
+              ],
+              [
+                150,
+                160,
+                2
+              ],
+              [
+                160,
+                170,
+                8
+              ],
+              [
+                170,
+                180,
+                2
+              ],
+              [
+                180,
+                186,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "latent_mix": {
+              "samples": 357120,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -0.5102539991850327,
+              "si_sdr_vs_original_db": -3.6280941974331675,
+              "max_abs_diff_vs_k8": 0.9689452648162842,
+              "n_transitions": 18,
+              "lsd_boundary_mean_db": 6.832980763505237,
+              "lsd_interior_mean_db": 7.511445092125972,
+              "lsd_boundary_excess_db": -0.678464328620735,
+              "energy_jump_output_db_mean": 3.4645340198231205,
+              "energy_jump_reference_db_mean": 4.530126285658048
+            },
+            "waveform_crossfade": {
+              "samples": 357120,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": -0.8571934236873623,
+              "si_sdr_vs_original_db": -3.9635761864074563,
+              "max_abs_diff_vs_k8": 1.0397197008132935,
+              "n_transitions": 18,
+              "lsd_boundary_mean_db": 13.6981849197222,
+              "lsd_interior_mean_db": 12.224916369231972,
+              "lsd_boundary_excess_db": 1.4732685504902285,
+              "energy_jump_output_db_mean": 3.795523104679948,
+              "energy_jump_reference_db_mean": 4.530126285658048
+            }
+          }
+        },
+        "hole_mid": {
+          "schedule_summary": {
+            "n_frames": 186,
+            "transitions": [
+              93,
+              98
+            ],
+            "segments": [
+              [
+                0,
+                93,
+                8
+              ],
+              [
+                93,
+                98,
+                0
+              ],
+              [
+                98,
+                186,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "repeat_latent": {
+              "samples": 357120,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 30.082318924909906,
+              "si_sdr_vs_original_db": 2.9312948501240372,
+              "max_abs_diff_vs_k8": 0.05273635685443878,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 4.7330896923892425,
+              "lsd_interior_mean_db": 2.0896998572238092,
+              "lsd_boundary_excess_db": 2.6433898351654332,
+              "energy_jump_output_db_mean": 2.6647563299204187,
+              "energy_jump_reference_db_mean": 0.6849858715591566,
+              "hole": {
+                "frames": [
+                  93,
+                  98
+                ],
+                "lsd_in_hole_vs_k8_db": 6.352996571947584,
+                "si_sdr_in_hole_vs_k8_db": -27.05788374585637,
+                "spillover_after_hole_ms": 6833.791666666667,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "zero_latent": {
+              "samples": 357120,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 23.284469041160758,
+              "si_sdr_vs_original_db": 2.8645837031570345,
+              "max_abs_diff_vs_k8": 0.12548139691352844,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 11.191638890675923,
+              "lsd_interior_mean_db": 2.2224685214250113,
+              "lsd_boundary_excess_db": 8.969170369250913,
+              "energy_jump_output_db_mean": 0.8949833619185146,
+              "energy_jump_reference_db_mean": 0.6849858715591566,
+              "hole": {
+                "frames": [
+                  93,
+                  98
+                ],
+                "lsd_in_hole_vs_k8_db": 19.05209336217407,
+                "si_sdr_in_hole_vs_k8_db": -11.66860921256764,
+                "spillover_after_hole_ms": 6970.5,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "silence_latent": {
+              "samples": 357120,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 31.59034162536001,
+              "si_sdr_vs_original_db": 2.943619581905304,
+              "max_abs_diff_vs_k8": 0.03613509237766266,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 9.723578564477585,
+              "lsd_interior_mean_db": 2.0095223538937392,
+              "lsd_boundary_excess_db": 7.714056210583845,
+              "energy_jump_output_db_mean": 16.103379876547738,
+              "energy_jump_reference_db_mean": 0.6849858715591566,
+              "hole": {
+                "frames": [
+                  93,
+                  98
+                ],
+                "lsd_in_hole_vs_k8_db": 33.99457321993517,
+                "si_sdr_in_hole_vs_k8_db": -13.05906955227998,
+                "spillover_after_hole_ms": 6982.791666666667,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "wave_mute": {
+              "samples": 357120,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 33.960233514785145,
+              "si_sdr_vs_original_db": 2.93704845080591,
+              "max_abs_diff_vs_k8": 0.035891592502593994,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 62.373488588373775,
+              "energy_jump_reference_db_mean": 0.6849858715591566,
+              "hole": {
+                "frames": [
+                  93,
+                  98
+                ],
+                "lsd_in_hole_vs_k8_db": 51.52341305173448,
+                "si_sdr_in_hole_vs_k8_db": 0.0,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": 0.0
+              }
+            },
+            "wave_repeat_neighbor": {
+              "samples": 357120,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 28.605341439635104,
+              "si_sdr_vs_original_db": 2.9226061494484106,
+              "max_abs_diff_vs_k8": 0.10368780791759491,
+              "n_transitions": 2,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 3.6364759038926273,
+              "energy_jump_reference_db_mean": 0.6849858715591566,
+              "hole": {
+                "frames": [
+                  93,
+                  98
+                ],
+                "lsd_in_hole_vs_k8_db": 8.772104453680377,
+                "si_sdr_in_hole_vs_k8_db": -24.82683799665828,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": 0.0
+              }
+            }
+          }
+        },
+        "hole_start": {
+          "schedule_summary": {
+            "n_frames": 186,
+            "transitions": [
+              5
+            ],
+            "segments": [
+              [
+                0,
+                5,
+                0
+              ],
+              [
+                5,
+                186,
+                8
+              ]
+            ]
+          },
+          "methods": {
+            "repeat_latent": {
+              "samples": 357120,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 24.635063935866715,
+              "si_sdr_vs_original_db": 2.962816545482643,
+              "max_abs_diff_vs_k8": 0.09260924905538559,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 21.034870836770974,
+              "lsd_interior_mean_db": 8.1944516700217,
+              "lsd_boundary_excess_db": 12.840419166749275,
+              "energy_jump_output_db_mean": 15.25187727291084,
+              "energy_jump_reference_db_mean": 0.5986477335697629,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 17.761523951947318,
+                "si_sdr_in_hole_vs_k8_db": -26.531787124022923,
+                "spillover_after_hole_ms": 14418.666666666666,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "zero_latent": {
+              "samples": 357120,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 20.137053265043278,
+              "si_sdr_vs_original_db": 2.9496863515221357,
+              "max_abs_diff_vs_k8": 0.25399941205978394,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 14.022567829408938,
+              "lsd_interior_mean_db": 8.033414573619387,
+              "lsd_boundary_excess_db": 5.989153255789551,
+              "energy_jump_output_db_mean": 0.7983872847638835,
+              "energy_jump_reference_db_mean": 0.5986477335697629,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 40.49421231183997,
+                "si_sdr_in_hole_vs_k8_db": -24.131245934945937,
+                "spillover_after_hole_ms": 14422.208333333334,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "silence_latent": {
+              "samples": 357120,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 24.635063935866715,
+              "si_sdr_vs_original_db": 2.962816545482643,
+              "max_abs_diff_vs_k8": 0.09260924905538559,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 21.034870836770974,
+              "lsd_interior_mean_db": 8.1944516700217,
+              "lsd_boundary_excess_db": 12.840419166749275,
+              "energy_jump_output_db_mean": 15.25187727291084,
+              "energy_jump_reference_db_mean": 0.5986477335697629,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 17.761523951947318,
+                "si_sdr_in_hole_vs_k8_db": -26.531787124022923,
+                "spillover_after_hole_ms": 14418.666666666666,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "wave_mute": {
+              "samples": 357120,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 34.75993829245015,
+              "si_sdr_vs_original_db": 2.9363025711511126,
+              "max_abs_diff_vs_k8": 0.0503523088991642,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 61.02488400489466,
+              "energy_jump_reference_db_mean": 0.5986477335697629,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 29.404912504422896,
+                "si_sdr_in_hole_vs_k8_db": 0.0,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": null
+              }
+            },
+            "wave_repeat_neighbor": {
+              "samples": 357120,
+              "length_equals_k8": true,
+              "si_sdr_vs_k8_db": 30.442709370416008,
+              "si_sdr_vs_original_db": 2.929658836663633,
+              "max_abs_diff_vs_k8": 0.06881935894489288,
+              "n_transitions": 1,
+              "lsd_boundary_mean_db": 0.0,
+              "lsd_interior_mean_db": 0.0,
+              "lsd_boundary_excess_db": 0.0,
+              "energy_jump_output_db_mean": 2.0399188160260877,
+              "energy_jump_reference_db_mean": 0.5986477335697629,
+              "hole": {
+                "frames": [
+                  0,
+                  5
+                ],
+                "lsd_in_hole_vs_k8_db": 27.799170376533272,
+                "si_sdr_in_hole_vs_k8_db": -12.405076639881575,
+                "spillover_after_hole_ms": 0.0,
+                "max_abs_diff_before_hole": null
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "status": "completed_with_failures",
+  "errors": [],
+  "model_file": {
+    "path": "/root/.cache/huggingface/hub/models--kyutai--moshiko-pytorch-bf16/snapshots/2bfc9ae6e89079a5cc7ed2a68436010d91a3d289/tokenizer-e351c8d8-checkpoint125.safetensors",
+    "size_bytes": 384644900,
+    "sha256": "09b782f0629851a271227fb9d36db65c041790365f11bbe5d3d59369cf863f50"
+  },
+  "runtime": {
+    "python": "3.11.15",
+    "platform": "Linux-6.8.0-1061-aws-x86_64-with-glibc2.35",
+    "torch": "2.7.1+cu126",
+    "cuda_available": true,
+    "cuda_version": "12.6",
+    "cuda_device_name": "NVIDIA L4",
+    "moshi": "0.2.13"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "executable": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/bin/python",
+    "platform": "Linux-6.8.0-1061-aws-x86_64-with-glibc2.35",
+    "sys_path": [
+      "/root/voiceexp-phase1/phase1-20260902T1630Z/code/src",
+      "/root/voiceexp-phase1/phase1-20260902T1630Z/code/scripts",
+      "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/nvidia_cutlass_dsl/dsl_packages",
+      "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/nvidia_cutlass_dsl/dsl_packages",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python311.zip",
+      "/root/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11",
+      "/root/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/lib/python3.11/lib-dynload",
+      "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages",
+      "/opt/semantic-voice-communication/experiments/network_robustness/largesc/src"
+    ],
+    "env": {
+      "PYTHONPATH": null,
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "LD_LIBRARY_PATH": null,
+      "CUDA_VISIBLE_DEVICES": null,
+      "VIRTUAL_ENV": null
+    },
+    "modules": {
+      "torch": {
+        "version": "2.7.1+cu126",
+        "location": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/torch"
+      },
+      "moshi": {
+        "version": "0.2.13",
+        "location": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/moshi"
+      },
+      "numpy": {
+        "version": "2.2.6",
+        "location": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages/numpy"
+      },
+      "soundfile": {
+        "version": "0.14.0",
+        "location": "/opt/semantic-voice-communication/experiments/network_robustness/largesc/.venv/lib/python3.11/site-packages"
+      }
+    },
+    "utc": "2026-09-02T21:13:38Z",
+    "shadowing_check": {
+      "forbidden_path_fragments": [
+        "/opt/largesc-web/site-packages"
+      ],
+      "modules_loaded_from_forbidden_paths": [],
+      "ok": true
+    }
+  },
+  "model": {
+    "frame_rate": 12.5,
+    "sample_rate": 24000,
+    "frame_size": 1920,
+    "cardinality": 2048,
+    "bits_per_token": 11.0,
+    "num_codebooks_active": 8,
+    "total_codebooks": 32,
+    "quantizer_class": "SplitResidualVectorQuantizer",
+    "n_q_semantic": 1,
+    "rvq_rest_n_q": 7,
+    "is_streaming": false,
+    "encoder_frame_rate": 25.0,
+    "resample_method": "conv",
+    "has_decoder_transformer": true
+  },
+  "silence_latent": {
+    "codes_shape": [
+      1,
+      8,
+      19
+    ],
+    "codes_first_frame": [
+      1049,
+      1700,
+      1626,
+      546,
+      306,
+      1443,
+      1871,
+      2008
+    ],
+    "latent_shape": [
+      1,
+      512,
+      19
+    ],
+    "column_std_over_frames": 0.9851768612861633
+  },
+  "gate1_all_passed": true,
+  "frame_locality_all_passed": false,
+  "const4_exact_all": true,
+  "elapsed_seconds": 16.55689395399986,
+  "finished_utc": "2026-09-02T21:13:53Z"
+}

@@ -1,0 +1,46 @@
+EXIT=0
+=== OUT (tail) ===
+, "jobs": 8400, "elapsed_seconds": 282.1, "errors": []}
+jobs=8400
+=== ASR x1 (21:46:26) ===
+exit=0
+{
+  "status": "passed",
+  "counts": {
+    "transcribed": 8400,
+    "skipped": 0,
+    "errors": 0
+  },
+  "timing": {
+    "transcriptions": 8400,
+    "seconds_total": 2364.3057116379914,
+    "seconds_mean": 0.28146496567118945
+  },
+  "errors": []
+}
+=== determinism spot check (10 jobs x 3 reps) (22:25:55) ===
+exit=0
+=== package (22:26:09) ===
+2b83696256b275ae018c1047769b836f111893c710ef05f4c6abf058b4fd05cf  /root/voiceexp-phase2/export/phase2b-lite-20260902T2150Z-results.tgz
+total 90456
+drwxr-xr-x 2 root root     4096 Sep  2 22:26 .
+drwxr-xr-x 7 root root     4096 Sep  2 21:40 ..
+-rw-r--r-- 1 root root   401501 Sep  2 18:51 phase2a-20260902T1900Z-validation.tgz
+-rw-r--r-- 1 root root      133 Sep  2 18:51 phase2a-20260902T1900Z-validation.tgz.sha256
+-rw-r--r-- 1 root root  1605286 Sep  2 22:26 phase2b-lite-20260902T2150Z-results.tgz
+-rw-r--r-- 1 root root      135 Sep  2 22:26 phase2b-lite-20260902T2150Z-results.tgz.sha256
+-rw-r--r-- 1 root root       45 Sep  2 22:26 phase2b-lite-20260902T2150Z-wavs.tgz
+-rw-r--r-- 1 root root 90587899 Sep  2 21:15 phase2b0-20260902T2115Z-probe.tgz
+-rw-r--r-- 1 root root      129 Sep  2 21:15 phase2b0-20260902T2115Z-probe.tgz.sha256
+uploaded phase2b-lite-20260902T2150Z-results.tgz
+uploaded phase2b-lite-20260902T2150Z-results.tgz.sha256
+uploaded phase2b-lite-20260902T2150Z-wavs.tgz
+4.0G	/root/voiceexp-phase2/phase2b-lite-20260902T2150Z
+DONE 22:26:27
+
+=== ERR (tail) ===
+tar: variants/*/*.wav: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+
+aws: [ERROR]: The user-provided path /root/voiceexp-phase2/export/phase2b-lite-20260902T2150Z-wavs.tgz.sha256 does not exist.
+

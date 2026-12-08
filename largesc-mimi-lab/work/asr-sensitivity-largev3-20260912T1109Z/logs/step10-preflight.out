@@ -1,0 +1,35 @@
+=== 1. host
+Sat Sep 12 11:10:15 UTC 2026
+ 11:10:15 up  1:20,  0 users,  load average: 0.00, 0.01, 0.00
+NVIDIA L4, 0 MiB, 23034 MiB, 595.91.07
+/dev/root       146G  108G   38G  75% /
+=== 2. venv-asr
+3.11.15 fw 1.2.1 ct2 4.8.1 np 2.2.6 hf 0.36.2
+cuda_devices 1
+=== 3. descarga large-v3 (autorizada 12-sep-2026, una sola vez)
+{
+  "name": "large-v3",
+  "repo": "Systran/faster-whisper-large-v3",
+  "snapshot_dir": "/root/.cache/huggingface/hub/models--Systran--faster-whisper-large-v3/snapshots/edaa852ec7e145841d8ffdb056a99866b5f0a478",
+  "snapshot_revision": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
+  "model_bin_size_bytes": 3087284237,
+  "model_bin_sha256": "69f74147e3334731bc3a76048724833325d2ec74642fb52620eda87352e3d4f1",
+  "files": [
+    "config.json",
+    "model.bin",
+    "preprocessor_config.json",
+    "tokenizer.json",
+    "vocabulary.json"
+  ]
+}
+=== 4. acceso offline al snapshot desde venv-asr
+offline_resolve_ok /root/.cache/huggingface/hub/models--Systran--faster-whisper-large-v3/snapshots/edaa852ec7e145841d8ffdb056a99866b5f0a478
+=== 5. codigo phase1 disponible
+/root/voiceexp-phase1/phase1-20260902T1630Z/code/scripts/phase1-asr.py
+=== 6. arboles historicos
+/root/voiceexp-phase1/phase1-20260902T1630Z wav=1328
+/root/voiceexp-phase2/phase2a-20260902T1900Z wav=680
+/root/voiceexp-phase2/phase2b-lite-20260902T2150Z wav=9000
+/root/voiceexp-phase2/phase2c-20260904T1735Z wav=9654
+/dev/root       146G  111G   35G  77% /
+=== PREFLIGHT_10_DONE

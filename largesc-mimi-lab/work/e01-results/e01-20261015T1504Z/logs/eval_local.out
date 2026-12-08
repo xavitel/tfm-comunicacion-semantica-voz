@@ -1,0 +1,38 @@
+{
+ "n_samples": 337,
+ "rows": 29319,
+ "missing": 0,
+ "gates": {
+  "lossy_G0": true,
+  "protect_diagnostic_identities": true,
+  "protect_main_generation": true,
+  "r8_u8_same_bytes_and_schedule": true,
+  "asr_coverage_complete": true,
+  "asr_determinism_spot": true
+ },
+ "invalid": [],
+ "H1": {
+  "iid10": {
+   "WER_U8_minus_R8": 0.11826431267057351,
+   "ci95": [
+    0.10341550526806098,
+    0.14183860480347418
+   ],
+   "p_two_sided": 0.0,
+   "p_holm": 0.0,
+   "n_audio": 337,
+   "verdict": "confirmada"
+  },
+  "ge10": {
+   "WER_U8_minus_R8": 0.026221312153614215,
+   "ci95": [
+    -0.032530385506476606,
+    0.07818661995716532
+   ],
+   "p_two_sided": 0.339,
+   "p_holm": 0.339,
+   "n_audio": 337,
+   "verdict": "inconclusa"
+  }
+ }
+}

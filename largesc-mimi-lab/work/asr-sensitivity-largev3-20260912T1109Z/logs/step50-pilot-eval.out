@@ -1,0 +1,75 @@
+=== run sombra
+total 20
+drwxr-xr-x 2 root root 4096 Sep 12 11:25 asr
+-rw-r--r-- 1 root root 4689 Sep 12 11:25 config.json
+lrwxrwxrwx 1 root root   50 Sep 12 11:25 corpus -> /root/voiceexp-phase1/phase1-20260902T1630Z/corpus
+drwxr-xr-x 2 root root 4096 Sep 12 11:25 eval
+drwxr-xr-x 2 root root 4096 Sep 12 11:25 receiver
+lrwxrwxrwx 1 root root   52 Sep 12 11:25 variants -> /root/voiceexp-phase1/phase1-20260902T1630Z/variants
+rows val=85 camp=800
+=== gates (puertas 1 y 2 con large-v3) 11:25:33
+{
+  "gate1": {
+    "name": "gate1_reference_text_to_classifier",
+    "value": 0.9882352941176471,
+    "threshold": 0.8,
+    "passed": true,
+    "description": "Accuracy de intención sobre texto de referencia del dataset (validación, no evaluación) → clasificador"
+  },
+  "gate2": {
+    "name": "gate2_validation_original_audio_asr_to_classifier",
+    "value": 0.9882352941176471,
+    "threshold": 0.75,
+    "passed": true,
+    "description": "Accuracy de intención sobre audio original canónico de validación → ASR (3 rep., voto mayoritario; inestable ⇒ incorrecto) → clasificador"
+  },
+  "both_passed": true,
+  "macro_f1": 0.988011988011988,
+  "unstable": 0
+}
+{
+  "mode": "gates",
+  "exit_code": 0,
+  "elapsed_seconds": 2.4729164869995657
+}
+exit_gates=0
+=== campaign 11:25:36
+{
+  "status": "complete",
+  "counts": {
+    "eval_samples": 100,
+    "fleurs": 30,
+    "minds14": 70,
+    "pairs": 800,
+    "pairs_reps_complete": 800,
+    "long_rows": 800
+  },
+  "gates": {
+    "gate1": {
+      "name": "gate1_reference_text_to_classifier",
+      "value": 0.9882352941176471,
+      "threshold": 0.8,
+      "passed": true,
+      "description": "Accuracy de intención sobre texto de referencia del dataset (validación, no evaluación) → clasificador"
+    },
+    "gate2": {
+      "name": "gate2_validation_original_audio_asr_to_classifier",
+      "value": 0.9882352941176471,
+      "threshold": 0.75,
+      "passed": true,
+      "description": "Accuracy de intención sobre audio original canónico de validación → ASR (3 rep., voto mayoritario; inestable ⇒ incorrecto) → clasificador"
+    },
+    "both_passed": true
+  },
+  "figures": [],
+  "gallery_error": null,
+  "figures_error": null
+}
+{
+  "mode": "campaign",
+  "exit_code": 0,
+  "elapsed_seconds": 6.995528638999531
+}
+exit_campaign=0
+=== comparativa large-v3 vs turbo (piloto)
+=== PILOT_EVAL_50_DONE

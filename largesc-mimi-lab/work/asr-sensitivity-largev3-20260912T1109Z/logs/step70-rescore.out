@@ -1,0 +1,120 @@
+
+############ shadow p1 (3 repeticiones) 15:00:03Z
+rows val=255 camp=2400
+{
+  "gate1": {
+    "name": "gate1_reference_text_to_classifier",
+    "value": 0.9882352941176471,
+    "threshold": 0.8,
+    "passed": true,
+    "description": "Accuracy de intención sobre texto de referencia del dataset (validación, no evaluación) → clasificador"
+  },
+  "gate2": {
+    "name": "gate2_validation_original_audio_asr_to_classifier",
+    "value": 0.9882352941176471,
+    "threshold": 0.75,
+    "passed": true,
+    "description": "Accuracy de intención sobre audio original canónico de validación → ASR (3 rep., voto mayoritario; inestable ⇒ incorrecto) → clasificador"
+  },
+  "both_passed": true,
+  "macro_f1": 0.988011988011988,
+  "unstable": 0
+}
+{
+  "mode": "gates",
+  "exit_code": 0,
+  "elapsed_seconds": 1.4342298619994835
+}
+rc_gates=0
+{
+  "status": "complete",
+  "counts": {
+    "eval_samples": 100,
+    "fleurs": 30,
+    "minds14": 70,
+    "pairs": 800,
+    "pairs_reps_complete": 800,
+    "long_rows": 2400
+  },
+  "gates": {
+    "gate1": {
+      "name": "gate1_reference_text_to_classifier",
+      "value": 0.9882352941176471,
+      "threshold": 0.8,
+      "passed": true,
+      "description": "Accuracy de intención sobre texto de referencia del dataset (validación, no evaluación) → clasificador"
+    },
+    "gate2": {
+      "name": "gate2_validation_original_audio_asr_to_classifier",
+      "value": 0.9882352941176471,
+      "threshold": 0.75,
+      "passed": true,
+      "description": "Accuracy de intención sobre audio original canónico de validación → ASR (3 rep., voto mayoritario; inestable ⇒ incorrecto) → clasificador"
+    },
+    "both_passed": true
+  },
+  "figures": [
+    "eval/fig_rate_wer.png",
+    "eval/fig_rate_cer.png",
+    "eval/fig_wer_distribution.png",
+    "eval/fig_rate_intent.png",
+    "eval/fig_confusions_minds14.png"
+  ],
+  "gallery_error": null,
+  "figures_error": null
+}
+{
+  "mode": "campaign",
+  "exit_code": 0,
+  "elapsed_seconds": 12.27536623999913
+}
+rc_campaign=0
+
+############ 2A · features large-v3 (validation y eval) 15:00:18Z
+rc_feat_val=2
+rc_feat_eval=2
+
+############ 2A · politica congelada aplicada al receptor large-v3 (contrafactual) 15:00:18Z
+rc_policy=2
+
+############ 2B-Lite · rescoring 15:00:18Z
+rows lossy=8400 spot=30
+rc_2b=2
+
+############ 2C · rescoring 15:00:18Z
+rows diag=1200 main=8400 spot=24
+rc_2c=2
+
+############ resumen de artefactos 15:00:18Z
+-- /root/voiceexp-asr-sensitivity/asr-sensitivity-largev3-20260912T1109Z/shadow/p1/eval
+SUMMARY.md
+aggregates_fleurs.csv
+aggregates_minds14.csv
+confusion_minds14_mimi_k1.csv
+confusion_minds14_mimi_k2.csv
+confusion_minds14_mimi_k4.csv
+confusion_minds14_mimi_k8.csv
+confusion_minds14_opus_12k.csv
+confusion_minds14_opus_24k.csv
+confusion_minds14_opus_6k.csv
+confusion_minds14_original.csv
+examples.json
+examples.md
+fig_confusions_minds14.png
+fig_rate_cer.png
+fig_rate_intent.png
+fig_rate_wer.png
+fig_wer_distribution.png
+long_table.csv
+long_table.parquet
+-- /root/voiceexp-asr-sensitivity/asr-sensitivity-largev3-20260912T1109Z/shadow/p1/receiver
+confusion_validation_asr.csv
+gates_report.json
+model.joblib
+receiver_report.json
+validation_asr_long.csv
+validation_asr_per_sample.csv
+-- /root/voiceexp-asr-sensitivity/asr-sensitivity-largev3-20260912T1109Z/shadow/p2a/eval
+-- /root/voiceexp-asr-sensitivity/asr-sensitivity-largev3-20260912T1109Z/shadow/p2b/eval
+-- /root/voiceexp-asr-sensitivity/asr-sensitivity-largev3-20260912T1109Z/shadow/p2c/eval
+=== RESCORE_70_DONE

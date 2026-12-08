@@ -1,0 +1,117 @@
+{
+  "definition": "Asignación de K por audio usando solo duración y aleatoriedad, con total de bits del contenedor MIMI-LAYERED-v1 (incremental) dentro de ±1 % del total de la política adaptativa; evaluada después con las predicciones que cada audio habría dado en el K asignado. Es una distribución de asignaciones factibles, no un test de permutación exacto.",
+  "target_bits_total": 388520,
+  "policy_k_multiset": {
+    "2": 22,
+    "4": 34,
+    "8": 14
+  },
+  "policy_accuracy": 0.9714285714285714,
+  "stratified_by_duration_quartile": {
+    "method": "stratified_permutation_then_swaps",
+    "n_requested": 2000,
+    "n_accepted": 2000,
+    "n_rejected": 0,
+    "rejection_rate": 0.0,
+    "tolerance": 0.01,
+    "target_bits_total": 388520,
+    "strata": 4,
+    "seed": 20260902,
+    "swaps_used_mean": 1.4055,
+    "mean_k_distribution": {
+      "mean": 4.136457142857142,
+      "min": 4.0,
+      "max": 4.228571428571429
+    },
+    "k_multiset_mean_counts": {
+      "2": 22.661,
+      "4": 33.6205,
+      "8": 13.7185
+    },
+    "k_duration_correlation_mean": -0.30380789203090597,
+    "evaluation": {
+      "n": 2000,
+      "accuracy_mean": 0.7881785714285715,
+      "accuracy_ci95": [
+        0.7285714285714285,
+        0.8428571428571429
+      ],
+      "accuracy_min": 0.7,
+      "accuracy_max": 0.8714285714285714,
+      "mean_bits_mean": 5577.443885714285,
+      "mean_bits_min": 5495.542857142857,
+      "mean_bits_max": 5605.714285714285,
+      "semantic_accuracy": 0.9714285714285714,
+      "fraction_at_or_above_semantic": 0.0,
+      "semantic_percentile": 100.0
+    }
+  },
+  "unstratified": {
+    "method": "permutation_then_swaps_unstratified",
+    "n_requested": 2000,
+    "n_accepted": 2000,
+    "n_rejected": 0,
+    "rejection_rate": 0.0,
+    "tolerance": 0.01,
+    "target_bits_total": 388520,
+    "strata": 1,
+    "seed": 20260903,
+    "swaps_used_mean": 11.9975,
+    "mean_k_distribution": {
+      "mean": 3.8897142857142857,
+      "min": 3.5142857142857142,
+      "max": 4.171428571428572
+    },
+    "k_multiset_mean_counts": {
+      "2": 27.424,
+      "4": 30.794,
+      "8": 11.782
+    },
+    "k_duration_correlation_mean": -0.006114778702787102,
+    "evaluation": {
+      "n": 2000,
+      "accuracy_mean": 0.7570785714285714,
+      "accuracy_ci95": [
+        0.7,
+        0.8142857142857143
+      ],
+      "accuracy_min": 0.6285714285714286,
+      "accuracy_max": 0.8571428571428571,
+      "mean_bits_mean": 5573.830342857143,
+      "mean_bits_min": 5496.342857142857,
+      "mean_bits_max": 5605.714285714285,
+      "semantic_accuracy": 0.9714285714285714,
+      "fraction_at_or_above_semantic": 0.0,
+      "semantic_percentile": 100.0
+    }
+  },
+  "same_k_distribution_baseline_from_sealed": {
+    "n_perm": 2000,
+    "seed": 20260902,
+    "k_multiset": {
+      "2": 22,
+      "4": 34,
+      "8": 14
+    },
+    "accuracy_mean": 0.779314285714286,
+    "accuracy_ci95": [
+      0.7142857142857143,
+      0.8428571428571429
+    ],
+    "accuracy_min": 0.6714285714285714,
+    "accuracy_max": 0.8714285714285714,
+    "mean_bits_mean": 5977.734971428571,
+    "accuracy_distribution_percentiles": {
+      "5": 0.7285714285714285,
+      "25": 0.7571428571428571,
+      "50": 0.7857142857142857,
+      "75": 0.8,
+      "95": 0.8285714285714286
+    },
+    "semantic_accuracy": 0.9714285714285714,
+    "fraction_permutations_at_or_above_semantic": 0.0,
+    "semantic_percentile": 100.0,
+    "semantic_mean_bits": 5550.285714285715
+  },
+  "bits_sanity_mismatches": []
+}

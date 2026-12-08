@@ -1,0 +1,288 @@
+{
+  "kind": "e01-amendment",
+  "amendment_id": "e01-fleurs-es419-test-v1-amendment-01",
+  "parent_protocol_id": "e01-fleurs-es419-test-v1",
+  "parent_protocol_sha256": "2de8f15f55b8f1adab2890631769bb27018c95cda64406100794934f8b7bcd51",
+  "status": "FROZEN · congelado antes de ejecutar E01 (no existe ningún run) y antes de transcribir audio de test con el segundo receptor",
+  "frozen_utc": "2026-10-14T22:16:39Z",
+  "approved_by": "Javier Espejo Garrido (14/10/2026): segundo receptor ASR de otra familia, solo como evaluador de sensibilidad, mediante anexo fechado; modelo confirmado el 14/10/2026 tras comparar alternativas",
+  "purpose": "El capítulo de método reconoce como amenaza a la validez que la sensibilidad con Whisper large-v3 no es una réplica independiente (turbo es large-v3 podado). El anexo añade un receptor de otra familia (codificador autosupervisado + CTC, sin decodificador autorregresivo ni modelo de lenguaje) para comprobar si el signo y el intervalo de los contrastes de E01 se mantienen.",
+  "scope": {
+    "changes_to_main_protocol": "ninguno: H1, Holm, veredicto, puertas y brazos siguen siendo los de protocol.json, juzgados con Whisper",
+    "role": "secundario y descriptivo; sin Holm ni veredicto confirmatorio con el segundo receptor",
+    "not_compared": "la WER absoluta del segundo receptor no es comparable con la de Whisper y no se compara"
+  },
+  "receiver": {
+    "key": "w2v",
+    "label": "wav2vec2",
+    "adapter": "hf-wav2vec2-ctc-greedy",
+    "requirements": "requirements-e01a1-w2v.txt",
+    "repo_id": "jonatasgrosman/wav2vec2-xls-r-1b-spanish",
+    "revision": "c5a0ece512e3402ce25690ef70d6df66b8fd1ba3",
+    "license": "Apache-2.0",
+    "family": "codificador autosupervisado wav2vec 2.0 (XLS-R 1B, 48 capas) con cabeza CTC de caracteres; sin decodificador autorregresivo ni modelo de lenguaje",
+    "pretraining": "facebook/wav2vec2-xls-r-1b: VoxPopuli, Multilingual LibriSpeech, Common Voice, VoxLingua107 y BABEL",
+    "finetuning": "español, particiones train y validation de Common Voice 8.0, MediaSpeech, Multilingual TEDx, Multilingual LibriSpeech y VoxPopuli (ficha del modelo en la revisión fijada)",
+    "fleurs_independence": "pytorch_model.bin se subió el 3/2/2022 (commit c87916b2cba8, 'add model') y no ha cambiado desde entonces; FLEURS se publicó el 25/5/2022 (arXiv 2205.12446), así que el modelo no pudo ver FLEURS",
+    "declared_wer_greedy": {
+      "common_voice_8_0_es_test": 9.97,
+      "robust_speech_event_dev_es": 24.79,
+      "source": "model-index de la ficha (README.md) en la revisión fijada; sin modelo de lenguaje"
+    },
+    "files": {
+      "pytorch_model.bin": {
+        "size": 3850517681,
+        "sha256": "8ebf5dc11c60b16d84f1e517809f852bc1126a7e8316d43b52b7a7ffd5c1ca32"
+      },
+      "vocab.json": {
+        "size": 370,
+        "sha256": "2f545d7eba83b6eca087b9332cc49b91ba3a9ceed49aa0de4a61a43cec983348"
+      },
+      "config.json": {
+        "size": 2037,
+        "sha256": "697bbf838c1bfa1088d695b0730aad85715ebcaf5df0acd77072d60fde0ec1a0"
+      },
+      "preprocessor_config.json": {
+        "size": 260,
+        "sha256": "8f9f560daa144e525174a9ce159ac4d168e010006d6c3e46cad02cae72a6c5ad"
+      },
+      "tokenizer_config.json": {
+        "size": 314,
+        "sha256": "c336d057ac2bc5072533dfc15dda77bfb082329c9d8bc4f32e78e82a721cae56"
+      },
+      "special_tokens_map.json": {
+        "size": 85,
+        "sha256": "bb7068de1150661a10b55f9e4b12a0e77af8bf91f5e45e1b58afaf1d0e17f675"
+      }
+    },
+    "files_source": "SHA-256 de pytorch_model.bin = oid LFS del Hub; los demás, de los ficheros de la revisión fijada, cuyo id de blob git coincide con el del Hub (consulta del 14/10/2026)",
+    "allow_patterns": [
+      "config.json",
+      "preprocessor_config.json",
+      "vocab.json",
+      "tokenizer_config.json",
+      "special_tokens_map.json",
+      "pytorch_model.bin"
+    ],
+    "ignore_patterns": [
+      "language_model/*",
+      "alphabet.json",
+      "*.msgpack",
+      "flax_model*",
+      "tf_model*",
+      "*.safetensors",
+      "*.h5"
+    ],
+    "decoding": {
+      "type": "ctc_greedy",
+      "rule": "argmax por trama; se funden repeticiones consecutivas; se elimina el blanco CTC; se descartan los demás tokens especiales; el delimitador de palabra pasa a espacio",
+      "blank_token": "<pad>",
+      "word_delimiter": "|",
+      "drop_tokens": [
+        "<s>",
+        "</s>",
+        "<unk>"
+      ],
+      "language_model": null,
+      "note": "sin pyctcdecode ni kenlm: language_model/ y alphabet.json no se descargan"
+    },
+    "preprocessing": {
+      "channels": "mono (media de canales)",
+      "sample_rate": 16000,
+      "resampler": "soxr",
+      "resampler_quality": "VHQ",
+      "feature_extractor": "Wav2Vec2FeatureExtractor de la revisión fijada (preprocessor_config.json)",
+      "do_normalize": true,
+      "batch_size": 1,
+      "padding": false,
+      "chunking": null
+    },
+    "inference": {
+      "dtype": "float32",
+      "tf32": false,
+      "grad": "torch.no_grad()",
+      "cudnn_deterministic": true,
+      "cudnn_benchmark": false,
+      "attn_implementation": "eager",
+      "weights_format": "pytorch_model.bin (use_safetensors=False)",
+      "device": "cuda (L4) en la VM"
+    },
+    "selection_rationale": "Las alternativas modernas evaluadas (Parakeet-TDT-0.6B-v3 y Canary-1B-v2 de NVIDIA, cuyo informe arXiv 2509.14128 incluye FLEURS en NeMo ASR Set 3.0; MMS-1b-all, que declara google/fleurs; OWSM v3.1/v4, con FLEURS en entrenamiento según arXiv 2401.16658) se entrenaron con FLEURS, lo que comprometería la independencia sobre FLEURS test. Frente a wav2vec2-large-xlsr-53-spanish, el XLS-R 1B tiene más datos de ajuste y mejor WER voraz en el mismo conjunto dev (24,79 frente a 30,19). Sin modelo de lenguaje, mide lo que conserva la señal sin el prior lingüístico de Whisper.",
+    "alternatives_considered": [
+      {
+        "model": "jonatasgrosman/wav2vec2-large-xlsr-53-spanish @ 96d7e9b4e4a78af515a3c6d3cee7c0826045d276",
+        "decision": "propuesto inicialmente el 14/10/2026 y sustituido ese mismo día, antes de congelar, por el XLS-R 1B"
+      },
+      {
+        "model": "nvidia/parakeet-tdt-0.6b-v3, nvidia/canary-1b-v2",
+        "decision": "descartados: FLEURS en los datos de entrenamiento (arXiv 2509.14128, NeMo ASR Set 3.0)"
+      },
+      {
+        "model": "facebook/mms-1b-all",
+        "decision": "descartado: declara google/fleurs entre sus datos"
+      },
+      {
+        "model": "OWSM v3.1/v4 (ESPnet)",
+        "decision": "descartados: FLEURS en entrenamiento (arXiv 2401.16658)"
+      }
+    ],
+    "known_limits": [
+      "escribe los números con palabras; la referencia de FLEURS usa a menudo cifras y phase1-es-v1 no las convierte: cuenta como error de palabra, afecta por igual a todos los brazos y se informa sin corregir",
+      "entrenado con lectura de Common Voice y habla de MLS, VoxPopuli, TEDx y MediaSpeech: FLEURS es fuera de dominio para él, como lo es para la comparación de brazos"
+    ]
+  },
+  "arms": {
+    "clean": [
+      "original",
+      "K8_clean",
+      "O6_clean"
+    ],
+    "lossy": [
+      "F8",
+      "R8",
+      "U8",
+      "O6"
+    ],
+    "excluded": [
+      "T1P",
+      "K2",
+      "K4"
+    ],
+    "conditions": [
+      "iid05",
+      "iid10",
+      "ge05",
+      "ge10"
+    ],
+    "seeds": [
+      101,
+      102,
+      103
+    ],
+    "definition": "los de protocol.json; limpios = trabajos __clean__* de E01 (original, K8_clean, O6_clean)"
+  },
+  "jobs": {
+    "source": "asr/jobs_main.jsonl generado por scripts/e01-jobs.py (paso 7), filtrado a los brazos del anexo: mismo job_id y mismas rutas wav relativas al run",
+    "per_sample": 51,
+    "main_repetitions": 1,
+    "spot": {
+      "n": 24,
+      "repetitions": 3,
+      "seed": 20261011,
+      "label": "e01a1-spot"
+    },
+    "spot_rule": "los 24 primeros trabajos del anexo en el orden stable_key(20261011, 'e01a1-spot', job_id); 3 repeticiones en pasadas completas, en un proceso distinto de la pasada principal",
+    "outputs": {
+      "jobs": "asr/w2v/jobs_main.jsonl, jobs_spot.jsonl, jobs_report.json",
+      "asr": "asr/w2v/main.jsonl y spot3.jsonl (+ .report.json)",
+      "model": "asr/w2v/model_fetch.json",
+      "environment": "environment/pip-freeze-w2v.txt"
+    }
+  },
+  "metrics": {
+    "primary": "WER por audio frente a reference_text_normalized del manifiesto E01 (referencia humana de FLEURS)",
+    "secondary": [
+      "CER"
+    ],
+    "normalization": "phase1-es-v1 (phase1.normalize_text) y phase1.wer_cer, las mismas que E01",
+    "not_compared": "WER absoluta entre receptores"
+  },
+  "fitness_gate": {
+    "max_wer_mean_original": 0.3,
+    "rule": "fijada a priori: si la WER media del original limpio con el segundo receptor supera 0,30 (o el original no está completo), el receptor se declara no apto para este corpus",
+    "consequence": "agregados y contrastes se informan como descriptivos, sin clasificación de concordancia (sin_clasificar)"
+  },
+  "validity_gates": [
+    "mismo run que evaluó E01: protocol_sha256, masks_sha256 y asr/main.jsonl iguales a los registrados en eval/summary.json, con eval/summary.json y eval/contrasts.json presentes (la evaluación principal se hace antes); bloqueante: si no se cumple, e01a1-evaluate.py se niega y no escribe nada",
+    "cobertura completa de los trabajos esperados del anexo; un trabajo faltante invalida su brazo",
+    "determinismo de la muestra: 24 trabajos × 3 repeticiones idénticos entre sí y con la pasada principal (texto normalizado); si falla, se invalidan todos los brazos del segundo receptor",
+    "identidad del receptor: revisión resuelta y tamaño y SHA-256 de los seis ficheros fijados; la descarga y la transcripción se niegan si no coinciden"
+  ],
+  "contrasts": {
+    "pairs": [
+      "U8-R8",
+      "F8-R8",
+      "F8-O6",
+      "R8-O6"
+    ],
+    "conditions": [
+      "iid05",
+      "iid10",
+      "ge05",
+      "ge10"
+    ],
+    "direction": "a − b en WER del segundo receptor; positivo favorece a b",
+    "unit": "audio; diferencia por audio promediando las tres semillas presentes en ambos brazos (e01.per_audio_differences)",
+    "bootstrap": {
+      "n_boot": 2000,
+      "seed": 20261012,
+      "label": "e01a1",
+      "generator": "np.random.default_rng(int(stable_key(20261012, 'e01a1', cond, a, b)[:16], 16))",
+      "function": "e01.bootstrap_mean",
+      "ci": "percentil 95 %"
+    },
+    "p_value": "bilateral del bootstrap: min(1, 2·min(P(b ≤ 0), P(b ≥ 0)))",
+    "multiplicity": "ninguna: sin Holm; todo es descriptivo"
+  },
+  "concordance": {
+    "source": "eval/contrasts.json del E01 principal (IC 95 % de Whisper por contraste y condición)",
+    "labels": [
+      "concordante",
+      "discordante",
+      "solo_whisper",
+      "solo_wav2vec2",
+      "ambos_inconclusos",
+      "no_valido",
+      "sin_clasificar"
+    ],
+    "definitions": {
+      "concordante": "ambos IC excluyen 0 con el mismo signo",
+      "discordante": "ambos IC excluyen 0 con signo opuesto",
+      "solo_whisper": "solo el IC de Whisper excluye 0",
+      "solo_wav2vec2": "solo el IC del segundo receptor excluye 0",
+      "ambos_inconclusos": "ninguno excluye 0 (no indica equivalencia)",
+      "no_valido": "algún brazo invalidado en E01 (valid false en eval/contrasts.json o en invalid_arms de eval/summary.json) o en el anexo (cobertura o determinismo)",
+      "sin_clasificar": "receptor no apto según la puerta de aptitud"
+    }
+  },
+  "precheck": {
+    "utc": "2026-10-14T22:10:01Z/2026-10-14T22:12:05Z",
+    "where": "local, CPU (Intel Core Ultra 5 135H, 14 hilos), Windows 11, Python 3.11.15 en un venv aislado fuera del laboratorio",
+    "environment": {
+      "torch": "2.6.0+cpu",
+      "transformers": "4.49.0",
+      "tokenizers": "0.21.0",
+      "safetensors": "0.5.2",
+      "huggingface_hub": "0.28.1",
+      "numpy": "2.2.6",
+      "soundfile": "0.14.0",
+      "soxr": "1.1.0"
+    },
+    "model_fetch": "scripts/e01a1-fetch-model.py: revisión resuelta en el Hub igual a la fijada; tamaño y SHA-256 de los seis ficheros iguales a los fijados; sin language_model/ ni alphabet.json",
+    "loading": "Wav2Vec2ForCTC en fp32 con atención eager: 962 548 648 parámetros; sin claves ausentes, inesperadas ni de forma distinta",
+    "audio": "5 WAV de FLEURS es_419 validation de fase 1 (24 kHz, remuestreados a 16 kHz): original de fleurs-01520, fleurs-01521 y fleurs-01526; MIMI K=8 y Opus 6k de fleurs-01520",
+    "determinism": "2 trabajos × 3 repeticiones en un segundo proceso: textos idénticos entre sí y con la pasada principal",
+    "wer_original": {
+      "fleurs-01520": 0.29,
+      "fleurs-01521": 0.056,
+      "fleurs-01526": 0.0,
+      "mean": 0.115
+    },
+    "wer_note": "la WER de fleurs-01520 se debe sobre todo a números escritos con palabras frente a cifras en la referencia (2008, 1400, 2010, 8 %); en las 30 referencias FLEURS de validation de fase 1 solo 2 tienen cifras (0,7 % de las palabras)",
+    "seconds_per_audio_cpu": 4.3,
+    "scope": "solo comprobación técnica sobre audio de desarrollo; no informa ni ajusta el umbral de aptitud, fijado a priori"
+  },
+  "stop_and_rerun_rule": "un fallo técnico del anexo no detiene ni invalida E01; se corrige la causa, se documenta en logs/ y se reanuda (la transcripción es reanudable); solo se repite por fallo técnico documentado, nunca por el resultado",
+  "cost_estimate": "≈ 350 × (3 + 4 × 3 × 4) = 17 850 transcripciones más 72 de la muestra (24 × 3), 17 922 en total; del orden de 1 h adicional de VM L4 o menos (≈ 1 USD), extrapolado del cómputo del modelo (≈ 963 M parámetros, fp32) y de la prueba de humo en CPU (≈ 4,3 s por audio de unos 12 s); estimación, no medida. En la VM ocupa ≈ 3,9 GB de modelo y ≈ 5 GB de entorno, fuera de $R",
+  "execution": "la lanza Javier en la VM del E01 siguiendo amendment-01/RUNBOOK.md: A0–A1 (entorno y modelo) después del paso 0 del RUNBOOK principal y, como tarde, antes de A2; A2–A3 (trabajos y ASR) después de las dos órdenes ASR del paso 8 y antes de sus líneas SHA256SUMS y tar, para que las salidas entren en el paquete; A4 (scripts/e01a1-evaluate.py) en local, una sola vez, después del paso 9. Ningún encargo de redacción arranca recursos de pago",
+  "code_sha256": {
+    "src/largesc_mimi_lab/e01a1.py": "c5e78723eefb152bc5be636b3f626b5767638388a9d4e45c3b4b2dc45538ea62",
+    "scripts/e01a1-jobs.py": "f5ee5d9df4b867c722de797c0617f17fe500633ecf166d4ac83d1004cb6a1e22",
+    "scripts/e01a1-fetch-model.py": "aa624130360690e6e10be4a410500f8a3b020194ae25882cd344e9990fca0966",
+    "scripts/e01a1-asr.py": "50bfcc4c40dca8eebdc280611bc024f7bca994e36667d4bdc1ad8d01dccc46a3",
+    "scripts/e01a1-evaluate.py": "41db2584e48323697ad02afafb8daab48f0b4c0ab69a02a637abdf1d45b94952",
+    "tests/test_e01a1.py": "9de529d0d869be6877caac2e629f2bc43e260f58f9aea49bc003d069ca973c16",
+    "tests/test_e01a1_scripts.py": "f104b42d1e1ce63dcb17bba71ae1802dd9a1ad7796f0fcdcb74ec3c9803978a6",
+    "requirements-e01a1-w2v.txt": "449e4fac0225215cd5b16db4da4551e8b5d00d7df855b0b37af67fdc2fb0f5e0"
+  }
+}

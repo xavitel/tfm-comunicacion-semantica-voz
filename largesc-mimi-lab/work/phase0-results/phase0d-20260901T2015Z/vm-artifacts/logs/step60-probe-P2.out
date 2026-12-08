@@ -1,0 +1,56 @@
+probe P2 (reference=8) exit=0
+{
+  "run_id": "P2",
+  "status": "passed",
+  "exit_code": 0,
+  "conclusions": {
+    "set_num_codebooks_affects": "solo encode (rvq_rest.n_q); decode deriva K de codes.shape[1]",
+    "decode_derives_K_from_tensor_shape": true,
+    "n_q_must_change_before_decode": false,
+    "reduction_requires_reencode": false,
+    "codebooks_are_hierarchical_residual": true,
+    "tokens_A_identical_to_prefix_for_all_K": true,
+    "audio_A_equivalent_to_B_for_all_K": true,
+    "audio_B_equivalent_to_Bprime_for_all_K": true,
+    "same_decoded_length_across_methods": true,
+    "order_independent": true,
+    "reference_encode_deterministic": true,
+    "all_methods_ok": true,
+    "valid_comparisons_K": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "reference_codebooks": 8,
+    "model_total_codebooks": 32,
+    "hierarchy_verified_up_to_codebooks": 8,
+    "recommended_method_for_phase1": "B",
+    "recommendation_reason": "Un único encode a K_ref=8 + truncado físico codes[:, :K] reproduce exactamente los tokens del método A y el mismo audio (dentro de tolerancia): permite comparar K=[1, 2, 4, 8] sobre la MISMA cadena de tokens sin re-codificar.",
+    "not_semantic_evidence": "Esta sonda valida el mecanismo de reducción de codebooks; no demuestra comunicación semántica orientada a tarea."
+  },
+  "errors": []
+}
+=== per-K summary ===
+model: {"frame_rate": 12.5, "sample_rate": 24000, "frame_size": 1920, "cardinality": 2048, "bits_per_token": 11.0, "num_codebooks_active": 8, "total_codebooks": 32, "quantizer_class": "SplitResidualVectorQuantizer", "n_q_semantic": 1, "rvq_rest_n_q": 7, "is_streaming": false}
+reference_encode: {"shape": [1, 8, 19], "dtype": "torch.int64", "min_index": 8, "max_index": 2044, "frames": 19, "token_count": 152, "sha256": "94e0eb70ae3d3a34f63edfd76303beb768eca997ab3ecd8b0dccfd307b662936", "reference_codebooks": 8, "model_total_codebooks": 32, "num_codebooks_active_at_encode": 8, "deterministic_repeat": true}
+K=1 A: ok=True shape=[1, 1, 19] idx=[319,1685] dec_s=1.52 raw_bps=137.5 si_sdr=-43.91263543504451 tones={'110': 45.61956572044612, '220': 46.11417995616356, '440': 32.62804342610117} prefix=True err=None
+K=1 B: ok=True shape=[1, 1, 19] idx=[319,1685] dec_s=1.52 raw_bps=137.5 si_sdr=-43.91263543504451 tones={'110': 45.61956572044612, '220': 46.11417995616356, '440': 32.62804342610117} prefix=True err=None
+K=1 Bprime: ok=True shape=[1, 1, 19] idx=[319,1685] dec_s=1.52 raw_bps=137.5 si_sdr=-43.91263543504451 tones={'110': 45.61956572044612, '220': 46.11417995616356, '440': 32.62804342610117} prefix=None err=None
+K=1 cmp: {"tokens_A_equal_B": true, "audio_A_vs_B_max_abs_diff": 0.0, "audio_B_vs_Bprime_max_abs_diff": 0.0, "audio_A_vs_B_sha256_identical": true, "audio_B_vs_Bprime_sha256_identical": true, "equivalence_tolerance_max_abs": 0.0001}
+K=2 A: ok=True shape=[1, 2, 19] idx=[36,1947] dec_s=1.52 raw_bps=275.0 si_sdr=-50.82819560055654 tones={'110': 61.44870104135532, '220': 37.591335341024674, '440': 24.543531397124728} prefix=True err=None
+K=2 B: ok=True shape=[1, 2, 19] idx=[36,1947] dec_s=1.52 raw_bps=275.0 si_sdr=-50.82819560055654 tones={'110': 61.44870104135532, '220': 37.591335341024674, '440': 24.543531397124728} prefix=True err=None
+K=2 Bprime: ok=True shape=[1, 2, 19] idx=[36,1947] dec_s=1.52 raw_bps=275.0 si_sdr=-50.82819560055654 tones={'110': 61.44870104135532, '220': 37.591335341024674, '440': 24.543531397124728} prefix=None err=None
+K=2 cmp: {"tokens_A_equal_B": true, "audio_A_vs_B_max_abs_diff": 0.0, "audio_B_vs_Bprime_max_abs_diff": 0.0, "audio_A_vs_B_sha256_identical": true, "audio_B_vs_Bprime_sha256_identical": true, "equivalence_tolerance_max_abs": 0.0001}
+K=4 A: ok=True shape=[1, 4, 19] idx=[36,1947] dec_s=1.52 raw_bps=550.0 si_sdr=-1.110852432182976 tones={'110': 60.236029897750576, '220': 45.18571574747262, '440': 60.66671898825289} prefix=True err=None
+K=4 B: ok=True shape=[1, 4, 19] idx=[36,1947] dec_s=1.52 raw_bps=550.0 si_sdr=-1.110852432182976 tones={'110': 60.236029897750576, '220': 45.18571574747262, '440': 60.66671898825289} prefix=True err=None
+K=4 Bprime: ok=True shape=[1, 4, 19] idx=[36,1947] dec_s=1.52 raw_bps=550.0 si_sdr=-1.110852432182976 tones={'110': 60.236029897750576, '220': 45.18571574747262, '440': 60.66671898825289} prefix=None err=None
+K=4 cmp: {"tokens_A_equal_B": true, "audio_A_vs_B_max_abs_diff": 0.0, "audio_B_vs_Bprime_max_abs_diff": 0.0, "audio_A_vs_B_sha256_identical": true, "audio_B_vs_Bprime_sha256_identical": true, "equivalence_tolerance_max_abs": 0.0001}
+K=8 A: ok=True shape=[1, 8, 19] idx=[8,2044] dec_s=1.52 raw_bps=1100.0 si_sdr=9.176613802444617 tones={'110': 59.62864946260948, '220': 59.692202190448924, '440': 58.22505695930875} prefix=True err=None
+K=8 B: ok=True shape=[1, 8, 19] idx=[8,2044] dec_s=1.52 raw_bps=1100.0 si_sdr=9.176613802444617 tones={'110': 59.62864946260948, '220': 59.692202190448924, '440': 58.22505695930875} prefix=True err=None
+K=8 Bprime: ok=True shape=[1, 8, 19] idx=[8,2044] dec_s=1.52 raw_bps=1100.0 si_sdr=9.176613802444617 tones={'110': 59.62864946260948, '220': 59.692202190448924, '440': 58.22505695930875} prefix=None err=None
+K=8 cmp: {"tokens_A_equal_B": true, "audio_A_vs_B_max_abs_diff": 0.0, "audio_B_vs_Bprime_max_abs_diff": 0.0, "audio_A_vs_B_sha256_identical": true, "audio_B_vs_Bprime_sha256_identical": true, "equivalence_tolerance_max_abs": 0.0001}
+order: {"8": {"tokens_A_identical_across_orders": true, "audio_A_sha256_identical_across_orders": true, "audio_B_sha256_identical_across_orders": true, "audio_A_max_abs_diff_across_orders": 0.0, "audio_B_max_abs_diff_across_orders": 0.0}, "4": {"tokens_A_identical_across_orders": true, "audio_A_sha256_identical_across_orders": true, "audio_B_sha256_identical_across_orders": true, "audio_A_max_abs_diff_across_orders": 0.0, "audio_B_max_abs_diff_across_orders": 0.0}, "2": {"tokens_A_identical_across_orders": true, "audio_A_sha256_identical_across_orders": true, "audio_B_sha256_identical_across_orders": true, "audio_A_max_abs_diff_across_orders": 0.0, "audio_B_max_abs_diff_across_orders": 0.0}, "1": {"tokens_A_identical_across_orders": true, "audio_A_sha256_identical_across_orders": true, "audio_B_sha256_identical_across_orders": true, "audio_A_max_abs_diff_across_orders": 0.0, "audio_B_max_abs_diff_across_orders": 0.0}}
+zero_fill: {"1": {"tokens_shape": [1, 8, 19], "fabricated_zero_tokens": 133, "si_sdr_db_vs_input": -54.902410522016645, "si_sdr_db_vs_input_method_B": -43.91263543504451, "max_abs_diff_vs_method_B": 0.171848613768816, "differs_from_method_B": true}, "2": {"tokens_shape": [1, 8, 19], "fabricated_zero_tokens": 114, "si_sdr_db_vs_input": -44.44279093729495, "si_sdr_db_vs_input_method_B": -50.82819560055654, "max_abs_diff_vs_method_B": 0.3383285850286484, "differs_from_method_B": true}, "4": {"tokens_shape": [1, 8, 19], "fabricated_zero_tokens": 76, "si_sdr_db_vs_input": -2.656623091733035, "si_sdr_db_vs_input_method_B": -1.110852432182976, "max_abs_diff_vs_method_B": 0.17109285667538643, "differs_from_method_B": true}}
+final_state: {"num_codebooks_active": 8, "reference_codebooks": 8, "restored_to_reference": true, "api": "StreamingModule.is_streaming/_streaming_state; _stop_streaming() si hubiera estado", "streaming_modules_before": [], "streaming_modules_after": [], "stateless": true}
+=== stderr (tail) ===
